@@ -332,6 +332,37 @@ Für alle in einem Satz: Einmal bauen, im Sack aufheben, allen dasselbe Paket ge
 </div>
 </section>
 
+<style>
+.st .tile{align-items:stretch;text-align:left}
+.st .tile>svg{align-self:center}
+.st .tile.good{border-color:#5cc68a}.st .tile.bad{border-color:var(--red);background:#2e2026}
+.st .verdict{align-self:center;font:700 15px 'Nunito',sans-serif;border-radius:999px;padding:3px 14px}
+.st .good .verdict{background:#173f2b;color:#9fe0ad}.st .bad .verdict{background:#3b1820;color:#ff8a9a}
+.st .tile p{text-align:center}
+</style>
+<section class="slide" data-lvl="mittel" data-notes="Folgerung aus der Live-Demo: Ein Modul ist pro Cache ein Singleton. Das ist gut für reine Funktionen – gleiche Eingabe, gleiches Ergebnis, egal wer aufruft. Gefährlich wird veränderlicher Zustand auf Modulebene wie der Kilometerzähler: Das ist versteckter globaler Zustand. Tests beeinflussen sich gegenseitig, und wenn mehrere Anfragen oder Threads dasselbe require teilen, teilen sie auch diesen Zustand. Faustregel für unsere Migration: Module ohne Zustand schreiben und nur Funktionen exportieren. Wenn Zustand wirklich nötig ist, eine Fabrik exportieren – dann bekommt jeder Aufrufer seine eigene Instanz.">
+<div class="in">
+<p class="kick">Kapitel 2 · Werkstatt-Regel</p>
+<h2>Module ohne Zustand – nur Funktionen exportieren</h2>
+<div class="grid3 st">
+<div class="tile good"><span class="verdict">So ist’s gut</span><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#gift" width="120" height="120"/></svg><pre class="tc"><span class="c">// datum.js</span>
+exports.format =
+  <span class="k">function</span> (d) {
+    <span class="k">return</span> …;
+  };</pre><p class="te">Gleiche Eingabe, gleiches Ergebnis – egal wer aufruft</p></div>
+<div class="tile bad"><span class="verdict">Vorsicht</span><svg viewBox="0 0 140 140" aria-hidden="true"><use href="#deer" width="140" height="140"/><circle cx="112" cy="28" r="22" fill="#e0364f"/><text x="112" y="36" text-anchor="middle" style="font:700 24px 'JetBrains Mono';fill:#fff">km</text></svg><pre class="tc"><span class="c">// rentier.js</span>
+<span class="k">var</span> km = <span class="s">0</span>; <span class="c">// geteilt!</span>
+exports.ziehen =
+  <span class="k">function</span> () { km += <span class="s">100</span>; };</pre><p class="te">Alle teilen km – auch Tests und parallele Anfragen</p></div>
+<div class="tile good"><span class="verdict">Wenn Zustand nötig</span><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#gift" x="0" y="30" width="70" height="70"/><use href="#gift2" x="50" y="10" width="60" height="60"/><use href="#gift" x="95" y="40" width="65" height="65"/></svg><pre class="tc"><span class="c">// rentier.js – Fabrik</span>
+module.exports = <span class="k">function</span> () {
+  <span class="k">var</span> km = <span class="s">0</span>;
+  <span class="k">return</span> { ziehen: … };
+};</pre><p class="te">Jeder Aufrufer bekommt seinen eigenen Zähler</p></div>
+</div>
+</div>
+</section>
+
 <section class="slide" data-lvl="mittel" data-notes="Wie findet require eine Datei? Mit Punkt am Anfang, also ./ oder ../, wird neben der anfragenden Datei gesucht. Ohne Punkt in den Modulpfaden, die unser System kennt. Anders als Node gibt es keine node_modules-Suche. Die Endung .js darf man weglassen.">
 <div class="in">
 <p class="kick">Kapitel 2 · Die Route des Schlittens</p>
