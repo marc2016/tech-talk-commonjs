@@ -44,6 +44,7 @@ button.pri{background:var(--red);border-color:var(--red)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .tile{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
 .tile svg{width:100%;max-width:150px;height:auto}
+.tile>svg{height:130px;width:auto;max-width:100%}
 .tile p{color:var(--soft);font-size:16px}
 .tile .tc{width:100%;text-align:left;font-size:13px;padding:10px 12px;margin-top:4px}
 .tile .te{font-size:14px;color:var(--ink)}
@@ -195,9 +196,17 @@ module.exports = {
 <p class="kick">Kapitel 2 · Was ist CommonJS?</p>
 <h2>Drei Zutaten, mehr nicht</h2>
 <div class="grid3">
-<div class="tile"><svg viewBox="0 0 110 140" aria-hidden="true"><use href="#list" width="110" height="140"/></svg><span class="tag">require()</span><p>der Wunschzettel</p></div>
-<div class="tile"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#gift" width="120" height="120"/></svg><span class="tag">module.exports</span><p>das Geschenk</p></div>
-<div class="tile"><svg viewBox="0 0 160 120" aria-hidden="true"><path d="M12 64 H112" stroke="#f3c45a" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 16"/><path d="M100 46 L124 64 L100 82" stroke="#f3c45a" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><use href="#gift" x="112" y="34" width="48" height="48"/></svg><span class="tag">exports</span><p>die Abkürzung dorthin</p></div>
+<div class="tile"><svg viewBox="0 0 110 140" aria-hidden="true"><use href="#list" width="110" height="140"/></svg><span class="tag">require()</span><p>der Wunschzettel</p><pre class="tc"><span class="k">var</span> rentier =
+  require(<span class="s">'./rentier'</span>);
+rentier.ziehen();</pre><p class="te">Lädt ein Modul und gibt dessen Exporte zurück</p></div>
+<div class="tile"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#gift" width="120" height="120"/></svg><span class="tag">module.exports</span><p>das Geschenk</p><pre class="tc"><span class="c">// rentier.js</span>
+module.exports = {
+  ziehen: <span class="k">function</span> () { … }
+};</pre><p class="te">Genau dieses Objekt bekommt der Aufrufer</p></div>
+<div class="tile"><svg viewBox="0 0 160 120" aria-hidden="true"><path d="M12 64 H112" stroke="#f3c45a" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 16"/><path d="M100 46 L124 64 L100 82" stroke="#f3c45a" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><use href="#gift" x="112" y="34" width="48" height="48"/></svg><span class="tag">exports</span><p>die Abkürzung dorthin</p><pre class="tc"><span class="c">// am Anfang gilt:</span>
+exports === module.exports
+
+exports.ziehen = …; <span class="c">// ok</span></pre><p class="te">Ein Verweis auf module.exports – nur ergänzen, nie neu zuweisen</p></div>
 </div>
 </div>
 </section>
