@@ -483,6 +483,8 @@ g.zaehler;
 .cdl.lit .flame{opacity:1;animation:flick 1.2s ease-in-out infinite alternate}
 @keyframes flick{to{transform:scaleY(.86) translateX(1px)}}
 .cdl h3{font-size:20px}
+.cdl .ctx{font-size:15px;color:var(--soft);opacity:0;transition:opacity .4s}
+.cdl.lit .ctx{opacity:1}
 .cdl:not(.lit){opacity:.5}
 .bes{display:none;align-items:center;justify-content:center;gap:16px;border-radius:16px;padding:12px 20px;background:#173f2b;border:2px solid #5cc68a;font-size:20px}
 .bes.on{display:flex}
@@ -493,6 +495,7 @@ g.zaehler;
 <div class="in">
 <p class="kick">Kapitel 3 · Der Migrationsplan</p>
 <h2>Vier Kerzen bis zur Bescherung</h2>
+<p class="lead">Kein Big Bang: Wir zünden eine Kerze nach der anderen an – alter und neuer Code laufen dazwischen jederzeit weiter.</p>
 <div class="candles" id="candles"></div>
 <div class="row" style="justify-content:center"><button class="pri" id="light">Nächste Kerze anzünden</button><button id="unlight">Auspusten</button></div>
 <p class="bes" id="bes" aria-live="polite"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#gift" width="120" height="120"/></svg>Bescherung: keine globalen Funktionen mehr</p>
@@ -719,8 +722,9 @@ document.getElementById('invreset').onclick=()=>{done.clear();for(const k in O)O
 upd();
 /* Kerzen */
 const steps=['Modulordner klären','Neues nur als Modul','Alte Dateien überbrücken','Aufrufer umstellen'];
+const stepTxt=['Pfad festhalten und ein erstes Test-Modul per require laden.','Neue Logik entsteht ab sofort nur noch als Modul.','Alte Dateien exportieren zusätzlich und bleiben vorerst global.','Datei für Datei auf require umstellen, dann die Brücke entfernen.'];
 const cdl=document.getElementById('candles');
-cdl.innerHTML=steps.map((s,i)=>`<div class="cdl"><svg viewBox="0 0 70 150" aria-hidden="true"><path class="flame" d="M35 6 C46 22 44 34 35 38 C26 34 24 22 35 6Z" fill="#f3c45a"/><line x1="35" y1="38" x2="35" y2="46" stroke="#2a1a10" stroke-width="3"/><rect x="18" y="46" width="34" height="100" rx="6" fill="${i%2?'#f4f6f0':'#e0364f'}"/><path d="M22 70 h26" stroke="#000" opacity=".12" stroke-width="6"/></svg><h3>${i+1}. ${s}</h3></div>`).join('');
+cdl.innerHTML=steps.map((s,i)=>`<div class="cdl"><svg viewBox="0 0 70 150" aria-hidden="true"><path class="flame" d="M35 6 C46 22 44 34 35 38 C26 34 24 22 35 6Z" fill="#f3c45a"/><line x1="35" y1="38" x2="35" y2="46" stroke="#2a1a10" stroke-width="3"/><rect x="18" y="46" width="34" height="100" rx="6" fill="${i%2?'#f4f6f0':'#e0364f'}"/><path d="M22 70 h26" stroke="#000" opacity=".12" stroke-width="6"/></svg><h3>${i+1}. ${s}</h3><p class="ctx">${stepTxt[i]}</p></div>`).join('');
 let lit=0;
 const drawC=()=>{[...cdl.children].forEach((c,i)=>c.classList.toggle('lit',i<lit));document.getElementById('bes').classList.toggle('on',lit===4)};
 document.getElementById('light').onclick=()=>{lit=Math.min(4,lit+1);drawC()};
