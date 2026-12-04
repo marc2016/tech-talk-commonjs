@@ -6,23 +6,23 @@
 <title>CommonJS unterm Weihnachtsbaum</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
 <style>
-/* VOICE: verspielter Tech-Talk am Weihnachtsabend, warm und frech, fachlich sauber
-   IDEA: die Wichtel-Werkstatt am Nordpol – globale Variablen = eine Werkbank für alle, Module = verpackte Geschenke
-   PICTURE: Tannenbaum mit Modul-Kugeln, Schlitten-Sack als Cache, vier Adventskerzen als Migrationsplan
-   COLOUR/TYPE: Tannengrün-Nacht, Schneeweiß, Beerenrot, Kerzengold sparsam; Fredoka + Nunito + JetBrains Mono
-   LAYOUT: Folien als horizontale Snap-Strecke, Pfeiltasten, Notizen mit N, jede Folie scrollt auf dem Handy */
-:root{color-scheme:dark;--bg:#0f2e24;--bg2:#163d30;--card:#1c4a3a;--line:#2c6350;--ink:#f4f6f0;--soft:#c3d6cb;--red:#e0364f;--gold:#f3c45a;--code:#0a1f18}
+/* VOICE: verspielter Tech-Talk am Weihnachtsabend – wenig Worte, viele Bilder
+   IDEA: die Wichtel-Werkstatt am Nordpol – global = eine Werkbank für alle, Module = verpackte Geschenke
+   PICTURE: jede Folie ein großes Bild aus wiederverwendeten Figuren (Wichtel, Geschenk, Sack, Rentier, Baum)
+   COLOUR/TYPE: Tannengrün-Nacht, Schneeweiß, Beerenrot, Kerzengold; Fredoka + Nunito + JetBrains Mono
+   LAYOUT: Folien als horizontale Snap-Strecke, Überschrift + ein Satz + Bild, Notizen mit N */
+:root{color-scheme:dark;--bg:#0f2e24;--card:#1c4a3a;--line:#2c6350;--ink:#f4f6f0;--soft:#c3d6cb;--red:#e0364f;--gold:#f3c45a;--code:#0a1f18}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1f5643 0%,var(--bg) 55%,#0a2119 100%);color:var(--ink);font:17px/1.55 'Nunito',system-ui,sans-serif;overflow:hidden}
 h1,h2,h3{font-family:'Fredoka','Nunito',sans-serif;line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,4.4vw,50px);font-weight:700}
+h2{font-size:clamp(32px,4.8vw,56px);font-weight:700}
 h3{font-size:22px;font-weight:600}
 p{margin:0}
 code,pre{font-family:'JetBrains Mono',ui-monospace,monospace}
 button{font:600 16px 'Nunito',sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button:hover{border-color:var(--gold)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 button.pri{background:var(--red);border-color:var(--red)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -32,16 +32,21 @@ button.pri{background:var(--red);border-color:var(--red)}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .deck{position:relative;z-index:1;display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(28px,5vh,64px) max(5vw,18px) 120px;display:flex}
-.in{width:100%;max-width:1180px;margin:auto;display:flex;flex-direction:column;gap:24px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(28px,5vh,64px) max(5vw,18px) 110px;display:flex}
+.in{width:100%;max-width:1180px;margin:auto;display:flex;flex-direction:column;gap:22px}
 .kick{color:var(--gold);font-weight:700;font-size:15px}
-.lead{font-size:clamp(18px,2vw,22px);color:var(--soft);max-width:62ch}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.lead{font-size:clamp(19px,2.1vw,24px);color:var(--soft);max-width:56ch}
+.ill{width:100%;height:auto;display:block}
+.ill text{font-family:'Fredoka',sans-serif;font-weight:600;fill:var(--ink)}
+.ill .mono{font-family:'JetBrains Mono',monospace;font-weight:700}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.card p{color:var(--soft)}
-.tag{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--gold);font-size:18px}
-pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:16px;padding:18px 20px;font-size:15px;line-height:1.6;overflow-x:auto;color:#e8eee6}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.tile svg{width:100%;max-width:150px;height:auto}
+.tile p{color:var(--soft);font-size:16px}
+.tag{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--gold);font-size:17px}
+pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:16px;padding:16px 20px;font-size:15px;line-height:1.6;overflow-x:auto;color:#e8eee6}
 .k{color:var(--gold)}.c{color:#83a597}.s{color:#9fe0ad}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .bar{position:fixed;z-index:3;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:12px max(4vw,14px);background:linear-gradient(transparent,rgba(8,26,20,.92) 40%)}
@@ -51,27 +56,48 @@ pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:1
 .notes{position:fixed;z-index:4;right:max(4vw,14px);bottom:76px;width:min(440px,92vw);background:#fbf7ec;color:#1d2a24;border-radius:16px;padding:18px 20px;box-shadow:0 18px 40px rgba(0,0,0,.45);font-size:16px;display:none}
 .notes.on{display:block}
 .notes b{display:block;font-family:'Fredoka',sans-serif;margin-bottom:6px;color:#9d1d30}
-@media(max-width:760px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}pre{font-size:13px}.bar .lbl{display:none}}
+.lvb{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;background:#0a1f18;color:var(--ink);border:2px solid var(--line);margin-right:10px}
+.lvb::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--c)}
+.lvb.alle{--c:#5cc68a}.lvb.mittel{--c:#f3c45a}.lvb.profi{--c:#e0364f}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.bob{animation:bob 3s ease-in-out infinite}
+@media(max-width:760px){.split,.grid3{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}pre{font-size:13px}.bar .lbl{display:none}}
 </style>
+
+<!-- Figuren, die alle Folien wiederverwenden -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="gift" viewBox="0 0 120 120"><ellipse cx="60" cy="114" rx="46" ry="5" fill="#000" opacity=".25"/><rect x="14" y="46" width="92" height="66" rx="8" fill="#e0364f"/><rect x="14" y="46" width="30" height="66" rx="8" fill="#f06b80" opacity=".35"/><rect x="8" y="32" width="104" height="20" rx="6" fill="#c42a42"/><rect x="52" y="32" width="16" height="80" fill="#f3c45a"/><path d="M60 32 C40 6 22 18 40 32 M60 32 C80 6 98 18 80 32" stroke="#f3c45a" stroke-width="7" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="gift2" viewBox="0 0 120 120"><ellipse cx="60" cy="114" rx="46" ry="5" fill="#000" opacity=".25"/><rect x="14" y="46" width="92" height="66" rx="8" fill="#4a90d9"/><rect x="8" y="32" width="104" height="20" rx="6" fill="#3a76b8"/><rect x="52" y="32" width="16" height="80" fill="#f4f6f0"/><path d="M60 32 C40 6 22 18 40 32 M60 32 C80 6 98 18 80 32" stroke="#f4f6f0" stroke-width="7" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="elf" viewBox="0 0 100 150"><ellipse cx="50" cy="146" rx="30" ry="4" fill="#000" opacity=".25"/><path d="M28 140 L30 92 Q50 80 70 92 L72 140Z" fill="#2f9a63"/><rect x="28" y="108" width="44" height="7" fill="#6b3f24"/><rect x="45" y="107" width="10" height="9" fill="#f3c45a"/><circle cx="50" cy="66" r="22" fill="#f6d2b4"/><circle cx="42" cy="66" r="3" fill="#1d2a24"/><circle cx="58" cy="66" r="3" fill="#1d2a24"/><path d="M43 76 Q50 82 57 76" stroke="#9d1d30" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="36" cy="73" r="4" fill="#f2a0a0" opacity=".7"/><circle cx="64" cy="73" r="4" fill="#f2a0a0" opacity=".7"/><path d="M26 56 Q50 -6 84 22 L72 50 Z" fill="#e0364f"/><rect x="24" y="48" width="52" height="10" rx="5" fill="#f4f6f0"/><circle cx="86" cy="22" r="7" fill="#f4f6f0"/><path d="M28 64 L18 56 L28 72Z M72 64 L82 56 L72 72Z" fill="#f6d2b4"/></symbol>
+<symbol id="sack" viewBox="0 0 140 140"><ellipse cx="70" cy="134" rx="54" ry="5" fill="#000" opacity=".25"/><path d="M50 30 Q20 60 22 100 Q24 132 70 132 Q116 132 118 100 Q120 60 90 30Z" fill="#9d2436"/><path d="M50 30 Q32 70 40 120" stroke="#c43a4f" stroke-width="10" fill="none" opacity=".5" stroke-linecap="round"/><path d="M46 26 L94 26 L88 36 L52 36Z" fill="#7a1c2b"/><rect x="48" y="30" width="44" height="8" rx="4" fill="#f3c45a"/><rect x="58" y="6" width="24" height="22" rx="4" fill="#f3c45a"/><rect x="66" y="6" width="8" height="22" fill="#e0364f"/></symbol>
+<symbol id="list" viewBox="0 0 110 140"><ellipse cx="55" cy="136" rx="40" ry="4" fill="#000" opacity=".25"/><rect x="14" y="10" width="82" height="120" rx="6" fill="#fbf7ec"/><path d="M14 16 Q4 10 14 4 L96 4 Q106 10 96 16" fill="#e8dfc8"/><g stroke="#9d1d30" stroke-width="4" stroke-linecap="round"><path d="M28 36 H82"/><path d="M28 56 H74"/><path d="M28 76 H80"/><path d="M28 96 H62"/></g><circle cx="82" cy="110" r="12" fill="#e0364f"/><path d="M76 110 L81 115 L89 105" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="house" viewBox="0 0 140 140"><ellipse cx="70" cy="134" rx="58" ry="5" fill="#000" opacity=".25"/><rect x="22" y="62" width="96" height="70" fill="#8a4b2a"/><rect x="22" y="62" width="24" height="70" fill="#a65d36"/><path d="M10 66 L70 16 L130 66Z" fill="#f4f6f0"/><path d="M18 66 L70 24 L122 66Z" fill="#c42a42"/><rect x="58" y="92" width="26" height="40" rx="3" fill="#3b2213"/><circle cx="78" cy="113" r="2.5" fill="#f3c45a"/><rect x="30" y="80" width="20" height="18" fill="#f3c45a"/><rect x="92" y="80" width="20" height="18" fill="#f3c45a"/></symbol>
+<symbol id="bench" viewBox="0 0 220 120"><ellipse cx="110" cy="114" rx="100" ry="5" fill="#000" opacity=".25"/><rect x="10" y="40" width="200" height="18" rx="4" fill="#a65d36"/><rect x="10" y="40" width="200" height="6" rx="3" fill="#c7794a"/><rect x="24" y="58" width="14" height="56" fill="#6b3f24"/><rect x="182" y="58" width="14" height="56" fill="#6b3f24"/><rect x="40" y="86" width="140" height="8" fill="#6b3f24"/></symbol>
+<symbol id="deer" viewBox="0 0 140 140"><ellipse cx="70" cy="136" rx="40" ry="4" fill="#000" opacity=".25"/><path d="M48 40 L36 10 M36 22 L24 16 M42 28 L30 30 M92 40 L104 10 M104 22 L116 16 M98 28 L110 30" stroke="#6b3f24" stroke-width="6" stroke-linecap="round"/><ellipse cx="40" cy="52" rx="12" ry="7" fill="#8a5a3a" transform="rotate(-25 40 52)"/><ellipse cx="100" cy="52" rx="12" ry="7" fill="#8a5a3a" transform="rotate(25 100 52)"/><path d="M48 96 L44 132 L96 132 L92 96Z" fill="#8a5a3a"/><ellipse cx="70" cy="72" rx="28" ry="32" fill="#a0693f"/><ellipse cx="70" cy="88" rx="16" ry="13" fill="#d9a77c"/><circle cx="58" cy="64" r="4" fill="#1d2a24"/><circle cx="82" cy="64" r="4" fill="#1d2a24"/><circle cx="70" cy="84" r="9" fill="#e0364f"/><circle cx="67" cy="81" r="3" fill="#ff9aa8"/></symbol>
+<symbol id="sleigh" viewBox="0 0 180 120"><ellipse cx="90" cy="116" rx="80" ry="4" fill="#000" opacity=".25"/><path d="M20 102 H150 Q172 102 170 84" stroke="#f3c45a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M50 92 V102 M120 92 V102" stroke="#f3c45a" stroke-width="6"/><path d="M24 40 Q24 92 60 92 H140 Q160 92 160 70 V56 H120 Q110 56 106 40Z" fill="#e0364f"/><path d="M24 40 H106" stroke="#f3c45a" stroke-width="6" stroke-linecap="round"/><rect x="40" y="18" width="34" height="30" rx="4" fill="#4a90d9"/><rect x="54" y="18" width="7" height="30" fill="#f4f6f0"/><rect x="72" y="26" width="28" height="22" rx="4" fill="#f3c45a"/></symbol>
+</defs>
+</svg>
+
 <canvas id="snow" aria-hidden="true"></canvas>
 <main class="deck" id="deck">
 
 <style>
 .cover{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
-.cover h1{font-size:clamp(46px,7.5vw,104px);font-weight:700}
+.cover h1{font-size:clamp(40px,5.2vw,80px);font-weight:700}
 .cover h1 span{color:var(--red)}
 .tree{width:100%;max-width:460px;justify-self:center}
 .tree text{font:700 13px 'JetBrains Mono',monospace;fill:#1d2a24}
 @keyframes twinkle{50%{opacity:.35}}
-.star{animation:twinkle 2.4s ease-in-out infinite;transform-origin:center}
+.star{animation:twinkle 2.4s ease-in-out infinite}
 @media(max-width:760px){.cover{grid-template-columns:minmax(0,1fr)}.tree{max-width:300px}}
 </style>
-<section class="slide" data-notes="Begrüßung. Heute geht es darum, wie wir unsere rund 70 globalen JavaScript-Dateien in saubere CommonJS-Module verwandeln – erzählt als Weihnachtsgeschichte aus der Wichtel-Werkstatt. Dauer ca. 30 Minuten, es gibt Live-Demos und am Ende ein Quiz.">
+<section class="slide" data-notes="Begrüßung. Heute geht es darum, wie wir unsere rund 70 globalen JavaScript-Dateien in saubere CommonJS-Module verwandeln – erzählt als Weihnachtsgeschichte aus der Wichtel-Werkstatt. Dauer ca. 30 Minuten, mit Live-Demos.">
 <div class="in cover">
 <div style="display:flex;flex-direction:column;gap:22px">
 <p class="kick">Tech-Talk zum Advent</p>
 <h1>CommonJS unterm <span>Weihnachtsbaum</span></h1>
-<p class="lead">Wie aus 70 globalen Skripten ordentlich verpackte Module werden – und warum der Weihnachtsmann dabei Zeit spart.</p>
+<p class="lead">Von 70 globalen Skripten zu ordentlich verpackten Modulen.</p>
 <div class="row"><button class="pri" data-go="1">Los geht’s →</button><span style="color:var(--soft);font-size:15px">Pfeiltasten blättern · N zeigt Notizen</span></div>
 </div>
 <svg class="tree" viewBox="0 0 400 470" role="img" aria-label="Tannenbaum mit Kugeln, die Modulnamen tragen">
@@ -84,145 +110,152 @@ pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:1
 <polygon points="200,210 360,410 290,410" fill="#3aa070" opacity=".35"/>
 <path d="M120 250 Q200 290 290 240 M95 345 Q205 395 320 330" stroke="#f3c45a" stroke-width="4" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>
 <g class="star"><polygon points="200,18 210,46 240,46 216,62 225,90 200,73 175,90 184,62 160,46 190,46" fill="#f3c45a"/></g>
-<g><circle cx="160" cy="175" r="26" fill="#e0364f"/><text x="160" y="180" text-anchor="middle" fill="#fff" style="fill:#fff">fs</text></g>
-<g><circle cx="250" cy="260" r="32" fill="#f3c45a"/><text x="250" y="265" text-anchor="middle">util</text></g>
-<g><circle cx="130" cy="320" r="30" fill="#f4f6f0"/><text x="130" y="325" text-anchor="middle">log</text></g>
-<g><circle cx="275" cy="375" r="28" fill="#e0364f"/><text x="275" y="380" text-anchor="middle" style="fill:#fff">db</text></g>
-<g><circle cx="190" cy="365" r="22" fill="#9fd0ff"/><text x="190" y="370" text-anchor="middle">api</text></g>
-<rect x="250" y="420" width="70" height="44" rx="6" fill="#e0364f"/><rect x="280" y="420" width="10" height="44" fill="#f3c45a"/>
-<rect x="80" y="428" width="60" height="36" rx="6" fill="#f3c45a"/><rect x="104" y="428" width="10" height="36" fill="#e0364f"/>
+<circle cx="160" cy="175" r="26" fill="#e0364f"/><text x="160" y="180" text-anchor="middle" style="fill:#fff">fs</text>
+<circle cx="250" cy="260" r="32" fill="#f3c45a"/><text x="250" y="265" text-anchor="middle">util</text>
+<circle cx="130" cy="320" r="30" fill="#f4f6f0"/><text x="130" y="325" text-anchor="middle">log</text>
+<circle cx="275" cy="375" r="28" fill="#e0364f"/><text x="275" y="380" text-anchor="middle" style="fill:#fff">db</text>
+<circle cx="190" cy="365" r="22" fill="#9fd0ff"/><text x="190" y="370" text-anchor="middle">api</text>
+<use href="#gift" x="240" y="400" width="80" height="70"/>
+<use href="#gift2" x="76" y="410" width="64" height="58"/>
 </svg>
 </div>
 </section>
 
 <style>
-.bench{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.elf{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;font-size:14px}
-.elf pre{font-size:13px;padding:10px 12px;margin-top:8px}
-.elf.move{cursor:grab}
-.result{border-radius:16px;padding:18px 20px;background:#3b1820;border:2px solid var(--red)}
+.scene{max-width:760px;margin:0 auto;width:100%}
+.elves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.elfc{display:flex;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px}
+.elfc svg{width:46px;flex:none}
+.elfc code{font-size:14px;color:var(--soft)}
+.elfc b{display:block;font-size:15px}
+.result{border-radius:16px;padding:14px 18px;background:#3b1820;border:2px solid var(--red);font-size:18px}
 .result.ok{background:#173f2b;border-color:#5cc68a}
-.order{font-family:'JetBrains Mono',monospace;color:var(--gold)}
-@media(max-width:760px){.bench{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.elves{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="slide" data-lvl="alle" data-notes="Unser Status quo: Alle Dateien landen im selben globalen Scope – wie Wichtel, die alle an einer einzigen Werkbank arbeiten. Demo: Ladereihenfolge mischen und zeigen, dass immer der Letzte gewinnt. Genau das passiert bei uns, wenn zwei der 70 Dateien denselben Funktionsnamen benutzen.">
+<section class="slide" data-lvl="alle" data-notes="Unser Status quo: Alle Dateien landen im selben globalen Scope – wie Wichtel, die alle an einer einzigen Werkbank arbeiten. Anna legt einen Teddy hin, Ben legt ein Fahrrad drüber, Cara bringt ihre eigene verpacken-Funktion mit. Demo: Reihenfolge mischen – immer gewinnt, wer zuletzt geladen wird. Genau das passiert bei uns, wenn zwei der 70 Dateien denselben Namen benutzen.">
 <div class="in">
 <p class="kick">Kapitel 1 · Die Werkstatt heute</p>
 <h2>Alle Wichtel, eine Werkbank</h2>
-<p class="lead">Unsere rund 70 Skripte legen alles in den globalen Scope. Wer zuletzt geladen wird, überschreibt die anderen – ganz ohne Fehlermeldung.</p>
-<div class="bench" id="bench"></div>
-<div class="row"><button class="pri" id="mix">Ladereihenfolge mischen</button><span>Reihenfolge: <span class="order" id="ord"></span></span></div>
+<svg class="ill scene" viewBox="0 0 760 230" role="img" aria-label="Drei Wichtel an einer gemeinsamen Werkbank mit der Aufschrift global">
+<use href="#bench" x="200" y="100" width="360" height="130"/>
+<use href="#gift" x="300" y="70" width="80" height="80"/>
+<use href="#gift2" x="400" y="80" width="70" height="70"/>
+<use href="#elf" x="90" y="70" width="110" height="160" class="bob"/>
+<use href="#elf" x="560" y="70" width="110" height="160"/>
+<rect x="300" y="14" width="160" height="40" rx="20" fill="#0a1f18" stroke="#f3c45a" stroke-width="2"/>
+<text x="380" y="41" text-anchor="middle" class="mono" style="fill:#f3c45a;font-size:20px">global</text>
+</svg>
+<div class="elves" id="elves"></div>
+<div class="row"><button class="pri" id="mix">Ladereihenfolge mischen</button></div>
 <div class="result" id="res" aria-live="polite"></div>
 </div>
 </section>
 
-<style>
-.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.legend{display:flex;flex-wrap:wrap;gap:12px}
-.lvb{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;background:#0a1f18;color:var(--ink);border:2px solid var(--line);margin-right:10px}
-.lvb::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--c)}
-.lvb.alle{--c:#5cc68a}.lvb.mittel{--c:#f3c45a}.lvb.profi{--c:#e0364f}
-@media(max-width:760px){.gl{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="slide" data-lvl="alle" data-notes="Damit alle mitkommen, egal wie viel JavaScript-Erfahrung: vier Begriffe in Werkstatt-Sprache. Die farbigen Marken oben auf jeder Folie zeigen, wie tief es technisch geht – bei Rot dürfen Einsteiger entspannt Plätzchen essen, die Kernaussage steht trotzdem immer in der großen Zeile.">
+<section class="slide" data-lvl="alle" data-notes="Damit alle mitkommen, vier Begriffe in Werkstatt-Sprache. Scope: der Raum, in dem ein Wichtel arbeitet. Global: die Werkbank im Flur, an der jeder alles anfassen kann. Modul: eine eigene Werkstatt mit Tür – raus geht nur, was verpackt wird. Cache: der Sack, in dem fertige Geschenke aufbewahrt werden. Die farbigen Marken oben zeigen, wie tief es technisch geht.">
 <div class="in">
 <p class="kick">Kapitel 1 · Kurz erklärt</p>
-<h2>Vier Wörter, dann können alle mitreden</h2>
-<div class="gl">
-<div class="card"><span class="tag">Scope</span><h3>Der Raum, in dem ein Wichtel arbeitet</h3><p>Bestimmt, wer welche Variable sehen kann. Was im Raum liegt, sieht nur, wer drin ist.</p></div>
-<div class="card"><span class="tag">global</span><h3>Die Werkbank im Flur</h3><p>Alle sehen sie, alle legen etwas ab – und jeder kann es aus Versehen wegnehmen.</p></div>
-<div class="card"><span class="tag">Modul</span><h3>Eine Werkstatt mit Tür</h3><p>Eine Datei mit eigenem Scope. Raus geht nur, was sie bewusst als Geschenk verpackt.</p></div>
-<div class="card"><span class="tag">Cache</span><h3>Der Sack des Weihnachtsmanns</h3><p>Einmal gebaut, wird ein Modul aufbewahrt und beim nächsten Wunsch nur noch herausgeholt.</p></div>
+<h2>Vier Wörter für alle</h2>
+<div class="grid4">
+<div class="tile"><svg viewBox="0 0 140 140" aria-hidden="true"><rect x="16" y="20" width="108" height="108" rx="10" fill="none" stroke="#f3c45a" stroke-width="4" stroke-dasharray="8 8"/><use href="#elf" x="40" y="30" width="60" height="96"/></svg><span class="tag">Scope</span><p>der Raum eines Wichtels</p></div>
+<div class="tile"><svg viewBox="0 0 140 140" aria-hidden="true"><use href="#bench" x="0" y="50" width="140" height="80"/><use href="#gift" x="40" y="22" width="56" height="56"/></svg><span class="tag">global</span><p>die Werkbank im Flur</p></div>
+<div class="tile"><svg viewBox="0 0 140 140" aria-hidden="true"><use href="#house" x="0" y="0" width="140" height="140"/></svg><span class="tag">Modul</span><p>Werkstatt mit Tür</p></div>
+<div class="tile"><svg viewBox="0 0 140 140" aria-hidden="true"><use href="#sack" x="0" y="0" width="140" height="140"/></svg><span class="tag">Cache</span><p>der Sack für Fertiges</p></div>
 </div>
-<div class="legend"><span class="lvb alle">Für alle</span><span class="lvb mittel">Mit Vorwissen</span><span class="lvb profi">Deep Dive</span></div>
+<div class="row"><span class="lvb alle">Für alle</span><span class="lvb mittel">Mit Vorwissen</span><span class="lvb profi">Deep Dive</span></div>
 </div>
 </section>
 
-<section class="slide" data-lvl="alle" data-notes="Kurze Geschichte: 2009 startete die Initiative als ServerJS, wurde dann in CommonJS umbenannt. Ziel: JavaScript außerhalb des Browsers mit einem Modulsystem. Node.js hat es populär gemacht, und Rhino unterstützt CommonJS Modules seit Version 1.7R3. Drei Begriffe reichen fürs Verständnis.">
+<section class="slide" data-lvl="alle" data-notes="CommonJS gibt es seit 2009, gestartet als ServerJS, bekannt geworden durch Node.js – und in Rhino eingebaut. Drei Zutaten: require ist der Wunschzettel, module.exports das Geschenk, exports eine Abkürzung dorthin – mit einer Falle, die gleich kommt.">
 <div class="in">
 <p class="kick">Kapitel 2 · Was ist CommonJS?</p>
-<h2>Ein Modulsystem mit nur drei Zutaten</h2>
-<p class="lead">Seit 2009 der Standard für JavaScript außerhalb des Browsers – bekannt durch Node.js und auch in Rhino eingebaut. Jede Datei bekommt ihren eigenen, privaten Scope.</p>
+<h2>Drei Zutaten, mehr nicht</h2>
 <div class="grid3">
-<div class="card"><span class="tag">require()</span><h3>Der Wunschzettel</h3><p>Fordert ein anderes Modul an und bekommt dessen Exporte zurück.</p></div>
-<div class="card"><span class="tag">module.exports</span><h3>Das Geschenk</h3><p>Das, was ein Modul nach außen herausgibt. Alles andere bleibt privat in der Werkstatt.</p></div>
-<div class="card"><span class="tag">exports</span><h3>Die Abkürzung</h3><p>Ein Verweis auf <code>module.exports</code> – praktisch, aber mit einer Falle, die wir gleich sehen.</p></div>
+<div class="tile"><svg viewBox="0 0 110 140" aria-hidden="true"><use href="#list" width="110" height="140"/></svg><span class="tag">require()</span><p>der Wunschzettel</p></div>
+<div class="tile"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#gift" width="120" height="120"/></svg><span class="tag">module.exports</span><p>das Geschenk</p></div>
+<div class="tile"><svg viewBox="0 0 160 120" aria-hidden="true"><path d="M12 64 H112" stroke="#f3c45a" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 16"/><path d="M100 46 L124 64 L100 82" stroke="#f3c45a" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><use href="#gift" x="112" y="34" width="48" height="48"/></svg><span class="tag">exports</span><p>die Abkürzung dorthin</p></div>
 </div>
 </div>
 </section>
 
-<section class="slide" data-lvl="alle" data-notes="Links das Modul: privater Zähler, nur das Objekt mit packen wird exportiert. Rechts der Aufrufer: require liefert genau dieses Objekt. Die Variable zaehler ist von außen unerreichbar – das ist der eigentliche Gewinn gegenüber globalen Skripten.">
+<style>
+.wrap3{display:grid;grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr);gap:20px;align-items:center}
+.mid{display:flex;flex-direction:column;align-items:center;gap:6px}
+.mid svg{width:150px}
+@media(max-width:860px){.wrap3{grid-template-columns:minmax(0,1fr)}.mid svg{width:110px}}
+</style>
+<section class="slide" data-lvl="alle" data-notes="Links das Modul: privater Zähler, nur das Objekt mit packen wird exportiert. Rechts der Aufrufer: require liefert genau dieses Objekt. Die Variable zaehler ist von außen unerreichbar – das ist der eigentliche Gewinn gegenüber globalen Skripten. Abhängigkeiten stehen ab jetzt oben in der Datei.">
 <div class="in">
 <p class="kick">Kapitel 2 · Ein Modul ist ein Geschenk</p>
-<h2>Innen privat, außen hübsch verpackt</h2>
-<div class="grid2">
-<div style="display:flex;flex-direction:column;gap:8px"><span class="tag">geschenke.js</span>
-<pre><span class="k">var</span> zaehler = <span class="s">0</span>;   <span class="c">// privat!</span>
+<h2>Innen privat, außen verpackt</h2>
+<div class="wrap3">
+<pre><span class="c">// geschenke.js</span>
+<span class="k">var</span> zaehler = <span class="s">0</span>; <span class="c">// privat</span>
 
 <span class="k">function</span> packen(name) {
   zaehler++;
-  <span class="k">return</span> <span class="s">'🎁 '</span> + name + <span class="s">' (#'</span> + zaehler + <span class="s">')'</span>;
+  <span class="k">return</span> <span class="s">'🎁 '</span> + name;
 }
 
-module.exports = { packen: packen };</pre></div>
-<div style="display:flex;flex-direction:column;gap:8px"><span class="tag">bescherung.js</span>
-<pre><span class="k">var</span> geschenke = require(<span class="s">'./geschenke'</span>);
+module.exports = {
+  packen: packen
+};</pre>
+<div class="mid"><svg viewBox="0 0 150 150" aria-hidden="true"><use href="#gift" x="15" y="0" width="120" height="120" class="bob"/><path d="M20 140 H120 M106 130 L124 140 L106 150" stroke="#f3c45a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<pre><span class="c">// bescherung.js</span>
+<span class="k">var</span> g = require(<span class="s">'./geschenke'</span>);
 
-geschenke.packen(<span class="s">'Lego'</span>);
-<span class="c">// → '🎁 Lego (#1)'</span>
+g.packen(<span class="s">'Lego'</span>);
+<span class="c">// → '🎁 Lego'</span>
 
-geschenke.zaehler;
-<span class="c">// → undefined – bleibt in der Werkstatt</span></pre></div>
-</div>
-<p class="lead">Kein Name landet mehr zufällig im globalen Scope. Abhängigkeiten stehen oben in der Datei, nicht im Kopf der Entwickler.</p>
-</div>
-</section>
-
-<section class="slide" data-lvl="profi" data-notes="Blick unter das Geschenkpapier: Ein require ist erstaunlich wenig Code. Cache prüfen, leeres module-Objekt anlegen, sofort in den Cache legen (deshalb funktionieren Zyklen), dann den Code mit exports, module und require ausführen und module.exports zurückgeben. Node packt den Code dafür in eine Funktion, Rhino gibt jedem Modul einen eigenen Scope mit genau diesen drei Namen – die Wirkung ist dieselbe. Genau dieser Code steckt in der Live-Demo auf der nächsten Folie.">
-<div class="in">
-<p class="kick">Kapitel 2 · Unter dem Geschenkpapier</p>
-<h2>Ein require in 12 Zeilen</h2>
-<div class="grid2">
-<pre><span class="k">var</span> cache = {};
-
-<span class="k">function</span> require(id) {
-  <span class="k">if</span> (cache[id]) <span class="k">return</span> cache[id].exports; <span class="c">// ①</span>
-
-  <span class="k">var</span> module = { id: id, exports: {} };
-  cache[id] = module;                       <span class="c">// ②</span>
-
-  <span class="k">var</span> code = ladeDatei(aufloesen(id));
-  <span class="k">var</span> fn = <span class="k">new</span> Function(
-    <span class="s">'exports'</span>, <span class="s">'require'</span>, <span class="s">'module'</span>, code);
-  fn(module.exports, require, module);      <span class="c">// ③</span>
-
-  <span class="k">return</span> module.exports;                    <span class="c">// ④</span>
-}</pre>
-<div style="display:flex;flex-direction:column;gap:12px">
-<div class="card"><span class="tag">① Cache</span><p>Schon im Sack? Dann sofort zurückgeben – kein zweites Ausführen.</p></div>
-<div class="card"><span class="tag">② Früh eintragen</span><p>Das Modul liegt im Cache, bevor sein Code läuft. Darum enden Zyklen nicht in einer Endlosschleife.</p></div>
-<div class="card"><span class="tag">③ Eigener Scope</span><p><code>var</code> im Modul bleibt lokal. Rhino legt dafür einen eigenen Scope mit <code>exports</code>, <code>require</code> und <code>module</code> an.</p></div>
-<div class="card"><span class="tag">④ Rückgabe</span><p>Zurück kommt <code>module.exports</code> – nicht die Variable <code>exports</code>. Das erklärt gleich die Falle.</p></div>
-</div>
+g.zaehler;
+<span class="c">// → undefined</span></pre>
 </div>
 </div>
 </section>
 
 <style>
-.lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start}
-.log{background:var(--code);border:2px solid var(--line);border-radius:16px;padding:14px 16px;font:14px/1.7 'JetBrains Mono',monospace;min-height:230px;max-height:300px;overflow-y:auto}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fl{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.fl svg{width:84px;height:84px}
+.fl .n{font-family:'Fredoka',sans-serif;font-weight:700;color:var(--gold);font-size:20px}
+.fl p{font-size:15px;color:var(--soft)}
+@media(max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="slide" data-lvl="profi" data-notes="Blick unter das Geschenkpapier: Ein require ist erstaunlich wenig Code. Erstens im Sack nachsehen. Zweitens ein leeres Paket anlegen und SOFORT in den Sack legen – deshalb funktionieren Zyklen. Drittens den Code im eigenen Raum ausführen, mit exports, require und module. Viertens module.exports zurückgeben – nicht die Variable exports. Genau dieser Code läuft auf der nächsten Folie live.">
+<div class="in">
+<p class="kick">Kapitel 2 · Unter dem Geschenkpapier</p>
+<h2>Ein require in 12 Zeilen</h2>
+<div class="flow">
+<div class="fl"><svg viewBox="0 0 140 140" aria-hidden="true"><use href="#sack" width="140" height="140"/></svg><span class="n">① im Sack?</span><p>dann sofort zurück</p></div>
+<div class="fl"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="46" width="92" height="66" rx="8" fill="none" stroke="#f3c45a" stroke-width="5" stroke-dasharray="10 8"/></svg><span class="n">② leeres Paket</span><p>sofort in den Sack</p></div>
+<div class="fl"><svg viewBox="0 0 140 140" aria-hidden="true"><use href="#house" width="140" height="140"/></svg><span class="n">③ eigener Raum</span><p>Code ausführen</p></div>
+<div class="fl"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#gift" width="120" height="120"/></svg><span class="n">④ Geschenk raus</span><p>module.exports</p></div>
+</div>
+<pre><span class="k">function</span> require(id) {
+  <span class="k">if</span> (cache[id]) <span class="k">return</span> cache[id].exports;            <span class="c">// ①</span>
+  <span class="k">var</span> module = { id: id, exports: {} };
+  cache[id] = module;                                  <span class="c">// ②</span>
+  <span class="k">var</span> fn = <span class="k">new</span> Function(<span class="s">'exports'</span>, <span class="s">'require'</span>, <span class="s">'module'</span>, ladeDatei(id));
+  fn(module.exports, require, module);                 <span class="c">// ③</span>
+  <span class="k">return</span> module.exports;                               <span class="c">// ④</span>
+}</pre>
+</div>
+</section>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;align-items:start}
+.log{background:var(--code);border:2px solid var(--line);border-radius:16px;padding:14px 16px;font:14px/1.7 'JetBrains Mono',monospace;min-height:220px;max-height:280px;overflow-y:auto}
 .log div.run{color:var(--gold)}.log div.hit{color:#9fe0ad}.log div.out{color:#e8eee6}
-.sack{position:relative;background:#7a2130;border-radius:40% 40% 24px 24px;padding:46px 18px 20px;min-height:200px;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;justify-content:center}
-.sack::before{content:'';position:absolute;top:10px;left:50%;width:70px;height:14px;margin-left:-35px;border-radius:8px;background:var(--gold)}
-.pkg{background:var(--gold);color:#3b2a00;border-radius:8px;padding:8px 12px;font:700 14px 'JetBrains Mono',monospace}
-.cnt{font-size:15px;color:var(--soft)}
+.sackbox{position:relative}
+.sackbox svg{width:100%;max-width:340px;display:block;margin:0 auto}
+.pkgs{position:absolute;left:0;right:0;top:46%;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 22%}
+.pkg{background:var(--gold);color:#3b2a00;border-radius:8px;padding:6px 10px;font:700 13px 'JetBrains Mono',monospace}
+.cnt{font-size:15px;color:var(--soft);text-align:center}
 @media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="slide" data-lvl="alle" data-notes="Live-Demo: Erst rentier anfordern – das Modul wird ausgeführt und landet im Sack. Nochmal anfordern: kommt aus dem Cache, wird nicht neu ausgeführt. Dann schlitten – der braucht selbst das rentier, das schon im Sack liegt. Der Zähler in ziehen läuft weiter, weil alle dieselbe Instanz teilen. Merke: Ein Modul ist ein Singleton pro Require-Instanz.">
+<section class="slide" data-lvl="alle" data-notes="Live-Demo: Erst rentier anfordern – das Modul wird ausgeführt und landet im Sack. Nochmal anfordern: kommt aus dem Cache, wird nicht neu ausgeführt. Dann schlitten – der braucht selbst das rentier, das schon im Sack liegt. Der Kilometerzähler läuft weiter, weil alle dieselbe Instanz teilen. Merke: ein Modul ist ein Singleton.">
 <div class="in">
 <p class="kick">Kapitel 2 · Live in der Werkstatt</p>
-<h2>require() und der Sack des Weihnachtsmanns</h2>
-<p class="lead">Jedes Modul wird beim ersten <code>require</code> genau einmal ausgeführt. Danach liegt es im Sack – dem Cache – und alle bekommen dieselbe Instanz.</p>
+<h2>Jedes Modul nur einmal gebaut</h2>
 <div class="lab">
 <div style="display:flex;flex-direction:column;gap:12px">
 <div class="row">
@@ -233,235 +266,194 @@ geschenke.zaehler;
 <div class="row"><button class="pri" id="fahr">schlitten.losfahren()</button><button id="clr">Sack leeren</button></div>
 <div class="log" id="log" aria-live="polite"><div class="out">// Klick auf einen Wunschzettel …</div></div>
 </div>
-<div style="display:flex;flex-direction:column;gap:10px">
-<div class="sack" id="sack" aria-label="Cache"></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="sackbox"><svg viewBox="0 0 140 140" role="img" aria-label="Sack des Weihnachtsmanns als Cache"><use href="#sack" width="140" height="140"/></svg><div class="pkgs" id="sackpk"></div></div>
 <p class="cnt" id="cnt"></p>
 </div>
 </div>
 </div>
 </section>
 
-<section class="slide" data-lvl="mittel" data-notes="Wie findet require eine Datei? Relative IDs mit ./ oder ../ werden vom aufrufenden Modul aus aufgelöst. Top-Level-IDs ohne Punkt werden in den konfigurierten Modulpfaden gesucht. Anders als Node gibt es in Rhino keine node_modules-Suche – nur die Pfade, die wir in Java konfigurieren. Endung .js darf man weglassen.">
+<section class="slide" data-lvl="mittel" data-notes="Wie findet require eine Datei? Mit Punkt am Anfang, also ./ oder ../, wird neben der anfragenden Datei gesucht. Ohne Punkt in den Modulpfaden, die unser System kennt. Anders als Node gibt es keine node_modules-Suche. Die Endung .js darf man weglassen.">
 <div class="in">
 <p class="kick">Kapitel 2 · Die Route des Schlittens</p>
-<h2>Wo sucht require eigentlich?</h2>
-<div class="grid2">
-<div class="card"><span class="tag">require('./rentier')</span><h3>Relativ – vom Absender aus</h3><p>Beginnt mit <code>./</code> oder <code>../</code>: Gesucht wird neben der Datei, die gerade anfragt. Die Endung <code>.js</code> darf fehlen.</p></div>
-<div class="card"><span class="tag">require('werkzeug/kleber')</span><h3>Top-Level – aus den Modulpfaden</h3><p>Ohne Punkt am Anfang: gesucht wird in den Modulpfaden, die das System kennt. In Rhino gibt es keine <code>node_modules</code>-Suche.</p></div>
+<h2>Wo sucht require?</h2>
+<svg class="ill" viewBox="0 0 1000 380" role="img" aria-label="Zwei Wege: relativ neben der Datei, top-level aus dem Modulordner">
+<rect x="380" y="20" width="240" height="64" rx="16" fill="#1c4a3a" stroke="#f3c45a" stroke-width="3"/>
+<text x="500" y="61" text-anchor="middle" class="mono" style="font-size:22px;fill:#f3c45a">Modulordner</text>
+<path d="M440 84 Q300 120 250 170 M560 84 Q700 120 750 170" stroke="#2c6350" stroke-width="5" fill="none"/>
+<rect x="140" y="170" width="220" height="56" rx="14" fill="#1c4a3a" stroke="#2c6350" stroke-width="3"/>
+<text x="250" y="206" text-anchor="middle" class="mono" style="font-size:20px">werkzeug/</text>
+<rect x="640" y="170" width="220" height="56" rx="14" fill="#1c4a3a" stroke="#2c6350" stroke-width="3"/>
+<text x="750" y="206" text-anchor="middle" class="mono" style="font-size:20px">werkstatt/</text>
+<use href="#gift" x="200" y="250" width="100" height="100"/>
+<text x="250" y="372" text-anchor="middle" class="mono" style="font-size:17px">kleber.js</text>
+<use href="#deer" x="620" y="250" width="100" height="100"/>
+<text x="670" y="372" text-anchor="middle" class="mono" style="font-size:17px">rentier.js</text>
+<use href="#sleigh" x="770" y="262" width="120" height="85"/>
+<text x="830" y="372" text-anchor="middle" class="mono" style="font-size:17px">schlitten.js</text>
+<path d="M780 290 Q740 250 712 280" stroke="#9fe0ad" stroke-width="5" fill="none" stroke-dasharray="10 8" marker-end="url(#ah1)"/>
+<path d="M480 100 Q420 260 300 290" stroke="#f3c45a" stroke-width="5" fill="none" stroke-dasharray="10 8" marker-end="url(#ah2)"/>
+<defs><marker id="ah1" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#9fe0ad"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#f3c45a"/></marker></defs>
+</svg>
+<div class="row" style="gap:28px;justify-content:center">
+<span class="tag" style="color:#9fe0ad">require('./rentier') → nebenan</span>
+<span class="tag">require('werkzeug/kleber') → ab Modulordner</span>
 </div>
-<pre><span class="c">// Modulpfad: [unser-modulordner]/</span>
-werkzeug/kleber.js     <span class="c">← require('werkzeug/kleber')</span>
-werkstatt/rentier.js   <span class="c">← require('werkstatt/rentier')</span>
-werkstatt/schlitten.js <span class="c">← darin: require('./rentier')</span></pre>
 </div>
 </section>
 
 <style>
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.opt{text-align:left;border-radius:16px;padding:14px;height:auto;display:flex;flex-direction:column;gap:8px;background:var(--card)}
+.opt{text-align:left;border-radius:16px;padding:14px;height:auto;display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--card)}
+.opt svg{width:90px;height:90px;transition:opacity .3s}
 .opt pre{font-size:13px;padding:10px 12px;width:100%}
 .opt.right{border-color:#5cc68a;background:#173f2b}.opt.wrong{border-color:var(--red);background:#3b1820}
-.fb{min-height:52px;font-size:18px}
+.opt.right .full,.opt:not(.right) .empty{display:none}
+.fb{min-height:52px;font-size:19px;text-align:center}
 @media(max-width:760px){.opts{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="slide" data-lvl="mittel" data-notes="Publikum abstimmen lassen, dann klicken. Variante B ist die Falle: exports ist nur eine lokale Variable, die auf module.exports zeigt. Wer exports neu zuweist, kappt die Verbindung – exportiert wird weiterhin das leere Original. Faustregel: Ein Objekt komplett ersetzen immer über module.exports.">
+<section class="slide" data-lvl="mittel" data-notes="Publikum abstimmen lassen, dann klicken. Variante B ist die Falle: exports ist nur eine lokale Variable, die auf module.exports zeigt. Wer exports neu zuweist, kappt die Verbindung – zurückgegeben wird weiterhin das leere Original, siehe Schritt ④ von vorhin. Faustregel: Ein Objekt komplett ersetzen immer über module.exports.">
 <div class="in">
 <p class="kick">Kapitel 2 · Die exports-Falle</p>
 <h2>Welches Geschenk kommt leer an?</h2>
-<p class="lead">Alle drei Module wollen <code>gruss()</code> exportieren. Eines davon liefert ein leeres Paket. Welches?</p>
 <div class="opts" id="opts">
-<button class="opt" data-ok="0"><b>A</b><pre>exports.gruss = <span class="k">function</span> () {
-  <span class="k">return</span> <span class="s">'Ho ho ho'</span>;
-};</pre></button>
-<button class="opt" data-ok="1"><b>B</b><pre>exports = {
-  gruss: <span class="k">function</span> () {
-    <span class="k">return</span> <span class="s">'Ho ho ho'</span>;
-  }
-};</pre></button>
-<button class="opt" data-ok="0"><b>C</b><pre>module.exports = {
-  gruss: <span class="k">function</span> () {
-    <span class="k">return</span> <span class="s">'Ho ho ho'</span>;
-  }
-};</pre></button>
+<button class="opt" data-ok="0"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#gift" width="120" height="120"/></svg><pre>exports.gruss = gruss;</pre></button>
+<button class="opt" data-ok="1"><svg class="full" viewBox="0 0 120 120" aria-hidden="true"><use href="#gift" width="120" height="120"/></svg><svg class="empty" viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="46" width="92" height="66" rx="8" fill="none" stroke="#e0364f" stroke-width="5" stroke-dasharray="10 8"/><text x="60" y="92" text-anchor="middle" style="font:700 26px 'JetBrains Mono';fill:#e0364f">{}</text></svg><pre>exports = { gruss: gruss };</pre></button>
+<button class="opt" data-ok="0"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#gift" width="120" height="120"/></svg><pre>module.exports = { gruss: gruss };</pre></button>
 </div>
 <p class="fb" id="fb" aria-live="polite"></p>
 </div>
 </section>
 
-<section class="slide" data-lvl="profi" data-notes="Zyklen: rentier braucht schlitten, schlitten braucht rentier. CommonJS bricht die Schleife, indem das zweite Modul das halbfertige exports-Objekt des ersten bekommt. Das ist kein Absturz, aber eine stille Fehlerquelle. Bei der Migration der 70 Dateien werden wir solche versteckten Abhängigkeiten finden – Tipp: gemeinsame Teile in ein drittes Modul ziehen.">
+<section class="slide" data-lvl="profi" data-notes="Zyklen: rentier braucht schlitten, schlitten braucht rentier. CommonJS bricht die Schleife, weil das Paket schon vor dem Ausführen im Sack liegt – Schritt ②. Das zweite Modul bekommt aber ein halb gepacktes Geschenk. Wer Werte schon beim Laden ausliest, bekommt undefined. Bei der Migration der 70 Dateien werden wir solche versteckten Abhängigkeiten finden. Abhilfe: Gemeinsames in ein drittes Modul ziehen.">
 <div class="in">
-<p class="kick">Kapitel 2 · Wenn Rentier und Schlitten sich gegenseitig brauchen</p>
-<h2>Zyklen liefern halb gepackte Geschenke</h2>
-<div class="grid2">
-<pre><span class="c">// rentier.js</span>
-<span class="k">var</span> schlitten = require(<span class="s">'./schlitten'</span>);
-exports.name = <span class="s">'Rudolph'</span>;
-
-<span class="c">// schlitten.js</span>
-<span class="k">var</span> rentier = require(<span class="s">'./rentier'</span>);
-exports.zugtier = <span class="k">function</span> () {
-  <span class="k">return</span> rentier.name;
-};</pre>
-<div class="card"><h3>Was passiert?</h3><p>Lädt man <code>rentier</code> zuerst, bekommt <code>schlitten</code> ein noch unfertiges <code>exports</code> – <code>name</code> fehlt in diesem Moment noch.</p><p>Hier geht es gut, weil <code>rentier.name</code> erst beim Aufruf gelesen wird. Wer Werte schon beim Laden ausliest, bekommt <code>undefined</code>.</p><p><b style="color:var(--gold)">Abhilfe:</b> Gemeinsames in ein drittes Modul ziehen und Exporte erst beim Aufruf lesen.</p></div>
-</div>
+<p class="kick">Kapitel 2 · Rentier braucht Schlitten braucht Rentier</p>
+<h2>Zyklen liefern halbe Geschenke</h2>
+<svg class="ill" viewBox="0 0 1000 340" role="img" aria-label="Rentier und Schlitten verweisen gegenseitig aufeinander, zurück kommt ein halb gepacktes Geschenk">
+<use href="#deer" x="80" y="80" width="230" height="230"/>
+<use href="#sleigh" x="660" y="110" width="280" height="190"/>
+<path d="M310 140 Q500 20 680 140" stroke="#f3c45a" stroke-width="6" fill="none" marker-end="url(#ah3)"/>
+<text x="495" y="58" text-anchor="middle" class="mono" style="font-size:20px;fill:#f3c45a">require('./schlitten')</text>
+<path d="M680 250 Q500 330 320 250" stroke="#e0364f" stroke-width="6" fill="none" stroke-dasharray="12 10" marker-end="url(#ah4)"/>
+<text x="500" y="330" text-anchor="middle" class="mono" style="font-size:20px;fill:#ff8a9a">require('./rentier')</text>
+<g transform="translate(450 150)"><rect x="0" y="40" width="100" height="70" rx="8" fill="none" stroke="#f3c45a" stroke-width="5" stroke-dasharray="10 8"/><rect x="0" y="75" width="100" height="35" rx="6" fill="#e0364f"/><rect x="44" y="75" width="12" height="35" fill="#f3c45a"/></g>
+<defs><marker id="ah3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#f3c45a"/></marker><marker id="ah4" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#e0364f"/></marker></defs>
+</svg>
+<p class="lead" style="text-align:center;margin:0 auto">Abhilfe: Gemeinsames in ein drittes Modul ziehen.</p>
 </div>
 </section>
 
 <style>
-table{width:100%;border-collapse:collapse;font-size:16px}
-th{text-align:left;font-family:'Fredoka',sans-serif;font-weight:600;padding:12px 14px;background:#0a1f18;color:var(--gold)}
-td{padding:12px 14px;border-bottom:2px solid var(--line);vertical-align:top}
-td:first-child{color:var(--soft);font-weight:700}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--gold)}}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:center}
+.vs .tile svg{max-width:130px}
+.vs ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:17px}
+.vs li{color:var(--soft)}
+.vs .big{font-family:'Fredoka',sans-serif;font-size:40px;color:var(--gold)}
+.vs .yes{color:#9fe0ad;font-weight:700}.vs .no{color:#ff8a9a;font-weight:700}
+@media(max-width:760px){.vs{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="slide" data-lvl="mittel" data-notes="Die Frage kommt immer: Warum nicht gleich ES Modules? Kurz: Rhino 1.7 unterstützt import/export nicht, CommonJS dagegen schon eingebaut. Die Denkweise ist dieselbe – wer jetzt sauber in Modulen denkt, kann später leichter umsteigen.">
+<section class="slide" data-lvl="mittel" data-notes="Die Frage kommt immer: Warum nicht gleich ES Modules? Rhino 1.7 kann import und export nicht, CommonJS ist dagegen eingebaut. Die Denkweise ist dieselbe – wer jetzt in Modulen denkt, steigt später leichter um.">
 <div class="in">
 <p class="kick">Kapitel 2 · Zwei Geschenkpapiere</p>
 <h2>CommonJS oder ES Modules?</h2>
-<table class="stack">
-<thead><tr><th>Merkmal</th><th>CommonJS</th><th>ES Modules</th></tr></thead>
-<tbody>
-<tr><td>Syntax</td><td><code>require</code> / <code>module.exports</code></td><td><code>import</code> / <code>export</code></td></tr>
-<tr><td>Laden</td><td>synchron, zur Laufzeit</td><td>statisch analysierbar, auch asynchron</td></tr>
-<tr><td>Bedingt laden</td><td>überall möglich, auch in <code>if</code></td><td>nur über dynamisches <code>import()</code></td></tr>
-<tr><td>In Rhino 1.7</td><td>eingebaut</td><td>nicht verfügbar</td></tr>
-<tr><td>Typisch für</td><td>Node.js, Rhino, ältere Toolchains</td><td>Browser, modernes Node, Bundler</td></tr>
-</tbody></table>
-<p class="lead">Für uns ist die Wahl damit klar – und das Denken in Modulen lohnt sich bei jedem späteren Umstieg.</p>
-</div>
-</section>
-
-<style>
-.copy{align-self:flex-start}
-</style>
-<section class="slide" data-lvl="profi" data-notes="So wird require in Rhino auf Java-Seite eingerichtet. Unser System macht das bereits, wir wissen also, wo nach Modulen gesucht wird. Wichtig: sandboxed=true heißt, Top-Level-IDs werden nur in den konfigurierten Pfaden gesucht. SoftCachingModuleScriptProvider sorgt für den Cache aus der Demo. Für Experimente geht auch die Rhino-Shell mit -require und -modules.">
-<div class="in">
-<p class="kick">Kapitel 3 · Bei uns am Nordpol</p>
-<h2>CommonJS in Rhino 1.7 einschalten</h2>
-<div class="grid2">
-<div style="display:flex;flex-direction:column;gap:10px">
-<pre id="javacode"><span class="k">Context</span> cx = Context.enter();
-<span class="k">Scriptable</span> scope = cx.initStandardObjects();
-
-List&lt;URI&gt; pfade = List.of(
-  <span class="k">new</span> File(<span class="s">"[modulordner]"</span>).toURI());
-
-<span class="k">Require</span> require = <span class="k">new</span> RequireBuilder()
-  .setModuleScriptProvider(
-    <span class="k">new</span> SoftCachingModuleScriptProvider(
-      <span class="k">new</span> UrlModuleSourceProvider(pfade, <span class="k">null</span>)))
-  .setSandboxed(<span class="k">true</span>)
-  .createRequire(cx, scope);
-
-require.install(scope);  <span class="c">// require() ist jetzt global</span></pre>
-<button class="copy" data-copy="javacode">Code kopieren</button>
-</div>
-<div style="display:flex;flex-direction:column;gap:14px">
-<div class="card"><span class="tag">org.mozilla.javascript.commonjs.module</span><p>Hier liegen <code>Require</code>, <code>RequireBuilder</code> und die Provider – seit Rhino 1.7R3 dabei.</p></div>
-<div class="card"><span class="tag">setSandboxed(true)</span><p>Top-Level-Module kommen nur aus den konfigurierten Pfaden. Das hält die Werkstatt abgeschlossen.</p></div>
-<div class="card"><span class="tag">Schnell testen</span><pre>java -jar rhino.jar -require \
-  -modules [modulordner] test.js</pre></div>
-</div>
+<div class="vs">
+<div class="tile"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#gift" width="120" height="120"/></svg><h3>CommonJS</h3><ul><li><code>require</code> / <code>module.exports</code></li><li>lädt zur Laufzeit</li><li class="yes">läuft in Rhino 1.7</li></ul></div>
+<span class="big">vs.</span>
+<div class="tile"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#gift2" width="120" height="120"/></svg><h3>ES Modules</h3><ul><li><code>import</code> / <code>export</code></li><li>statisch analysierbar</li><li class="no">nicht in Rhino 1.7</li></ul></div>
 </div>
 </div>
 </section>
 
 <style>
-.lvl{display:flex;flex-direction:column;gap:10px}
-.lv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px}
-.lv b{font-family:'Fredoka',sans-serif;color:var(--gold);font-size:18px}
-.lv span{display:flex;flex-wrap:wrap;gap:8px}
-.lv code{background:var(--code);border-radius:8px;padding:4px 10px;font-size:14px}
-@media(max-width:600px){.lv{grid-template-columns:minmax(0,1fr)}}
+.inv{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:center}
+.inv svg text{font:700 15px 'JetBrains Mono',monospace;fill:#1d2a24}
+@media(max-width:760px){.inv{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="slide" data-lvl="mittel" data-notes="Bevor wir migrieren, machen wir Inventur. Für jede der 70 Dateien: Welche globalen Namen definiert sie, welche benutzt sie von anderen? Das lässt sich mit einem kleinen Skript oder grep ermitteln. Daraus ergibt sich ein Abhängigkeitsbaum. Wir migrieren von unten nach oben: zuerst die Blätter, die nichts anderes brauchen – Datum, Logging, String-Helfer. Die Dateinamen hier sind Beispiele. Gegenseitige Abhängigkeiten tauchen dabei als Zyklen auf und werden vorher aufgelöst.">
+<section class="slide" data-lvl="mittel" data-notes="Vor der Migration machen wir Inventur: Für jede der 70 Dateien festhalten, welche globalen Namen sie definiert und welche sie von anderen benutzt – per grep oder kleinem Skript. Daraus ergibt sich ein Abhängigkeitsbaum. Wir schmücken von unten: zuerst die Dateien, die nichts anderes brauchen, wie Datum, Logging, Text-Helfer. Die Dateinamen hier sind Beispiele.">
 <div class="in">
 <p class="kick">Kapitel 3 · Inventur in der Werkstatt</p>
-<h2>Erst den Baum kennen, dann schmücken</h2>
-<p class="lead">Für jede Datei festhalten: Welche globalen Namen <b>definiert</b> sie, welche <b>benutzt</b> sie? Daraus entsteht ein Abhängigkeitsbaum – migriert wird von unten nach oben.</p>
-<div class="grid2">
-<div class="lvl">
-<div class="lv"><b>Spitze · zuletzt</b><span><code>bescheid.js</code><code>antrag.js</code></span></div>
-<div class="lv"><b>Äste</b><span><code>pruefung.js</code><code>export.js</code><code>mail.js</code></span></div>
-<div class="lv"><b>Blätter · zuerst</b><span><code>datum.js</code><code>log.js</code><code>text.js</code><code>zahl.js</code></span></div>
-</div>
-<div style="display:flex;flex-direction:column;gap:8px"><span class="tag">Inventur-Idee (Rhino-Shell)</span>
-<pre><span class="c">// 1. Was definiert eine Datei global?</span>
-<span class="k">var</span> vorher = Object.keys(<span class="k">this</span>);
-load(<span class="s">'datum.js'</span>);
-<span class="k">var</span> neu = Object.keys(<span class="k">this</span>)
-  .filter(n =&gt; vorher.indexOf(n) &lt; <span class="s">0</span>);
-
-<span class="c">// 2. Wer benutzt diese Namen?</span>
-<span class="c">//    grep -lw "formatDatum" *.js</span></pre></div>
-</div>
+<h2>Von unten nach oben schmücken</h2>
+<div class="inv">
+<svg class="ill" viewBox="0 0 520 440" role="img" aria-label="Abhängigkeitsbaum: unten Hilfsdateien zuerst, oben Fachlogik zuletzt">
+<rect x="240" y="390" width="40" height="44" rx="6" fill="#6b3f24"/>
+<polygon points="260,20 360,150 160,150" fill="#2f8a5f"/>
+<polygon points="260,100 410,270 110,270" fill="#277a52"/>
+<polygon points="260,190 470,395 50,395" fill="#1f6b46"/>
+<circle cx="260" cy="110" r="34" fill="#f4f6f0"/><text x="260" y="115" text-anchor="middle">antrag</text>
+<circle cx="190" cy="230" r="32" fill="#f3c45a"/><text x="190" y="235" text-anchor="middle">pruef</text>
+<circle cx="330" cy="225" r="32" fill="#f3c45a"/><text x="330" y="230" text-anchor="middle">mail</text>
+<circle cx="130" cy="350" r="32" fill="#e0364f"/><text x="130" y="355" text-anchor="middle" style="fill:#fff">datum</text>
+<circle cx="225" cy="360" r="30" fill="#e0364f"/><text x="225" y="365" text-anchor="middle" style="fill:#fff">log</text>
+<circle cx="315" cy="355" r="30" fill="#e0364f"/><text x="315" y="360" text-anchor="middle" style="fill:#fff">text</text>
+<circle cx="400" cy="350" r="30" fill="#e0364f"/><text x="400" y="355" text-anchor="middle" style="fill:#fff">zahl</text>
+<path d="M190 262 L140 318 M190 262 L222 330 M330 257 L314 325 M330 257 L396 320 M260 144 L195 198 M260 144 L326 193" stroke="#f3c45a" stroke-width="3" stroke-dasharray="4 6" opacity=".8"/>
+</svg>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="row"><span style="width:22px;height:22px;border-radius:50%;background:#e0364f"></span><h3>1. zuerst: Helfer</h3></div>
+<div class="row"><span style="width:22px;height:22px;border-radius:50%;background:#f3c45a"></span><h3>2. dann: Äste</h3></div>
+<div class="row"><span style="width:22px;height:22px;border-radius:50%;background:#f4f6f0"></span><h3>3. zuletzt: Spitze</h3></div>
 <p style="color:var(--soft);font-size:15px">Dateinamen sind Beispiele.</p>
+</div>
+</div>
 </div>
 </section>
 
 <style>
 .candles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:end}
-.cdl{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-.cdl svg{width:70px;height:150px}
+.cdl{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.cdl svg{width:80px;height:170px}
 .flame{opacity:0;transition:opacity .4s;transform-origin:35px 30px}
 .cdl.lit .flame{opacity:1;animation:flick 1.2s ease-in-out infinite alternate}
 @keyframes flick{to{transform:scaleY(.86) translateX(1px)}}
-.cdl h3{font-size:19px}.cdl p{font-size:15px;color:var(--soft)}
-.cdl:not(.lit){opacity:.55}
-.bes{display:none;border-radius:16px;padding:18px 20px;background:#173f2b;border:2px solid #5cc68a;font-size:18px}
-.bes.on{display:block}
+.cdl h3{font-size:20px}
+.cdl:not(.lit){opacity:.5}
+.bes{display:none;align-items:center;justify-content:center;gap:16px;border-radius:16px;padding:12px 20px;background:#173f2b;border:2px solid #5cc68a;font-size:20px}
+.bes.on{display:flex}
+.bes svg{width:56px;height:56px}
 @media(max-width:760px){.candles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="slide" data-lvl="alle" data-notes="Der Migrationsplan in vier Adventskerzen. Pro Klick eine Kerze. Wichtig ist Kerze 3: Wir müssen nicht alles auf einmal umstellen. Alte Dateien bleiben global verfügbar und exportieren zusätzlich – so laufen alter und neuer Code nebeneinander. Datei für Datei, kein Big Bang.">
+<section class="slide" data-lvl="alle" data-notes="Der Migrationsplan in vier Adventskerzen, pro Klick eine Kerze. 1: Modulordner klären und ein Test-Modul laden. 2: Neue Logik entsteht nur noch als Modul. 3: Alte Dateien bekommen eine Brücke – sie exportieren und bleiben vorerst global. 4: Aufrufer Datei für Datei auf require umstellen, dann Brücke entfernen. Kein Big Bang.">
 <div class="in">
 <p class="kick">Kapitel 3 · Der Migrationsplan</p>
 <h2>Vier Kerzen bis zur Bescherung</h2>
 <div class="candles" id="candles"></div>
-<div class="row"><button class="pri" id="light">Nächste Kerze anzünden</button><button id="unlight">Auspusten</button></div>
-<p class="bes" id="bes" aria-live="polite">🎄 Bescherung: Keine globalen Funktionen mehr – jede Datei sagt oben, was sie braucht, und unten, was sie liefert.</p>
+<div class="row" style="justify-content:center"><button class="pri" id="light">Nächste Kerze anzünden</button><button id="unlight">Auspusten</button></div>
+<p class="bes" id="bes" aria-live="polite"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#gift" width="120" height="120"/></svg>Bescherung: keine globalen Funktionen mehr</p>
 </div>
 </section>
 
-<section class="slide" data-lvl="mittel" data-notes="So sieht die Brücke aus, also Kerze 3. Die Datei exportiert als Modul und hängt sich in der Übergangszeit zusätzlich global an. Alte Aufrufer merken nichts, neue Aufrufer nutzen require. Sobald niemand mehr den globalen Namen benutzt, fliegt die letzte Zeile raus. Den Scope-Trick mit this bzw. dem globalen Objekt an unser System anpassen.">
+<section class="slide" data-lvl="mittel" data-notes="So sieht die Brücke aus, also Kerze 3. Die Datei exportiert als Modul und hängt sich in der Übergangszeit zusätzlich global an. Alte Aufrufer merken nichts, neue nutzen require. Sobald niemand mehr den globalen Namen benutzt, fliegt die Brücken-Zeile raus. Das globale Objekt an unser System anpassen.">
 <div class="in">
-<p class="kick">Kapitel 3 · Vorher – Brücke – Nachher</p>
-<h2>Eine Datei auf dem Weg zum Modul</h2>
-<div class="grid3">
-<div style="display:flex;flex-direction:column;gap:8px"><span class="tag">vorher: datum.js</span><pre><span class="c">// global, 1 von 70</span>
-<span class="k">function</span> formatDatum(d) {
-  <span class="k">return</span> d.getDate()
-    + <span class="s">'.'</span> + (d.getMonth() + <span class="s">1</span>)
-    + <span class="s">'.'</span> + d.getFullYear();
-}</pre></div>
-<div style="display:flex;flex-direction:column;gap:8px"><span class="tag">Brücke: datum.js</span><pre><span class="k">function</span> formatDatum(d) { … }
+<p class="kick">Kapitel 3 · Die Brücke</p>
+<h2>Alt und neu, nebeneinander</h2>
+<svg class="ill" viewBox="0 0 1000 300" role="img" aria-label="Modul datum.js in der Mitte, links ein alter Aufrufer über die globale Brücke, rechts ein neuer Aufrufer per require">
+<path d="M150 230 Q300 120 420 200" stroke="#a65d36" stroke-width="14" fill="none" stroke-linecap="round"/>
+<path d="M170 222 V250 M230 180 V250 M290 158 V250 M350 165 V250 M405 195 V250" stroke="#6b3f24" stroke-width="6"/>
+<text x="290" y="120" text-anchor="middle" class="mono" style="font-size:20px;fill:#c3d6cb">global (Übergang)</text>
+<use href="#elf" x="60" y="110" width="110" height="170"/>
+<use href="#house" x="410" y="70" width="200" height="200"/>
+<text x="510" y="292" text-anchor="middle" class="mono" style="font-size:20px;fill:#f3c45a">datum.js</text>
+<path d="M620 200 H830" stroke="#9fe0ad" stroke-width="8" stroke-linecap="round" marker-end="url(#ah5)"/>
+<text x="725" y="180" text-anchor="middle" class="mono" style="font-size:20px;fill:#9fe0ad">require</text>
+<use href="#elf" x="840" y="110" width="110" height="170" class="bob"/>
+<defs><marker id="ah5" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#9fe0ad"/></marker></defs>
+</svg>
+<pre style="max-width:680px;margin:0 auto;width:100%">module.exports = { formatDatum: formatDatum };
 
-module.exports = {
-  formatDatum: formatDatum
-};
-
-<span class="c">// Übergang: alte Aufrufer</span>
-[globalesObjekt].formatDatum
-  = formatDatum;</pre></div>
-<div style="display:flex;flex-direction:column;gap:8px"><span class="tag">nachher: aufrufer.js</span><pre><span class="k">var</span> datum = require(
-  <span class="s">'werkzeug/datum'</span>);
-
-datum.formatDatum(
-  <span class="k">new</span> Date());
-<span class="c">// Brücken-Zeile in</span>
-<span class="c">// datum.js löschen</span></pre></div>
-</div>
-<p class="lead">Alter und neuer Code laufen nebeneinander. Erst wenn kein Aufrufer mehr den globalen Namen nutzt, fliegt die Brücke raus.</p>
+<span class="c">// Brücke – fliegt raus, wenn keiner sie mehr nutzt</span>
+[globalesObjekt].formatDatum = formatDatum;</pre>
 </div>
 </section>
 
-<section class="slide" data-notes="Die drei Kernbotschaften wiederholen, dann zur Diskussion öffnen: Mit welcher Datei fangen wir an? Wer kennt Dateien, die sich gegenseitig brauchen?">
+<section class="slide" data-notes="Die drei Kernbotschaften wiederholen, dann zur Diskussion öffnen: Mit welcher Datei fangen wir an? Wer kennt Dateien, die sich gegenseitig brauchen? Das Bonus-Quiz kann man sich über die Feiertage selbst anschauen.">
 <div class="in" style="text-align:center;align-items:center">
-<svg viewBox="0 0 120 120" width="110" height="110" aria-hidden="true"><rect x="14" y="44" width="92" height="66" rx="8" fill="#e0364f"/><rect x="8" y="30" width="104" height="20" rx="6" fill="#c42a42"/><rect x="52" y="30" width="16" height="80" fill="#f3c45a"/><path d="M60 30 C40 6 22 18 40 30 M60 30 C80 6 98 18 80 30" stroke="#f3c45a" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+<svg viewBox="0 0 520 170" style="width:min(520px,100%)" aria-hidden="true"><use href="#elf" x="20" y="10" width="100" height="150" class="bob"/><use href="#sleigh" x="150" y="40" width="190" height="125"/><use href="#deer" x="360" y="20" width="140" height="140"/></svg>
 <h2 style="font-size:clamp(40px,6vw,78px)">Frohe Weihnachten – und Fragen?</h2>
-<div class="grid3" style="text-align:left;width:100%">
-<div class="card"><span class="tag">1</span><p>Jede Datei bekommt ihren eigenen Scope – keine Namenskollisionen mehr.</p></div>
-<div class="card"><span class="tag">2</span><p>Achtung bei <code>exports = …</code> und bei Zyklen.</p></div>
-<div class="card"><span class="tag">3</span><p>Rhino kann es schon: Datei für Datei migrieren, mit Brücke.</p></div>
+<div class="grid3" style="width:100%">
+<div class="tile"><svg viewBox="0 0 140 140" aria-hidden="true"><use href="#house" width="140" height="140"/></svg><p>Jede Datei hat ihren eigenen Raum</p></div>
+<div class="tile"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#gift" width="120" height="120"/></svg><p>Ersetzen nur über <code>module.exports</code></p></div>
+<div class="tile"><svg viewBox="0 0 160 120" aria-hidden="true"><path d="M20 90 Q80 20 140 90" stroke="#a65d36" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M40 72 V110 M80 52 V110 M120 72 V110" stroke="#6b3f24" stroke-width="6"/></svg><p>Datei für Datei, mit Brücke</p></div>
 </div>
 <div class="row" style="justify-content:center"><button class="pri" id="bonus">Bonus-Quiz für die Feiertage →</button><button data-go="0">Zurück zum Anfang</button></div>
 </div>
@@ -473,14 +465,18 @@ datum.formatDatum(
 .qa button{text-align:left;border-radius:14px;height:auto;padding:12px 16px}
 .qa button.right{border-color:#5cc68a;background:#173f2b}.qa button.wrong{border-color:var(--red);background:#3b1820}
 .prog{color:var(--gold);font-weight:700}
-.stars{font-size:40px;letter-spacing:6px}
+.stars{font-size:40px;letter-spacing:6px;color:var(--gold)}
+.qwrap{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:28px;align-items:center}
+@media(max-width:760px){.qwrap{grid-template-columns:minmax(0,1fr)}.qwrap>svg{display:none}}
 </style>
-<section class="slide" data-notes="Optionales Bonus-Quiz, nicht Teil der 30 Minuten. Den Link einfach weitergeben – wer an den Feiertagen Langeweile hat, kann sich hier testen. Wer alle fünf schafft, bekommt einen Platz auf dem Schlitten. Danach Fragen und Diskussion.">
+<section class="slide" data-notes="Optionales Bonus-Quiz, nicht Teil der 30 Minuten. Den Link einfach weitergeben – wer an den Feiertagen Langeweile hat, kann sich hier testen.">
 <div class="in">
 <p class="kick">Bonus · gegen Feiertags-Langeweile</p>
-<h2>Wichtel-Prüfung für zwischen den Jahren</h2>
-<p class="lead">Optional – für alle, denen zwischen Gans und Silvester langweilig wird. Fünf Fragen, ein Platz auf dem Schlitten.</p>
+<h2>Wichtel-Prüfung zwischen den Jahren</h2>
+<div class="qwrap">
 <div class="quiz" id="quiz" aria-live="polite"></div>
+<svg viewBox="0 0 100 150" aria-hidden="true"><use href="#elf" width="100" height="150" class="bob"/></svg>
+</div>
 </div>
 </section>
 
@@ -516,14 +512,14 @@ noteBtn.onclick=toggleNotes;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)mark(slides.indexOf(e.target))}),{root:deck,threshold:[.6]});
 slides.forEach(s=>io.observe(s));
 mark(0);
-addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;
+addEventListener('keydown',e=>{
  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
  else if(e.key==='n'||e.key==='N')toggleNotes();
  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1)});
-
 const LV={alle:'Für alle',mittel:'Mit Vorwissen',profi:'Deep Dive'};
 slides.forEach(sl=>{const l=sl.dataset.lvl,k=sl.querySelector('.kick');if(l&&k){const b=document.createElement('span');b.className='lvb '+l;b.textContent=LV[l];k.prepend(b)}});
+
 /* Schnee */
 const cv=document.getElementById('snow'),cx=cv.getContext('2d');
 let flakes=[];
@@ -536,41 +532,40 @@ const snow=()=>{cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,
 snow();
 
 /* Werkbank-Chaos */
-const elves=[
- {f:'wichtel-anna.js',code:"var geschenk = 'Teddy';\nfunction verpacken() {\n  return 'Anna verpackt ' + geschenk;\n}",sets:{geschenk:'Teddy',verpacken:'anna'}},
- {f:'wichtel-ben.js',code:"var geschenk = 'Fahrrad';",sets:{geschenk:'Fahrrad'}},
- {f:'wichtel-cara.js',code:"function verpacken() {\n  return 'Cara wickelt alles in Rot';\n}",sets:{verpacken:'cara'}}];
-let order=[0,1,2];
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const elves=[
+ {n:'Anna',code:"geschenk = 'Teddy'; verpacken()",sets:{geschenk:'Teddy',verpacken:'anna'}},
+ {n:'Ben',code:"geschenk = 'Fahrrad'",sets:{geschenk:'Fahrrad'}},
+ {n:'Cara',code:"verpacken() { … in Rot }",sets:{verpacken:'cara'}}];
+let order=[0,1,2];
 const runBench=()=>{
- document.getElementById('bench').innerHTML=order.map((i,n)=>`<div class="elf"><b>${n+1}. ${elves[i].f}</b><pre>${esc(elves[i].code)}</pre></div>`).join('');
- document.getElementById('ord').textContent=order.map(i=>elves[i].f.replace('wichtel-','').replace('.js','')).join(' → ');
+ document.getElementById('elves').innerHTML=order.map((i,n)=>`<div class="elfc"><svg viewBox="0 0 100 150" aria-hidden="true"><use href="#elf" width="100" height="150"/></svg><div><b>${n+1}. ${elves[i].n}</b><code>${esc(elves[i].code)}</code></div></div>`).join('');
  const g={};order.forEach(i=>Object.assign(g,elves[i].sets));
  const out=g.verpacken==='anna'?'Anna verpackt '+g.geschenk:'Cara wickelt alles in Rot';
  const ok=out==='Anna verpackt Teddy';
  const r=document.getElementById('res');r.className='result'+(ok?' ok':'');
- r.textContent=`Anna ruft verpacken() auf und erwartet „Anna verpackt Teddy“. Ergebnis: „${out}“ ${ok?'– diesmal Glück gehabt.':'– jemand hat ihr die Werkbank leergeräumt.'}`};
+ r.textContent=`Anna erwartet „Anna verpackt Teddy“ – bekommt: „${out}“ ${ok?'✓ Glück gehabt':'✗ Werkbank geplündert'}`};
 document.getElementById('mix').onclick=()=>{const prev=order.join();do{order.sort(()=>Math.random()-.5)}while(order.join()===prev);runBench()};
-order=[0,1,2];runBench();
+runBench();
 
 /* Mini-CommonJS */
 const src={
- './rentier':"log('▶ führe rentier.js aus');\nvar kilometer = 0;\nmodule.exports = { name: 'Rudolph', ziehen: function () { kilometer += 100; return 'Rudolph zieht – ' + kilometer + ' km'; } };",
+ './rentier':"log('▶ führe rentier.js aus');\nvar km = 0;\nmodule.exports = { name: 'Rudolph', ziehen: function () { km += 100; return 'Rudolph zieht – ' + km + ' km'; } };",
  './schlitten':"log('▶ führe schlitten.js aus');\nvar rentier = require('./rentier');\nexports.losfahren = function () { return rentier.ziehen() + ' 🛷'; };",
  './wunschzettel':"log('▶ führe wunschzettel.js aus');\nexports.liste = ['Lego', 'Buch', 'Schlitten-Upgrade'];"};
 let cache={};
 const logEl=document.getElementById('log');
 const line=(t,c)=>{const d=document.createElement('div');d.className=c;d.textContent=t;logEl.appendChild(d);logEl.scrollTop=logEl.scrollHeight};
 const req=id=>{
- if(cache[id]){line('✓ '+id+' kommt aus dem Sack (Cache)','hit');return cache[id].exports}
+ if(cache[id]){line('✓ '+id+' kommt aus dem Sack','hit');return cache[id].exports}
  const module={exports:{}};cache[id]=module;
  new Function('module','exports','require','log',src[id])(module,module.exports,req,t=>line(t,'run'));
  return module.exports};
-const drawSack=()=>{const k=Object.keys(cache);document.getElementById('sack').innerHTML=k.length?k.map(x=>`<span class="pkg">${esc(x.slice(2))}.js</span>`).join(''):'<span style="color:#f2c9cf">Der Sack ist leer</span>';
- document.getElementById('cnt').textContent=`${k.length} Modul${k.length===1?'':'e'} im Cache – jedes wurde genau einmal ausgeführt.`};
+const drawSack=()=>{const k=Object.keys(cache);document.getElementById('sackpk').innerHTML=k.map(x=>`<span class="pkg">${esc(x.slice(2))}</span>`).join('');
+ document.getElementById('cnt').textContent=k.length?`${k.length} im Sack – jedes genau einmal gebaut`:'Der Sack ist leer'};
 document.querySelectorAll('[data-req]').forEach(b=>b.onclick=()=>{line(`> require('${b.dataset.req}')`,'out');const e=req(b.dataset.req);line('← '+JSON.stringify(e,(k,v)=>typeof v==='function'?'ƒ':v),'out');drawSack()});
 document.getElementById('fahr').onclick=()=>{line('> schlitten.losfahren()','out');line('← '+req('./schlitten').losfahren(),'out');drawSack()};
-document.getElementById('clr').onclick=()=>{cache={};logEl.innerHTML='';line('// Sack geleert – nächstes require führt alles neu aus','out');drawSack()};
+document.getElementById('clr').onclick=()=>{cache={};logEl.innerHTML='';line('// Sack geleert','out');drawSack()};
 drawSack();
 
 /* exports-Falle */
@@ -578,31 +573,24 @@ const fb=document.getElementById('fb');
 document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('#opts .opt').forEach(o=>o.classList.remove('right','wrong'));
  const ok=b.dataset.ok==='1';b.classList.add(ok?'right':'wrong');
- fb.textContent=ok?'Richtig: B! exports ist nur eine lokale Variable. Neu zugewiesen, zeigt sie nicht mehr auf module.exports – exportiert wird das leere Original {}.':'Nicht ganz – dieses Paket kommt voll an. Gesucht ist die Variante, die exports neu zuweist.'});
+ fb.textContent=ok?'Richtig! exports neu zugewiesen = Verbindung gekappt. Zurück kommt das leere {}.':'Nicht ganz – dieses Paket kommt voll an.'});
 
 /* Kerzen */
-const steps=[
- ['Modulordner klären','Pfad festhalten, ein Test-Modul per require laden.'],
- ['Neues nur als Modul','Ab sofort entsteht neue Logik ausschließlich in Modulen.'],
- ['Alte Dateien überbrücken','module.exports dazu, globaler Name bleibt vorerst.'],
- ['Aufrufer umstellen','Datei für Datei auf require, dann Brücke entfernen.']];
+const steps=['Modulordner klären','Neues nur als Modul','Alte Dateien überbrücken','Aufrufer umstellen'];
 const cdl=document.getElementById('candles');
-cdl.innerHTML=steps.map((s,i)=>`<div class="cdl"><svg viewBox="0 0 70 150" aria-hidden="true"><path class="flame" d="M35 6 C46 22 44 34 35 38 C26 34 24 22 35 6Z" fill="#f3c45a"/><line x1="35" y1="38" x2="35" y2="46" stroke="#2a1a10" stroke-width="3"/><rect x="18" y="46" width="34" height="100" rx="6" fill="${i%2?'#f4f6f0':'#e0364f'}"/></svg><h3>${i+1}. ${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+cdl.innerHTML=steps.map((s,i)=>`<div class="cdl"><svg viewBox="0 0 70 150" aria-hidden="true"><path class="flame" d="M35 6 C46 22 44 34 35 38 C26 34 24 22 35 6Z" fill="#f3c45a"/><line x1="35" y1="38" x2="35" y2="46" stroke="#2a1a10" stroke-width="3"/><rect x="18" y="46" width="34" height="100" rx="6" fill="${i%2?'#f4f6f0':'#e0364f'}"/><path d="M22 70 h26" stroke="#000" opacity=".12" stroke-width="6"/></svg><h3>${i+1}. ${s}</h3></div>`).join('');
 let lit=0;
 const drawC=()=>{[...cdl.children].forEach((c,i)=>c.classList.toggle('lit',i<lit));document.getElementById('bes').classList.toggle('on',lit===4)};
 document.getElementById('light').onclick=()=>{lit=Math.min(4,lit+1);drawC()};
 document.getElementById('unlight').onclick=()=>{lit=0;drawC()};
 drawC();
 
-/* Kopieren */
-document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);b.textContent='Kopiert ✓'}catch(e){b.textContent='Kopieren nicht erlaubt'}setTimeout(()=>b.textContent='Code kopieren',1800)});
-
 /* Quiz */
 const Q=[
  ['Was gibt require() zurück?',['Den Quelltext der Datei','Das module.exports-Objekt des Moduls','Immer ein neues, frisches Objekt'],1],
  ['Ein Modul wird dreimal per require geladen. Wie oft wird sein Code ausgeführt?',['Einmal – danach kommt es aus dem Cache','Dreimal','Gar nicht, erst beim ersten Funktionsaufruf'],0],
  ['Welche Zeile exportiert NICHTS?',['exports.x = 1;','module.exports = { x: 1 };','exports = { x: 1 };'],2],
- ['Wo sucht require(\'werkzeug/datum\') in unserem Rhino-Setup?',['In node_modules','In den konfigurierten Modulpfaden','Neben der aufrufenden Datei'],1],
+ ['Wo sucht require(\'werkzeug/datum\') ohne Punkt am Anfang?',['In node_modules','In den Modulpfaden, die das System kennt','Neben der aufrufenden Datei'],1],
  ['Wie migrieren wir die 70 globalen Dateien am besten?',['Alles an einem Wochenende umschreiben','Datei für Datei, mit globaler Brücke im Übergang','Gar nicht – global ist schneller'],1]];
 let qi=0,score=0;const qz=document.getElementById('quiz');
 const drawQ=()=>{
