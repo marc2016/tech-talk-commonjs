@@ -56,7 +56,7 @@ pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:1
 .dots{display:flex;flex-wrap:wrap;gap:6px;flex:1;justify-content:center}
 .dots button{width:12px;height:12px;min-height:0;padding:0;border-radius:50%;border:0;background:#3f6f5d}
 .dots button[aria-current=true]{background:var(--gold);transform:scale(1.35)}
-.notes{position:fixed;z-index:4;right:max(4vw,14px);bottom:76px;width:min(440px,92vw);background:#fbf7ec;color:#1d2a24;border-radius:16px;padding:18px 20px;box-shadow:0 18px 40px rgba(0,0,0,.45);font-size:16px;display:none}
+.notes{position:fixed;z-index:4;max-height:65vh;overflow-y:auto;right:max(4vw,14px);bottom:76px;width:min(440px,92vw);background:#fbf7ec;color:#1d2a24;border-radius:16px;padding:18px 20px;box-shadow:0 18px 40px rgba(0,0,0,.45);font-size:16px;display:none}
 .notes.on{display:block}
 .notes b{display:block;font-family:'Fredoka',sans-serif;margin-bottom:6px;color:#9d1d30}
 .lvb{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;background:#0a1f18;color:var(--ink);border:2px solid var(--line);margin-right:10px}
@@ -254,7 +254,17 @@ g.zaehler;
 .fl p{font-size:15px;color:var(--soft)}
 @media(max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="slide" data-lvl="profi" data-notes="Blick unter das Geschenkpapier: Ein require ist erstaunlich wenig Code. Erstens im Sack nachsehen. Zweitens ein leeres Paket anlegen und SOFORT in den Sack legen – deshalb funktionieren Zyklen. Drittens den Code im eigenen Raum ausführen, mit exports, require und module. Viertens module.exports zurückgeben – nicht die Variable exports. Genau dieser Code läuft auf der nächsten Folie live.">
+<section class="slide" data-lvl="profi" data-notes="Ein require in 12 Zeilen – so funktioniert require im Kern. Echte Implementierungen wie Node oder Rhino machen mehr (Pfade auflösen, Dateien lesen, Fehler behandeln), aber das Prinzip ist genau dieses.
+
+① Im Sack nachsehen: require(id) bekommt eine Modul-ID, z. B. ./rentier. Liegt das Modul schon im Cache, kommt sofort dessen exports zurück. Der Modulcode läuft kein zweites Mal – deshalb teilen sich alle dieselbe Instanz.
+
+② Leeres Paket anlegen: Noch nicht im Sack? Dann ein module-Objekt mit leerem exports {} bauen und es SOFORT in den Cache legen – noch bevor der Modulcode läuft. Darum enden Zyklen nicht in einer Endlosschleife: Wer während des Baus nachfragt, bekommt dieses halb gefüllte Paket (siehe Zyklen-Folie).
+
+③ Eigener Raum: Der Quelltext wird in eine Funktion mit den Parametern exports, require und module verpackt und aufgerufen. Diese drei Namen sind im Modul also keine globalen Variablen, sondern Parameter. Alles, was das Modul mit var anlegt, bleibt lokal – das ist die Werkstatt mit Tür. Rhino nutzt dafür technisch einen eigenen Scope statt einer Funktion, die Wirkung ist dieselbe.
+
+④ Geschenk raus: Zurückgegeben wird module.exports – nicht die Variable exports. Deshalb funktioniert exports.x = 1 (ändert dasselbe Objekt), aber exports = {…} nicht: Das biegt nur den lokalen Parameter um, module.exports bleibt das leere Original. → Überleitung zur exports-Falle.
+
+Für alle in einem Satz: Einmal bauen, im Sack aufheben, allen dasselbe Paket geben. Genau dieser Code läuft auf der nächsten Folie live.">
 <div class="in">
 <p class="kick">Kapitel 2 · Unter dem Geschenkpapier</p>
 <h2>Ein require in 12 Zeilen</h2>
@@ -567,7 +577,7 @@ g.zaehler;
 <button id="note" aria-pressed="false">✎ <span class="lbl">Notizen</span></button>
 <button id="next" aria-label="Nächste Folie">→</button>
 </nav>
-<aside class="notes" id="notes"><b>Sprechernotizen</b><span id="ntext"></span></aside>
+<aside class="notes" id="notes"><b>Sprechernotizen</b><span id="ntext" style="white-space:pre-line"></span></aside>
 
 <script>
 {
