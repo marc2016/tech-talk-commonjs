@@ -1,0 +1,25 @@
+# CommonJS unterm Weihnachtsbaum
+
+Interaktiver, weihnachtlicher Tech-Talk über CommonJS – von rund 70 globalen Skripten zu sauberen Modulen im Rhino-1.7-System.
+
+## Starten
+
+Eine einzige Datei, keine Abhängigkeiten: `index.html` im Browser öffnen
+(oder z. B. `npx serve .` bzw. `python3 -m http.server`).
+
+## Bedienung
+
+- **← / →**, Leertaste, Bild auf/ab: blättern
+- **N**: Sprechernotizen ein-/ausblenden
+- **Pos1 / Ende**: erste / letzte Folie
+
+## Inhalt
+
+- Werkbank-Chaos: Demo zu Namenskollisionen bei globalen Skripten
+- Begriffe für alle, Folien markiert mit „Für alle“, „Mit Vorwissen“, „Deep Dive“
+- `require` in 12 Zeilen, Live-Demo mit Cache, Modulauflösung, `exports`-Falle, Zyklen
+- CommonJS vs. ES Modules, CommonJS in Rhino 1.7 (`RequireBuilder`)
+- Inventur, Migrationsplan (vier Adventskerzen), Brücken-Muster
+- Bonus-Quiz gegen Feiertags-Langeweile
+
+Platzhalter wie `[modulordner]` und `[globalesObjekt]` an das eigene System anpassen.

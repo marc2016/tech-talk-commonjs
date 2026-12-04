@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CommonJS unterm Weihnachtsbaum</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* VOICE: verspielter Tech-Talk am Weihnachtsabend, warm und frech, fachlich sauber
+   IDEA: die Wichtel-Werkstatt am Nordpol – globale Variablen = eine Werkbank für alle, Module = verpackte Geschenke
+   PICTURE: Tannenbaum mit Modul-Kugeln, Schlitten-Sack als Cache, vier Adventskerzen als Migrationsplan
+   COLOUR/TYPE: Tannengrün-Nacht, Schneeweiß, Beerenrot, Kerzengold sparsam; Fredoka + Nunito + JetBrains Mono
+   LAYOUT: Folien als horizontale Snap-Strecke, Pfeiltasten, Notizen mit N, jede Folie scrollt auf dem Handy */
+:root{color-scheme:dark;--bg:#0f2e24;--bg2:#163d30;--card:#1c4a3a;--line:#2c6350;--ink:#f4f6f0;--soft:#c3d6cb;--red:#e0364f;--gold:#f3c45a;--code:#0a1f18}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1f5643 0%,var(--bg) 55%,#0a2119 100%);color:var(--ink);font:17px/1.55 'Nunito',system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:'Fredoka','Nunito',sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,50px);font-weight:700}
+h3{font-size:22px;font-weight:600}
+p{margin:0}
+code,pre{font-family:'JetBrains Mono',ui-monospace,monospace}
+button{font:600 16px 'Nunito',sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--gold)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button.pri{background:var(--red);border-color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.deck{position:relative;z-index:1;display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(28px,5vh,64px) max(5vw,18px) 120px;display:flex}
+.in{width:100%;max-width:1180px;margin:auto;display:flex;flex-direction:column;gap:24px}
+.kick{color:var(--gold);font-weight:700;font-size:15px}
+.lead{font-size:clamp(18px,2vw,22px);color:var(--soft);max-width:62ch}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card p{color:var(--soft)}
+.tag{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--gold);font-size:18px}
+pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:16px;padding:18px 20px;font-size:15px;line-height:1.6;overflow-x:auto;color:#e8eee6}
+.k{color:var(--gold)}.c{color:#83a597}.s{color:#9fe0ad}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar{position:fixed;z-index:3;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:12px max(4vw,14px);background:linear-gradient(transparent,rgba(8,26,20,.92) 40%)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;flex:1;justify-content:center}
+.dots button{width:12px;height:12px;min-height:0;padding:0;border-radius:50%;border:0;background:#3f6f5d}
+.dots button[aria-current=true]{background:var(--gold);transform:scale(1.35)}
+.notes{position:fixed;z-index:4;right:max(4vw,14px);bottom:76px;width:min(440px,92vw);background:#fbf7ec;color:#1d2a24;border-radius:16px;padding:18px 20px;box-shadow:0 18px 40px rgba(0,0,0,.45);font-size:16px;display:none}
+.notes.on{display:block}
+.notes b{display:block;font-family:'Fredoka',sans-serif;margin-bottom:6px;color:#9d1d30}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}pre{font-size:13px}.bar .lbl{display:none}}
+</style>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main class="deck" id="deck">
+
+<style>
+.cover{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.cover h1{font-size:clamp(46px,7.5vw,104px);font-weight:700}
+.cover h1 span{color:var(--red)}
+.tree{width:100%;max-width:460px;justify-self:center}
+.tree text{font:700 13px 'JetBrains Mono',monospace;fill:#1d2a24}
+@keyframes twinkle{50%{opacity:.35}}
+.star{animation:twinkle 2.4s ease-in-out infinite;transform-origin:center}
+@media(max-width:760px){.cover{grid-template-columns:minmax(0,1fr)}.tree{max-width:300px}}
+</style>
+<section class="slide" data-notes="Begrüßung. Heute geht es darum, wie wir unsere rund 70 globalen JavaScript-Dateien in saubere CommonJS-Module verwandeln – erzählt als Weihnachtsgeschichte aus der Wichtel-Werkstatt. Dauer ca. 30 Minuten, es gibt Live-Demos und am Ende ein Quiz.">
+<div class="in cover">
+<div style="display:flex;flex-direction:column;gap:22px">
+<p class="kick">Tech-Talk zum Advent</p>
+<h1>CommonJS unterm <span>Weihnachtsbaum</span></h1>
+<p class="lead">Wie aus 70 globalen Skripten ordentlich verpackte Module werden – und warum der Weihnachtsmann dabei Zeit spart.</p>
+<div class="row"><button class="pri" data-go="1">Los geht’s →</button><span style="color:var(--soft);font-size:15px">Pfeiltasten blättern · N zeigt Notizen</span></div>
+</div>
+<svg class="tree" viewBox="0 0 400 470" role="img" aria-label="Tannenbaum mit Kugeln, die Modulnamen tragen">
+<rect x="180" y="400" width="40" height="46" rx="6" fill="#6b3f24"/>
+<polygon points="200,60 300,190 100,190" fill="#2f8a5f"/>
+<polygon points="200,130 330,290 70,290" fill="#277a52"/>
+<polygon points="200,210 360,410 40,410" fill="#1f6b46"/>
+<polygon points="200,60 300,190 250,190" fill="#3aa070" opacity=".5"/>
+<polygon points="200,130 330,290 270,290" fill="#3aa070" opacity=".4"/>
+<polygon points="200,210 360,410 290,410" fill="#3aa070" opacity=".35"/>
+<path d="M120 250 Q200 290 290 240 M95 345 Q205 395 320 330" stroke="#f3c45a" stroke-width="4" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>
+<g class="star"><polygon points="200,18 210,46 240,46 216,62 225,90 200,73 175,90 184,62 160,46 190,46" fill="#f3c45a"/></g>
+<g><circle cx="160" cy="175" r="26" fill="#e0364f"/><text x="160" y="180" text-anchor="middle" fill="#fff" style="fill:#fff">fs</text></g>
+<g><circle cx="250" cy="260" r="32" fill="#f3c45a"/><text x="250" y="265" text-anchor="middle">util</text></g>
+<g><circle cx="130" cy="320" r="30" fill="#f4f6f0"/><text x="130" y="325" text-anchor="middle">log</text></g>
+<g><circle cx="275" cy="375" r="28" fill="#e0364f"/><text x="275" y="380" text-anchor="middle" style="fill:#fff">db</text></g>
+<g><circle cx="190" cy="365" r="22" fill="#9fd0ff"/><text x="190" y="370" text-anchor="middle">api</text></g>
+<rect x="250" y="420" width="70" height="44" rx="6" fill="#e0364f"/><rect x="280" y="420" width="10" height="44" fill="#f3c45a"/>
+<rect x="80" y="428" width="60" height="36" rx="6" fill="#f3c45a"/><rect x="104" y="428" width="10" height="36" fill="#e0364f"/>
+</svg>
+</div>
+</section>
+
+<style>
+.bench{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.elf{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;font-size:14px}
+.elf pre{font-size:13px;padding:10px 12px;margin-top:8px}
+.elf.move{cursor:grab}
+.result{border-radius:16px;padding:18px 20px;background:#3b1820;border:2px solid var(--red)}
+.result.ok{background:#173f2b;border-color:#5cc68a}
+.order{font-family:'JetBrains Mono',monospace;color:var(--gold)}
+@media(max-width:760px){.bench{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="slide" data-lvl="alle" data-notes="Unser Status quo: Alle Dateien landen im selben globalen Scope – wie Wichtel, die alle an einer einzigen Werkbank arbeiten. Demo: Ladereihenfolge mischen und zeigen, dass immer der Letzte gewinnt. Genau das passiert bei uns, wenn zwei der 70 Dateien denselben Funktionsnamen benutzen.">
+<div class="in">
+<p class="kick">Kapitel 1 · Die Werkstatt heute</p>
+<h2>Alle Wichtel, eine Werkbank</h2>
+<p class="lead">Unsere rund 70 Skripte legen alles in den globalen Scope. Wer zuletzt geladen wird, überschreibt die anderen – ganz ohne Fehlermeldung.</p>
+<div class="bench" id="bench"></div>
+<div class="row"><button class="pri" id="mix">Ladereihenfolge mischen</button><span>Reihenfolge: <span class="order" id="ord"></span></span></div>
+<div class="result" id="res" aria-live="polite"></div>
+</div>
+</section>
+
+<style>
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.legend{display:flex;flex-wrap:wrap;gap:12px}
+.lvb{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;background:#0a1f18;color:var(--ink);border:2px solid var(--line);margin-right:10px}
+.lvb::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--c)}
+.lvb.alle{--c:#5cc68a}.lvb.mittel{--c:#f3c45a}.lvb.profi{--c:#e0364f}
+@media(max-width:760px){.gl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="slide" data-lvl="alle" data-notes="Damit alle mitkommen, egal wie viel JavaScript-Erfahrung: vier Begriffe in Werkstatt-Sprache. Die farbigen Marken oben auf jeder Folie zeigen, wie tief es technisch geht – bei Rot dürfen Einsteiger entspannt Plätzchen essen, die Kernaussage steht trotzdem immer in der großen Zeile.">
+<div class="in">
+<p class="kick">Kapitel 1 · Kurz erklärt</p>
+<h2>Vier Wörter, dann können alle mitreden</h2>
+<div class="gl">
+<div class="card"><span class="tag">Scope</span><h3>Der Raum, in dem ein Wichtel arbeitet</h3><p>Bestimmt, wer welche Variable sehen kann. Was im Raum liegt, sieht nur, wer drin ist.</p></div>
+<div class="card"><span class="tag">global</span><h3>Die Werkbank im Flur</h3><p>Alle sehen sie, alle legen etwas ab – und jeder kann es aus Versehen wegnehmen.</p></div>
+<div class="card"><span class="tag">Modul</span><h3>Eine Werkstatt mit Tür</h3><p>Eine Datei mit eigenem Scope. Raus geht nur, was sie bewusst als Geschenk verpackt.</p></div>
+<div class="card"><span class="tag">Cache</span><h3>Der Sack des Weihnachtsmanns</h3><p>Einmal gebaut, wird ein Modul aufbewahrt und beim nächsten Wunsch nur noch herausgeholt.</p></div>
+</div>
+<div class="legend"><span class="lvb alle">Für alle</span><span class="lvb mittel">Mit Vorwissen</span><span class="lvb profi">Deep Dive</span></div>
+</div>
+</section>
+
+<section class="slide" data-lvl="alle" data-notes="Kurze Geschichte: 2009 startete die Initiative als ServerJS, wurde dann in CommonJS umbenannt. Ziel: JavaScript außerhalb des Browsers mit einem Modulsystem. Node.js hat es populär gemacht, und Rhino unterstützt CommonJS Modules seit Version 1.7R3. Drei Begriffe reichen fürs Verständnis.">
+<div class="in">
+<p class="kick">Kapitel 2 · Was ist CommonJS?</p>
+<h2>Ein Modulsystem mit nur drei Zutaten</h2>
+<p class="lead">Seit 2009 der Standard für JavaScript außerhalb des Browsers – bekannt durch Node.js und auch in Rhino eingebaut. Jede Datei bekommt ihren eigenen, privaten Scope.</p>
+<div class="grid3">
+<div class="card"><span class="tag">require()</span><h3>Der Wunschzettel</h3><p>Fordert ein anderes Modul an und bekommt dessen Exporte zurück.</p></div>
+<div class="card"><span class="tag">module.exports</span><h3>Das Geschenk</h3><p>Das, was ein Modul nach außen herausgibt. Alles andere bleibt privat in der Werkstatt.</p></div>
+<div class="card"><span class="tag">exports</span><h3>Die Abkürzung</h3><p>Ein Verweis auf <code>module.exports</code> – praktisch, aber mit einer Falle, die wir gleich sehen.</p></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-lvl="alle" data-notes="Links das Modul: privater Zähler, nur das Objekt mit packen wird exportiert. Rechts der Aufrufer: require liefert genau dieses Objekt. Die Variable zaehler ist von außen unerreichbar – das ist der eigentliche Gewinn gegenüber globalen Skripten.">
+<div class="in">
+<p class="kick">Kapitel 2 · Ein Modul ist ein Geschenk</p>
+<h2>Innen privat, außen hübsch verpackt</h2>
+<div class="grid2">
+<div style="display:flex;flex-direction:column;gap:8px"><span class="tag">geschenke.js</span>
+<pre><span class="k">var</span> zaehler = <span class="s">0</span>;   <span class="c">// privat!</span>
+
+<span class="k">function</span> packen(name) {
+  zaehler++;
+  <span class="k">return</span> <span class="s">'🎁 '</span> + name + <span class="s">' (#'</span> + zaehler + <span class="s">')'</span>;
+}
+
+module.exports = { packen: packen };</pre></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="tag">bescherung.js</span>
+<pre><span class="k">var</span> geschenke = require(<span class="s">'./geschenke'</span>);
+
+geschenke.packen(<span class="s">'Lego'</span>);
+<span class="c">// → '🎁 Lego (#1)'</span>
+
+geschenke.zaehler;
+<span class="c">// → undefined – bleibt in der Werkstatt</span></pre></div>
+</div>
+<p class="lead">Kein Name landet mehr zufällig im globalen Scope. Abhängigkeiten stehen oben in der Datei, nicht im Kopf der Entwickler.</p>
+</div>
+</section>
+
+<section class="slide" data-lvl="profi" data-notes="Blick unter das Geschenkpapier: Ein require ist erstaunlich wenig Code. Cache prüfen, leeres module-Objekt anlegen, sofort in den Cache legen (deshalb funktionieren Zyklen), dann den Code mit exports, module und require ausführen und module.exports zurückgeben. Node packt den Code dafür in eine Funktion, Rhino gibt jedem Modul einen eigenen Scope mit genau diesen drei Namen – die Wirkung ist dieselbe. Genau dieser Code steckt in der Live-Demo auf der nächsten Folie.">
+<div class="in">
+<p class="kick">Kapitel 2 · Unter dem Geschenkpapier</p>
+<h2>Ein require in 12 Zeilen</h2>
+<div class="grid2">
+<pre><span class="k">var</span> cache = {};
+
+<span class="k">function</span> require(id) {
+  <span class="k">if</span> (cache[id]) <span class="k">return</span> cache[id].exports; <span class="c">// ①</span>
+
+  <span class="k">var</span> module = { id: id, exports: {} };
+  cache[id] = module;                       <span class="c">// ②</span>
+
+  <span class="k">var</span> code = ladeDatei(aufloesen(id));
+  <span class="k">var</span> fn = <span class="k">new</span> Function(
+    <span class="s">'exports'</span>, <span class="s">'require'</span>, <span class="s">'module'</span>, code);
+  fn(module.exports, require, module);      <span class="c">// ③</span>
+
+  <span class="k">return</span> module.exports;                    <span class="c">// ④</span>
+}</pre>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="card"><span class="tag">① Cache</span><p>Schon im Sack? Dann sofort zurückgeben – kein zweites Ausführen.</p></div>
+<div class="card"><span class="tag">② Früh eintragen</span><p>Das Modul liegt im Cache, bevor sein Code läuft. Darum enden Zyklen nicht in einer Endlosschleife.</p></div>
+<div class="card"><span class="tag">③ Eigener Scope</span><p><code>var</code> im Modul bleibt lokal. Rhino legt dafür einen eigenen Scope mit <code>exports</code>, <code>require</code> und <code>module</code> an.</p></div>
+<div class="card"><span class="tag">④ Rückgabe</span><p>Zurück kommt <code>module.exports</code> – nicht die Variable <code>exports</code>. Das erklärt gleich die Falle.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start}
+.log{background:var(--code);border:2px solid var(--line);border-radius:16px;padding:14px 16px;font:14px/1.7 'JetBrains Mono',monospace;min-height:230px;max-height:300px;overflow-y:auto}
+.log div.run{color:var(--gold)}.log div.hit{color:#9fe0ad}.log div.out{color:#e8eee6}
+.sack{position:relative;background:#7a2130;border-radius:40% 40% 24px 24px;padding:46px 18px 20px;min-height:200px;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;justify-content:center}
+.sack::before{content:'';position:absolute;top:10px;left:50%;width:70px;height:14px;margin-left:-35px;border-radius:8px;background:var(--gold)}
+.pkg{background:var(--gold);color:#3b2a00;border-radius:8px;padding:8px 12px;font:700 14px 'JetBrains Mono',monospace}
+.cnt{font-size:15px;color:var(--soft)}
+@media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="slide" data-lvl="alle" data-notes="Live-Demo: Erst rentier anfordern – das Modul wird ausgeführt und landet im Sack. Nochmal anfordern: kommt aus dem Cache, wird nicht neu ausgeführt. Dann schlitten – der braucht selbst das rentier, das schon im Sack liegt. Der Zähler in ziehen läuft weiter, weil alle dieselbe Instanz teilen. Merke: Ein Modul ist ein Singleton pro Require-Instanz.">
+<div class="in">
+<p class="kick">Kapitel 2 · Live in der Werkstatt</p>
+<h2>require() und der Sack des Weihnachtsmanns</h2>
+<p class="lead">Jedes Modul wird beim ersten <code>require</code> genau einmal ausgeführt. Danach liegt es im Sack – dem Cache – und alle bekommen dieselbe Instanz.</p>
+<div class="lab">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="row">
+<button data-req="./rentier">require('./rentier')</button>
+<button data-req="./schlitten">require('./schlitten')</button>
+<button data-req="./wunschzettel">require('./wunschzettel')</button>
+</div>
+<div class="row"><button class="pri" id="fahr">schlitten.losfahren()</button><button id="clr">Sack leeren</button></div>
+<div class="log" id="log" aria-live="polite"><div class="out">// Klick auf einen Wunschzettel …</div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="sack" id="sack" aria-label="Cache"></div>
+<p class="cnt" id="cnt"></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-lvl="mittel" data-notes="Wie findet require eine Datei? Relative IDs mit ./ oder ../ werden vom aufrufenden Modul aus aufgelöst. Top-Level-IDs ohne Punkt werden in den konfigurierten Modulpfaden gesucht. Anders als Node gibt es in Rhino keine node_modules-Suche – nur die Pfade, die wir in Java konfigurieren. Endung .js darf man weglassen.">
+<div class="in">
+<p class="kick">Kapitel 2 · Die Route des Schlittens</p>
+<h2>Wo sucht require eigentlich?</h2>
+<div class="grid2">
+<div class="card"><span class="tag">require('./rentier')</span><h3>Relativ – vom Absender aus</h3><p>Beginnt mit <code>./</code> oder <code>../</code>: Gesucht wird neben der Datei, die gerade anfragt. Die Endung <code>.js</code> darf fehlen.</p></div>
+<div class="card"><span class="tag">require('werkzeug/kleber')</span><h3>Top-Level – aus den Modulpfaden</h3><p>Ohne Punkt am Anfang: gesucht wird in den Modulpfaden, die das System kennt. In Rhino gibt es keine <code>node_modules</code>-Suche.</p></div>
+</div>
+<pre><span class="c">// Modulpfad: [unser-modulordner]/</span>
+werkzeug/kleber.js     <span class="c">← require('werkzeug/kleber')</span>
+werkstatt/rentier.js   <span class="c">← require('werkstatt/rentier')</span>
+werkstatt/schlitten.js <span class="c">← darin: require('./rentier')</span></pre>
+</div>
+</section>
+
+<style>
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.opt{text-align:left;border-radius:16px;padding:14px;height:auto;display:flex;flex-direction:column;gap:8px;background:var(--card)}
+.opt pre{font-size:13px;padding:10px 12px;width:100%}
+.opt.right{border-color:#5cc68a;background:#173f2b}.opt.wrong{border-color:var(--red);background:#3b1820}
+.fb{min-height:52px;font-size:18px}
+@media(max-width:760px){.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="slide" data-lvl="mittel" data-notes="Publikum abstimmen lassen, dann klicken. Variante B ist die Falle: exports ist nur eine lokale Variable, die auf module.exports zeigt. Wer exports neu zuweist, kappt die Verbindung – exportiert wird weiterhin das leere Original. Faustregel: Ein Objekt komplett ersetzen immer über module.exports.">
+<div class="in">
+<p class="kick">Kapitel 2 · Die exports-Falle</p>
+<h2>Welches Geschenk kommt leer an?</h2>
+<p class="lead">Alle drei Module wollen <code>gruss()</code> exportieren. Eines davon liefert ein leeres Paket. Welches?</p>
+<div class="opts" id="opts">
+<button class="opt" data-ok="0"><b>A</b><pre>exports.gruss = <span class="k">function</span> () {
+  <span class="k">return</span> <span class="s">'Ho ho ho'</span>;
+};</pre></button>
+<button class="opt" data-ok="1"><b>B</b><pre>exports = {
+  gruss: <span class="k">function</span> () {
+    <span class="k">return</span> <span class="s">'Ho ho ho'</span>;
+  }
+};</pre></button>
+<button class="opt" data-ok="0"><b>C</b><pre>module.exports = {
+  gruss: <span class="k">function</span> () {
+    <span class="k">return</span> <span class="s">'Ho ho ho'</span>;
+  }
+};</pre></button>
+</div>
+<p class="fb" id="fb" aria-live="polite"></p>
+</div>
+</section>
+
+<section class="slide" data-lvl="profi" data-notes="Zyklen: rentier braucht schlitten, schlitten braucht rentier. CommonJS bricht die Schleife, indem das zweite Modul das halbfertige exports-Objekt des ersten bekommt. Das ist kein Absturz, aber eine stille Fehlerquelle. Bei der Migration der 70 Dateien werden wir solche versteckten Abhängigkeiten finden – Tipp: gemeinsame Teile in ein drittes Modul ziehen.">
+<div class="in">
+<p class="kick">Kapitel 2 · Wenn Rentier und Schlitten sich gegenseitig brauchen</p>
+<h2>Zyklen liefern halb gepackte Geschenke</h2>
+<div class="grid2">
+<pre><span class="c">// rentier.js</span>
+<span class="k">var</span> schlitten = require(<span class="s">'./schlitten'</span>);
+exports.name = <span class="s">'Rudolph'</span>;
+
+<span class="c">// schlitten.js</span>
+<span class="k">var</span> rentier = require(<span class="s">'./rentier'</span>);
+exports.zugtier = <span class="k">function</span> () {
+  <span class="k">return</span> rentier.name;
+};</pre>
+<div class="card"><h3>Was passiert?</h3><p>Lädt man <code>rentier</code> zuerst, bekommt <code>schlitten</code> ein noch unfertiges <code>exports</code> – <code>name</code> fehlt in diesem Moment noch.</p><p>Hier geht es gut, weil <code>rentier.name</code> erst beim Aufruf gelesen wird. Wer Werte schon beim Laden ausliest, bekommt <code>undefined</code>.</p><p><b style="color:var(--gold)">Abhilfe:</b> Gemeinsames in ein drittes Modul ziehen und Exporte erst beim Aufruf lesen.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-family:'Fredoka',sans-serif;font-weight:600;padding:12px 14px;background:#0a1f18;color:var(--gold)}
+td{padding:12px 14px;border-bottom:2px solid var(--line);vertical-align:top}
+td:first-child{color:var(--soft);font-weight:700}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--gold)}}
+</style>
+<section class="slide" data-lvl="mittel" data-notes="Die Frage kommt immer: Warum nicht gleich ES Modules? Kurz: Rhino 1.7 unterstützt import/export nicht, CommonJS dagegen schon eingebaut. Die Denkweise ist dieselbe – wer jetzt sauber in Modulen denkt, kann später leichter umsteigen.">
+<div class="in">
+<p class="kick">Kapitel 2 · Zwei Geschenkpapiere</p>
+<h2>CommonJS oder ES Modules?</h2>
+<table class="stack">
+<thead><tr><th>Merkmal</th><th>CommonJS</th><th>ES Modules</th></tr></thead>
+<tbody>
+<tr><td>Syntax</td><td><code>require</code> / <code>module.exports</code></td><td><code>import</code> / <code>export</code></td></tr>
+<tr><td>Laden</td><td>synchron, zur Laufzeit</td><td>statisch analysierbar, auch asynchron</td></tr>
+<tr><td>Bedingt laden</td><td>überall möglich, auch in <code>if</code></td><td>nur über dynamisches <code>import()</code></td></tr>
+<tr><td>In Rhino 1.7</td><td>eingebaut</td><td>nicht verfügbar</td></tr>
+<tr><td>Typisch für</td><td>Node.js, Rhino, ältere Toolchains</td><td>Browser, modernes Node, Bundler</td></tr>
+</tbody></table>
+<p class="lead">Für uns ist die Wahl damit klar – und das Denken in Modulen lohnt sich bei jedem späteren Umstieg.</p>
+</div>
+</section>
+
+<style>
+.copy{align-self:flex-start}
+</style>
+<section class="slide" data-lvl="profi" data-notes="So wird require in Rhino auf Java-Seite eingerichtet. Unser System macht das bereits, wir wissen also, wo nach Modulen gesucht wird. Wichtig: sandboxed=true heißt, Top-Level-IDs werden nur in den konfigurierten Pfaden gesucht. SoftCachingModuleScriptProvider sorgt für den Cache aus der Demo. Für Experimente geht auch die Rhino-Shell mit -require und -modules.">
+<div class="in">
+<p class="kick">Kapitel 3 · Bei uns am Nordpol</p>
+<h2>CommonJS in Rhino 1.7 einschalten</h2>
+<div class="grid2">
+<div style="display:flex;flex-direction:column;gap:10px">
+<pre id="javacode"><span class="k">Context</span> cx = Context.enter();
+<span class="k">Scriptable</span> scope = cx.initStandardObjects();
+
+List&lt;URI&gt; pfade = List.of(
+  <span class="k">new</span> File(<span class="s">"[modulordner]"</span>).toURI());
+
+<span class="k">Require</span> require = <span class="k">new</span> RequireBuilder()
+  .setModuleScriptProvider(
+    <span class="k">new</span> SoftCachingModuleScriptProvider(
+      <span class="k">new</span> UrlModuleSourceProvider(pfade, <span class="k">null</span>)))
+  .setSandboxed(<span class="k">true</span>)
+  .createRequire(cx, scope);
+
+require.install(scope);  <span class="c">// require() ist jetzt global</span></pre>
+<button class="copy" data-copy="javacode">Code kopieren</button>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="card"><span class="tag">org.mozilla.javascript.commonjs.module</span><p>Hier liegen <code>Require</code>, <code>RequireBuilder</code> und die Provider – seit Rhino 1.7R3 dabei.</p></div>
+<div class="card"><span class="tag">setSandboxed(true)</span><p>Top-Level-Module kommen nur aus den konfigurierten Pfaden. Das hält die Werkstatt abgeschlossen.</p></div>
+<div class="card"><span class="tag">Schnell testen</span><pre>java -jar rhino.jar -require \
+  -modules [modulordner] test.js</pre></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.lvl{display:flex;flex-direction:column;gap:10px}
+.lv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.lv b{font-family:'Fredoka',sans-serif;color:var(--gold);font-size:18px}
+.lv span{display:flex;flex-wrap:wrap;gap:8px}
+.lv code{background:var(--code);border-radius:8px;padding:4px 10px;font-size:14px}
+@media(max-width:600px){.lv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="slide" data-lvl="mittel" data-notes="Bevor wir migrieren, machen wir Inventur. Für jede der 70 Dateien: Welche globalen Namen definiert sie, welche benutzt sie von anderen? Das lässt sich mit einem kleinen Skript oder grep ermitteln. Daraus ergibt sich ein Abhängigkeitsbaum. Wir migrieren von unten nach oben: zuerst die Blätter, die nichts anderes brauchen – Datum, Logging, String-Helfer. Die Dateinamen hier sind Beispiele. Gegenseitige Abhängigkeiten tauchen dabei als Zyklen auf und werden vorher aufgelöst.">
+<div class="in">
+<p class="kick">Kapitel 3 · Inventur in der Werkstatt</p>
+<h2>Erst den Baum kennen, dann schmücken</h2>
+<p class="lead">Für jede Datei festhalten: Welche globalen Namen <b>definiert</b> sie, welche <b>benutzt</b> sie? Daraus entsteht ein Abhängigkeitsbaum – migriert wird von unten nach oben.</p>
+<div class="grid2">
+<div class="lvl">
+<div class="lv"><b>Spitze · zuletzt</b><span><code>bescheid.js</code><code>antrag.js</code></span></div>
+<div class="lv"><b>Äste</b><span><code>pruefung.js</code><code>export.js</code><code>mail.js</code></span></div>
+<div class="lv"><b>Blätter · zuerst</b><span><code>datum.js</code><code>log.js</code><code>text.js</code><code>zahl.js</code></span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="tag">Inventur-Idee (Rhino-Shell)</span>
+<pre><span class="c">// 1. Was definiert eine Datei global?</span>
+<span class="k">var</span> vorher = Object.keys(<span class="k">this</span>);
+load(<span class="s">'datum.js'</span>);
+<span class="k">var</span> neu = Object.keys(<span class="k">this</span>)
+  .filter(n =&gt; vorher.indexOf(n) &lt; <span class="s">0</span>);
+
+<span class="c">// 2. Wer benutzt diese Namen?</span>
+<span class="c">//    grep -lw "formatDatum" *.js</span></pre></div>
+</div>
+<p style="color:var(--soft);font-size:15px">Dateinamen sind Beispiele.</p>
+</div>
+</section>
+
+<style>
+.candles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:end}
+.cdl{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.cdl svg{width:70px;height:150px}
+.flame{opacity:0;transition:opacity .4s;transform-origin:35px 30px}
+.cdl.lit .flame{opacity:1;animation:flick 1.2s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scaleY(.86) translateX(1px)}}
+.cdl h3{font-size:19px}.cdl p{font-size:15px;color:var(--soft)}
+.cdl:not(.lit){opacity:.55}
+.bes{display:none;border-radius:16px;padding:18px 20px;background:#173f2b;border:2px solid #5cc68a;font-size:18px}
+.bes.on{display:block}
+@media(max-width:760px){.candles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="slide" data-lvl="alle" data-notes="Der Migrationsplan in vier Adventskerzen. Pro Klick eine Kerze. Wichtig ist Kerze 3: Wir müssen nicht alles auf einmal umstellen. Alte Dateien bleiben global verfügbar und exportieren zusätzlich – so laufen alter und neuer Code nebeneinander. Datei für Datei, kein Big Bang.">
+<div class="in">
+<p class="kick">Kapitel 3 · Der Migrationsplan</p>
+<h2>Vier Kerzen bis zur Bescherung</h2>
+<div class="candles" id="candles"></div>
+<div class="row"><button class="pri" id="light">Nächste Kerze anzünden</button><button id="unlight">Auspusten</button></div>
+<p class="bes" id="bes" aria-live="polite">🎄 Bescherung: Keine globalen Funktionen mehr – jede Datei sagt oben, was sie braucht, und unten, was sie liefert.</p>
+</div>
+</section>
+
+<section class="slide" data-lvl="mittel" data-notes="So sieht die Brücke aus, also Kerze 3. Die Datei exportiert als Modul und hängt sich in der Übergangszeit zusätzlich global an. Alte Aufrufer merken nichts, neue Aufrufer nutzen require. Sobald niemand mehr den globalen Namen benutzt, fliegt die letzte Zeile raus. Den Scope-Trick mit this bzw. dem globalen Objekt an unser System anpassen.">
+<div class="in">
+<p class="kick">Kapitel 3 · Vorher – Brücke – Nachher</p>
+<h2>Eine Datei auf dem Weg zum Modul</h2>
+<div class="grid3">
+<div style="display:flex;flex-direction:column;gap:8px"><span class="tag">vorher: datum.js</span><pre><span class="c">// global, 1 von 70</span>
+<span class="k">function</span> formatDatum(d) {
+  <span class="k">return</span> d.getDate()
+    + <span class="s">'.'</span> + (d.getMonth() + <span class="s">1</span>)
+    + <span class="s">'.'</span> + d.getFullYear();
+}</pre></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="tag">Brücke: datum.js</span><pre><span class="k">function</span> formatDatum(d) { … }
+
+module.exports = {
+  formatDatum: formatDatum
+};
+
+<span class="c">// Übergang: alte Aufrufer</span>
+[globalesObjekt].formatDatum
+  = formatDatum;</pre></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="tag">nachher: aufrufer.js</span><pre><span class="k">var</span> datum = require(
+  <span class="s">'werkzeug/datum'</span>);
+
+datum.formatDatum(
+  <span class="k">new</span> Date());
+<span class="c">// Brücken-Zeile in</span>
+<span class="c">// datum.js löschen</span></pre></div>
+</div>
+<p class="lead">Alter und neuer Code laufen nebeneinander. Erst wenn kein Aufrufer mehr den globalen Namen nutzt, fliegt die Brücke raus.</p>
+</div>
+</section>
+
+<section class="slide" data-notes="Die drei Kernbotschaften wiederholen, dann zur Diskussion öffnen: Mit welcher Datei fangen wir an? Wer kennt Dateien, die sich gegenseitig brauchen?">
+<div class="in" style="text-align:center;align-items:center">
+<svg viewBox="0 0 120 120" width="110" height="110" aria-hidden="true"><rect x="14" y="44" width="92" height="66" rx="8" fill="#e0364f"/><rect x="8" y="30" width="104" height="20" rx="6" fill="#c42a42"/><rect x="52" y="30" width="16" height="80" fill="#f3c45a"/><path d="M60 30 C40 6 22 18 40 30 M60 30 C80 6 98 18 80 30" stroke="#f3c45a" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+<h2 style="font-size:clamp(40px,6vw,78px)">Frohe Weihnachten – und Fragen?</h2>
+<div class="grid3" style="text-align:left;width:100%">
+<div class="card"><span class="tag">1</span><p>Jede Datei bekommt ihren eigenen Scope – keine Namenskollisionen mehr.</p></div>
+<div class="card"><span class="tag">2</span><p>Achtung bei <code>exports = …</code> und bei Zyklen.</p></div>
+<div class="card"><span class="tag">3</span><p>Rhino kann es schon: Datei für Datei migrieren, mit Brücke.</p></div>
+</div>
+<div class="row" style="justify-content:center"><button class="pri" id="bonus">Bonus-Quiz für die Feiertage →</button><button data-go="0">Zurück zum Anfang</button></div>
+</div>
+</section>
+
+<style>
+.quiz{max-width:760px;display:flex;flex-direction:column;gap:14px}
+.qa{display:flex;flex-direction:column;gap:10px}
+.qa button{text-align:left;border-radius:14px;height:auto;padding:12px 16px}
+.qa button.right{border-color:#5cc68a;background:#173f2b}.qa button.wrong{border-color:var(--red);background:#3b1820}
+.prog{color:var(--gold);font-weight:700}
+.stars{font-size:40px;letter-spacing:6px}
+</style>
+<section class="slide" data-notes="Optionales Bonus-Quiz, nicht Teil der 30 Minuten. Den Link einfach weitergeben – wer an den Feiertagen Langeweile hat, kann sich hier testen. Wer alle fünf schafft, bekommt einen Platz auf dem Schlitten. Danach Fragen und Diskussion.">
+<div class="in">
+<p class="kick">Bonus · gegen Feiertags-Langeweile</p>
+<h2>Wichtel-Prüfung für zwischen den Jahren</h2>
+<p class="lead">Optional – für alle, denen zwischen Gans und Silvester langweilig wird. Fünf Fragen, ein Platz auf dem Schlitten.</p>
+<div class="quiz" id="quiz" aria-live="polite"></div>
+</div>
+</section>
+
+</main>
+
+<nav class="bar" aria-label="Folien">
+<button id="prev" aria-label="Vorherige Folie">←</button>
+<div class="dots" id="dots"></div>
+<button id="note" aria-pressed="false">✎ <span class="lbl">Notizen</span></button>
+<button id="next" aria-label="Nächste Folie">→</button>
+</nav>
+<aside class="notes" id="notes"><b>Sprechernotizen</b><span id="ntext"></span></aside>
+
+<script>
+{
+const deck=document.getElementById('deck');
+const slides=[...deck.querySelectorAll('.slide')];
+const dots=document.getElementById('dots');
+const notes=document.getElementById('notes'),ntext=document.getElementById('ntext');
+let cur=0;
+dots.innerHTML=slides.map((_,i)=>`<button aria-label="Folie ${i+1}"></button>`).join('');
+const dotBtns=[...dots.children];
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',inline:'start',block:'nearest'})};
+const mark=i=>{cur=i;dotBtns.forEach((b,j)=>b.setAttribute('aria-current',j===i));ntext.textContent=slides[i].dataset.notes||''};
+dotBtns.forEach((b,i)=>b.onclick=()=>go(i));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+document.getElementById('bonus').onclick=()=>go(slides.length-1);
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+const noteBtn=document.getElementById('note');
+const toggleNotes=()=>{const on=notes.classList.toggle('on');noteBtn.setAttribute('aria-pressed',on)};
+noteBtn.onclick=toggleNotes;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)mark(slides.indexOf(e.target))}),{root:deck,threshold:[.6]});
+slides.forEach(s=>io.observe(s));
+mark(0);
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+ else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+ else if(e.key==='n'||e.key==='N')toggleNotes();
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1)});
+
+const LV={alle:'Für alle',mittel:'Mit Vorwissen',profi:'Deep Dive'};
+slides.forEach(sl=>{const l=sl.dataset.lvl,k=sl.querySelector('.kick');if(l&&k){const b=document.createElement('span');b.className='lvb '+l;b.textContent=LV[l];k.prepend(b)}});
+/* Schnee */
+const cv=document.getElementById('snow'),cx=cv.getContext('2d');
+let flakes=[];
+const size=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;flakes=Array.from({length:Math.min(140,Math.round(innerWidth/9))},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:(Math.random()*2+.8)*devicePixelRatio,v:Math.random()*.6+.3,w:Math.random()*6.28}))};
+size();addEventListener('resize',size);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const snow=()=>{cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,255,.75)';
+ for(const f of flakes){if(!still){f.y+=f.v*devicePixelRatio;f.w+=.01;f.x+=Math.sin(f.w)*.4;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}}cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.28);cx.fill()}
+ if(!still)requestAnimationFrame(snow)};
+snow();
+
+/* Werkbank-Chaos */
+const elves=[
+ {f:'wichtel-anna.js',code:"var geschenk = 'Teddy';\nfunction verpacken() {\n  return 'Anna verpackt ' + geschenk;\n}",sets:{geschenk:'Teddy',verpacken:'anna'}},
+ {f:'wichtel-ben.js',code:"var geschenk = 'Fahrrad';",sets:{geschenk:'Fahrrad'}},
+ {f:'wichtel-cara.js',code:"function verpacken() {\n  return 'Cara wickelt alles in Rot';\n}",sets:{verpacken:'cara'}}];
+let order=[0,1,2];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const runBench=()=>{
+ document.getElementById('bench').innerHTML=order.map((i,n)=>`<div class="elf"><b>${n+1}. ${elves[i].f}</b><pre>${esc(elves[i].code)}</pre></div>`).join('');
+ document.getElementById('ord').textContent=order.map(i=>elves[i].f.replace('wichtel-','').replace('.js','')).join(' → ');
+ const g={};order.forEach(i=>Object.assign(g,elves[i].sets));
+ const out=g.verpacken==='anna'?'Anna verpackt '+g.geschenk:'Cara wickelt alles in Rot';
+ const ok=out==='Anna verpackt Teddy';
+ const r=document.getElementById('res');r.className='result'+(ok?' ok':'');
+ r.textContent=`Anna ruft verpacken() auf und erwartet „Anna verpackt Teddy“. Ergebnis: „${out}“ ${ok?'– diesmal Glück gehabt.':'– jemand hat ihr die Werkbank leergeräumt.'}`};
+document.getElementById('mix').onclick=()=>{const prev=order.join();do{order.sort(()=>Math.random()-.5)}while(order.join()===prev);runBench()};
+order=[0,1,2];runBench();
+
+/* Mini-CommonJS */
+const src={
+ './rentier':"log('▶ führe rentier.js aus');\nvar kilometer = 0;\nmodule.exports = { name: 'Rudolph', ziehen: function () { kilometer += 100; return 'Rudolph zieht – ' + kilometer + ' km'; } };",
+ './schlitten':"log('▶ führe schlitten.js aus');\nvar rentier = require('./rentier');\nexports.losfahren = function () { return rentier.ziehen() + ' 🛷'; };",
+ './wunschzettel':"log('▶ führe wunschzettel.js aus');\nexports.liste = ['Lego', 'Buch', 'Schlitten-Upgrade'];"};
+let cache={};
+const logEl=document.getElementById('log');
+const line=(t,c)=>{const d=document.createElement('div');d.className=c;d.textContent=t;logEl.appendChild(d);logEl.scrollTop=logEl.scrollHeight};
+const req=id=>{
+ if(cache[id]){line('✓ '+id+' kommt aus dem Sack (Cache)','hit');return cache[id].exports}
+ const module={exports:{}};cache[id]=module;
+ new Function('module','exports','require','log',src[id])(module,module.exports,req,t=>line(t,'run'));
+ return module.exports};
+const drawSack=()=>{const k=Object.keys(cache);document.getElementById('sack').innerHTML=k.length?k.map(x=>`<span class="pkg">${esc(x.slice(2))}.js</span>`).join(''):'<span style="color:#f2c9cf">Der Sack ist leer</span>';
+ document.getElementById('cnt').textContent=`${k.length} Modul${k.length===1?'':'e'} im Cache – jedes wurde genau einmal ausgeführt.`};
+document.querySelectorAll('[data-req]').forEach(b=>b.onclick=()=>{line(`> require('${b.dataset.req}')`,'out');const e=req(b.dataset.req);line('← '+JSON.stringify(e,(k,v)=>typeof v==='function'?'ƒ':v),'out');drawSack()});
+document.getElementById('fahr').onclick=()=>{line('> schlitten.losfahren()','out');line('← '+req('./schlitten').losfahren(),'out');drawSack()};
+document.getElementById('clr').onclick=()=>{cache={};logEl.innerHTML='';line('// Sack geleert – nächstes require führt alles neu aus','out');drawSack()};
+drawSack();
+
+/* exports-Falle */
+const fb=document.getElementById('fb');
+document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#opts .opt').forEach(o=>o.classList.remove('right','wrong'));
+ const ok=b.dataset.ok==='1';b.classList.add(ok?'right':'wrong');
+ fb.textContent=ok?'Richtig: B! exports ist nur eine lokale Variable. Neu zugewiesen, zeigt sie nicht mehr auf module.exports – exportiert wird das leere Original {}.':'Nicht ganz – dieses Paket kommt voll an. Gesucht ist die Variante, die exports neu zuweist.'});
+
+/* Kerzen */
+const steps=[
+ ['Modulordner klären','Pfad festhalten, ein Test-Modul per require laden.'],
+ ['Neues nur als Modul','Ab sofort entsteht neue Logik ausschließlich in Modulen.'],
+ ['Alte Dateien überbrücken','module.exports dazu, globaler Name bleibt vorerst.'],
+ ['Aufrufer umstellen','Datei für Datei auf require, dann Brücke entfernen.']];
+const cdl=document.getElementById('candles');
+cdl.innerHTML=steps.map((s,i)=>`<div class="cdl"><svg viewBox="0 0 70 150" aria-hidden="true"><path class="flame" d="M35 6 C46 22 44 34 35 38 C26 34 24 22 35 6Z" fill="#f3c45a"/><line x1="35" y1="38" x2="35" y2="46" stroke="#2a1a10" stroke-width="3"/><rect x="18" y="46" width="34" height="100" rx="6" fill="${i%2?'#f4f6f0':'#e0364f'}"/></svg><h3>${i+1}. ${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+let lit=0;
+const drawC=()=>{[...cdl.children].forEach((c,i)=>c.classList.toggle('lit',i<lit));document.getElementById('bes').classList.toggle('on',lit===4)};
+document.getElementById('light').onclick=()=>{lit=Math.min(4,lit+1);drawC()};
+document.getElementById('unlight').onclick=()=>{lit=0;drawC()};
+drawC();
+
+/* Kopieren */
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);b.textContent='Kopiert ✓'}catch(e){b.textContent='Kopieren nicht erlaubt'}setTimeout(()=>b.textContent='Code kopieren',1800)});
+
+/* Quiz */
+const Q=[
+ ['Was gibt require() zurück?',['Den Quelltext der Datei','Das module.exports-Objekt des Moduls','Immer ein neues, frisches Objekt'],1],
+ ['Ein Modul wird dreimal per require geladen. Wie oft wird sein Code ausgeführt?',['Einmal – danach kommt es aus dem Cache','Dreimal','Gar nicht, erst beim ersten Funktionsaufruf'],0],
+ ['Welche Zeile exportiert NICHTS?',['exports.x = 1;','module.exports = { x: 1 };','exports = { x: 1 };'],2],
+ ['Wo sucht require(\'werkzeug/datum\') in unserem Rhino-Setup?',['In node_modules','In den konfigurierten Modulpfaden','Neben der aufrufenden Datei'],1],
+ ['Wie migrieren wir die 70 globalen Dateien am besten?',['Alles an einem Wochenende umschreiben','Datei für Datei, mit globaler Brücke im Übergang','Gar nicht – global ist schneller'],1]];
+let qi=0,score=0;const qz=document.getElementById('quiz');
+const drawQ=()=>{
+ if(qi>=Q.length){qz.innerHTML=`<p class="stars" aria-label="${score} von ${Q.length} Sternen">${'★'.repeat(score)}${'☆'.repeat(Q.length-score)}</p><h3>${score} von ${Q.length} richtig</h3><p class="lead">${score===Q.length?'Perfekt – du darfst den Schlitten fahren!':score>=3?'Starke Leistung, fast Ober-Wichtel.':'Noch ein Glühwein, dann nochmal ran.'}</p><button class="pri" id="again">Nochmal spielen</button>`;document.getElementById('again').onclick=()=>{qi=0;score=0;drawQ()};return}
+ const [q,a]=Q[qi];
+ qz.innerHTML=`<p class="prog">Frage ${qi+1} von ${Q.length}</p><h3 style="font-size:26px">${esc(q)}</h3><div class="qa">${a.map((t,i)=>`<button data-i="${i}">${esc(t)}</button>`).join('')}</div><p id="qfb" style="min-height:28px"></p>`;
+ qz.querySelectorAll('.qa button').forEach(b=>b.onclick=()=>{
+  const ok=+b.dataset.i===Q[qi][2];if(ok)score++;
+  qz.querySelectorAll('.qa button').forEach((x,i)=>{x.disabled=true;if(i===Q[qi][2])x.classList.add('right')});
+  if(!ok)b.classList.add('wrong');
+  document.getElementById('qfb').textContent=ok?'Richtig! 🎄':'Leider nein – die grüne Antwort stimmt.';
+  setTimeout(()=>{qi++;drawQ()},1500)})};
+drawQ();
+}
+</script>
+</body>
+</html>
