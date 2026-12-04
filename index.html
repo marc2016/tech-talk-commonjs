@@ -122,32 +122,42 @@ pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:1
 </section>
 
 <style>
-.scene{max-width:760px;margin:0 auto;width:100%}
-.elves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.elfc{display:flex;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px}
-.elfc svg{width:46px;flex:none}
-.elfc code{font-size:14px;color:var(--soft)}
-.elfc b{display:block;font-size:15px}
-.result{border-radius:16px;padding:14px 18px;background:#3b1820;border:2px solid var(--red);font-size:18px}
-.result.ok{background:#173f2b;border-color:#5cc68a}
-@media(max-width:760px){.elves{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;width:100%;aspect-ratio:1000/310;max-height:380px}
+.walker{position:absolute;bottom:2%;width:11%;left:0;transition:left .9s ease-in-out;display:flex;flex-direction:column;align-items:center;gap:2px}
+.walker svg{width:100%;height:auto;display:block}
+.walker .nm{font:600 clamp(12px,1.5vw,18px) 'Fredoka',sans-serif}
+.walker.walk svg{animation:hop .3s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-8%) rotate(3deg)}}
+.wb{position:absolute;right:1%;bottom:2%;width:46%}
+.wb>svg{width:100%;height:auto;display:block}
+.piles{position:absolute;left:5%;right:5%;bottom:66%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%}
+.pile{position:relative;height:clamp(60px,9vw,110px)}
+.pile .lb{position:absolute;left:0;right:0;bottom:-26px;text-align:center;font:700 clamp(10px,1.1vw,14px) 'JetBrains Mono',monospace;color:var(--gold)}
+.card2{position:absolute;left:8%;right:8%;bottom:0;background:#fbf7ec;color:#1d2a24;border-radius:10px;padding:6px 8px;text-align:center;font:700 clamp(11px,1.3vw,16px) 'JetBrains Mono',monospace;box-shadow:0 6px 14px rgba(0,0,0,.35);transition:transform .4s,opacity .4s}
+.card2 small{display:block;font:600 clamp(9px,.9vw,12px) 'Nunito',sans-serif;color:#5b6b63}
+.card2.under{opacity:.55;filter:grayscale(.4)}
+.card2.under::after{content:'';position:absolute;left:10%;right:10%;top:50%;height:3px;background:#e0364f;transform:rotate(-6deg)}
+@keyframes drop{from{transform:translateY(-60px) rotate(var(--r));opacity:0}}
+.card2.in{animation:drop .45s ease-out both}
+.glob{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-190%);font:700 clamp(12px,1.4vw,17px) 'JetBrains Mono',monospace;color:var(--gold);border:2px solid var(--gold);border-radius:999px;padding:3px 14px;background:#0a1f18;white-space:nowrap}
+.prog2{background:var(--code);border:2px solid var(--line);border-radius:16px;padding:10px 16px;font:15px/1.5 'JetBrains Mono',monospace}
+.prog2 .r{display:flex;flex-wrap:wrap;gap:4px 14px;padding:4px 8px;border-radius:8px;transition:background .3s}
+.prog2 .r.run{background:#1c4a3a}
+.prog2 .cm{color:#83a597}.prog2 .cm.bad{color:#ff8a9a}.prog2 .cm.ok{color:#9fe0ad}
+.prog2 .call{border-top:2px dashed var(--line);margin-top:4px;padding-top:6px}
+@media(max-width:760px){.prog2{font-size:12.5px;padding:8px 10px}.pile .lb{bottom:-20px}}
 </style>
-<section class="slide" data-lvl="alle" data-notes="Unser Status quo: Alle Dateien landen im selben globalen Scope – wie Wichtel, die alle an einer einzigen Werkbank arbeiten. Anna legt einen Teddy hin, Ben legt ein Fahrrad drüber, Cara bringt ihre eigene verpacken-Funktion mit. Demo: Reihenfolge mischen – immer gewinnt, wer zuletzt geladen wird. Genau das passiert bei uns, wenn zwei der 70 Dateien denselben Namen benutzen.">
+<section class="slide" data-lvl="alle" data-notes="Unser Status quo: Die Skripte werden nacheinander geladen, wie bei uns die 70 Dateien. Jeder Wichtel geht zur selben Werkbank – dem globalen Scope – und legt seine Sachen auf denselben Stapel. Anna: Teddy und ihre verpacken-Funktion. Ben: Fahrrad auf den Geschenk-Stapel. Cara: ihre eigene verpacken-Funktion. Was oben liegt, gilt – darunter ist es still überschrieben, ohne Fehlermeldung. Am Ende ruft Anna verpacken() auf. Dann umsortieren und nochmal: gleicher Code, anderes Ergebnis.">
 <div class="in">
 <p class="kick">Kapitel 1 · Die Werkstatt heute</p>
 <h2>Alle Wichtel, eine Werkbank</h2>
-<svg class="ill scene" viewBox="0 0 760 230" role="img" aria-label="Drei Wichtel an einer gemeinsamen Werkbank mit der Aufschrift global">
-<use href="#bench" x="200" y="100" width="360" height="130"/>
-<use href="#gift" x="300" y="70" width="80" height="80"/>
-<use href="#gift2" x="400" y="80" width="70" height="70"/>
-<use href="#elf" x="90" y="70" width="110" height="160" class="bob"/>
-<use href="#elf" x="560" y="70" width="110" height="160"/>
-<rect x="300" y="14" width="160" height="40" rx="20" fill="#0a1f18" stroke="#f3c45a" stroke-width="2"/>
-<text x="380" y="41" text-anchor="middle" class="mono" style="fill:#f3c45a;font-size:20px">global</text>
-</svg>
-<div class="elves" id="elves"></div>
-<div class="row"><button class="pri" id="mix">Ladereihenfolge mischen</button></div>
-<div class="result" id="res" aria-live="polite"></div>
+<div class="stage" id="stage" role="img" aria-label="Drei Wichtel gehen nacheinander zur gemeinsamen Werkbank und legen ihre Sachen auf dieselben Stapel">
+<div class="wb"><span class="glob">global</span>
+<div class="piles"><div class="pile" id="pl-geschenk"><span class="lb">geschenk</span></div><div class="pile" id="pl-verpacken"><span class="lb">verpacken()</span></div></div>
+<svg viewBox="0 0 220 120" aria-hidden="true"><use href="#bench" width="220" height="120"/></svg></div>
+</div>
+<div class="prog2" id="prog" aria-live="polite"></div>
+<div class="row"><button class="pri" id="play">▶ Abspielen</button><button id="mix">Wichtel umsortieren</button></div>
 </div>
 </section>
 
@@ -531,22 +541,42 @@ const snow=()=>{cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,
  if(!still)requestAnimationFrame(snow)};
 snow();
 
-/* Werkbank-Chaos */
+/* Werkbank: Wichtel laufen, Stapel auf dem Tisch */
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const elves=[
- {n:'Anna',code:"geschenk = 'Teddy'; verpacken()",sets:{geschenk:'Teddy',verpacken:'anna'}},
- {n:'Ben',code:"geschenk = 'Fahrrad'",sets:{geschenk:'Fahrrad'}},
- {n:'Cara',code:"verpacken() { … in Rot }",sets:{verpacken:'cara'}}];
-let order=[0,1,2];
-const runBench=()=>{
- document.getElementById('elves').innerHTML=order.map((i,n)=>`<div class="elfc"><svg viewBox="0 0 100 150" aria-hidden="true"><use href="#elf" width="100" height="150"/></svg><div><b>${n+1}. ${elves[i].n}</b><code>${esc(elves[i].code)}</code></div></div>`).join('');
- const g={};order.forEach(i=>Object.assign(g,elves[i].sets));
- const out=g.verpacken==='anna'?'Anna verpackt '+g.geschenk:'Cara wickelt alles in Rot';
- const ok=out==='Anna verpackt Teddy';
- const r=document.getElementById('res');r.className='result'+(ok?' ok':'');
- r.textContent=`Anna erwartet „Anna verpackt Teddy“ – bekommt: „${out}“ ${ok?'✓ Glück gehabt':'✗ Werkbank geplündert'}`};
-document.getElementById('mix').onclick=()=>{const prev=order.join();do{order.sort(()=>Math.random()-.5)}while(order.join()===prev);runBench()};
-runBench();
+ {n:'Anna',f:'anna',hint:"geschenk = 'Teddy', verpacken() von Anna",puts:[['geschenk',"'Teddy'"],['verpacken','Annas Version']]},
+ {n:'Ben',f:'ben',hint:"geschenk = 'Fahrrad'",puts:[['geschenk',"'Fahrrad'"]]},
+ {n:'Cara',f:'cara',hint:"verpacken() von Cara",puts:[['verpacken','Caras Version']]}];
+const SPOT=[1,13,25],BENCH=52;
+const stage=document.getElementById('stage'),prog=document.getElementById('prog');
+elves.forEach((e,i)=>{const d=document.createElement('div');d.className='walker';d.style.left=SPOT[i]+'%';
+ d.innerHTML=`<svg viewBox="0 0 100 150" aria-hidden="true"><use href="#elf" width="100" height="150"/></svg><span class="nm">${esc(e.n)}</span>`;stage.appendChild(d);e.el=d});
+let order=[0,1,2],busy=false;
+const drawProg=()=>{prog.innerHTML='<div class="cm">// start.js – lädt die Skripte nacheinander</div>'+order.map(i=>`<div class="r" id="r-${elves[i].f}"><span><span class="k">load</span>(<span class="s">'${elves[i].f}.js'</span>);</span><span class="cm">// ${esc(elves[i].hint)}</span></div>`).join('')+`<div class="r call"><span>verpacken();</span><span class="cm" id="callcm">// Anna erwartet: 'Anna verpackt Teddy'</span></div>`};
+const place=()=>{order.forEach((i,p)=>elves[i].el.style.left=SPOT[p]+'%');drawProg()};
+const walkTo=async(e,x)=>{e.el.classList.add('walk');e.el.style.left=x+'%';await sleep(950);e.el.classList.remove('walk')};
+const clearPiles=()=>document.querySelectorAll('.pile .card2').forEach(c=>c.remove());
+document.getElementById('mix').onclick=()=>{if(busy)return;const prev=order.join();do{order.sort(()=>Math.random()-.5)}while(order.join()===prev);clearPiles();place()};
+document.getElementById('play').onclick=async()=>{
+ if(busy)return;busy=true;clearPiles();drawProg();
+ const g={},by={};
+ for(let p=0;p<order.length;p++){
+  const e=elves[order[p]],row=document.getElementById('r-'+e.f);row.classList.add('run');
+  await walkTo(e,BENCH);
+  const lost=[];
+  for(const [k,v] of e.puts){const pl=document.getElementById('pl-'+k),n=pl.querySelectorAll('.card2').length;
+   pl.querySelectorAll('.card2').forEach(c=>c.classList.add('under'));
+   const r=(n%2?4:-3)+'deg',c=document.createElement('div');c.className='card2 in';c.style.setProperty('--r',r);
+   c.style.transform=`translate(${n*12}px,${-n*30}px) rotate(${r})`;c.innerHTML=`${esc(v)}<small>von ${esc(e.n)}</small>`;
+   pl.appendChild(c);if(g[k])lost.push(`${k} von ${by[k]}`);g[k]=v;by[k]=e.n;await sleep(250)}
+  if(lost.length){const cm=row.querySelector('.cm');cm.className='cm bad';cm.textContent='// überdeckt '+lost.join(' + ')+' – ohne Fehlermeldung!'}
+  await sleep(600);await walkTo(e,SPOT[p]);row.classList.remove('run')}
+ const out=g.verpacken==='Annas Version'?'Anna verpackt '+g.geschenk.replace(/'/g,''):'Cara wickelt alles in Rot';
+ const ok=out==='Anna verpackt Teddy',cc=document.getElementById('callcm');
+ cc.className='cm '+(ok?'ok':'bad');cc.textContent=`// → '${out}'`+(ok?' – Glück gehabt, nur wegen der Reihenfolge':' – erwartet war Teddy von Anna');
+ busy=false};
+place();
 
 /* Mini-CommonJS */
 const src={
