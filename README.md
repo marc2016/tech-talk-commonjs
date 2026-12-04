@@ -1,5 +1,7 @@
 # CommonJS unterm Weihnachtsbaum
 
+![Teaser](assets/CommonJS-Teaser.png)
+
 Interaktiver, weihnachtlicher Tech-Talk über CommonJS – von rund 70 globalen Skripten zu sauberen Modulen im Rhino-1.7-System.
 
 ## Starten
@@ -23,3 +25,7 @@ Eine einzige Datei, keine Abhängigkeiten: `index.html` im Browser öffnen
 - Bonus-Quiz gegen Feiertags-Langeweile
 
 Platzhalter wie `[modulordner]` und `[globalesObjekt]` an das eigene System anpassen.
+
+## Teaser
+
+`assets/CommonJS-Teaser.png` (2400 × 1260) – Quelle: `assets/teaser.html`.
