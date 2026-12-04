@@ -45,6 +45,8 @@ button.pri{background:var(--red);border-color:var(--red)}
 .tile{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
 .tile svg{width:100%;max-width:150px;height:auto}
 .tile p{color:var(--soft);font-size:16px}
+.tile .tc{width:100%;text-align:left;font-size:13px;padding:10px 12px;margin-top:4px}
+.tile .te{font-size:14px;color:var(--ink)}
 .tag{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--gold);font-size:17px}
 pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:16px;padding:16px 20px;font-size:15px;line-height:1.6;overflow-x:auto;color:#e8eee6}
 .k{color:var(--gold)}.c{color:#83a597}.s{color:#9fe0ad}
@@ -61,7 +63,7 @@ pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:1
 .lvb.alle{--c:#5cc68a}.lvb.mittel{--c:#f3c45a}.lvb.profi{--c:#e0364f}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .bob{animation:bob 3s ease-in-out infinite}
-@media(max-width:760px){.split,.grid3{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}pre{font-size:13px}.bar .lbl{display:none}}
+@media(max-width:760px){.split,.grid3{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:minmax(0,1fr)}pre{font-size:13px}.bar .lbl{display:none}}
 </style>
 
 <!-- Figuren, die alle Folien wiederverwenden -->
@@ -161,15 +163,28 @@ pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:1
 </div>
 </section>
 
-<section class="slide" data-lvl="alle" data-notes="Damit alle mitkommen, vier Begriffe in Werkstatt-Sprache. Scope: der Raum, in dem ein Wichtel arbeitet. Global: die Werkbank im Flur, an der jeder alles anfassen kann. Modul: eine eigene Werkstatt mit Tür – raus geht nur, was verpackt wird. Cache: der Sack, in dem fertige Geschenke aufbewahrt werden. Die farbigen Marken oben zeigen, wie tief es technisch geht.">
+<section class="slide" data-lvl="alle" data-notes="Damit alle mitkommen: vier Begriffe, jeweils als Werkstatt-Bild und als echter Code. Scope: der Raum, in dem ein Wichtel arbeitet. Global: die Werkbank im Flur, an der jeder alles anfassen kann. Modul: eine eigene Werkstatt mit Tür – raus geht nur, was verpackt wird. Cache: der Sack, in dem fertige Geschenke aufbewahrt werden. Die farbigen Marken oben zeigen, wie tief es technisch geht.">
 <div class="in">
 <p class="kick">Kapitel 1 · Kurz erklärt</p>
-<h2>Vier Wörter für alle</h2>
+<h2>Vier Begriffe: Werkstatt trifft Code</h2>
 <div class="grid4">
-<div class="tile"><svg viewBox="0 0 140 140" aria-hidden="true"><rect x="16" y="20" width="108" height="108" rx="10" fill="none" stroke="#f3c45a" stroke-width="4" stroke-dasharray="8 8"/><use href="#elf" x="40" y="30" width="60" height="96"/></svg><span class="tag">Scope</span><p>der Raum eines Wichtels</p></div>
-<div class="tile"><svg viewBox="0 0 140 140" aria-hidden="true"><use href="#bench" x="0" y="50" width="140" height="80"/><use href="#gift" x="40" y="22" width="56" height="56"/></svg><span class="tag">global</span><p>die Werkbank im Flur</p></div>
-<div class="tile"><svg viewBox="0 0 140 140" aria-hidden="true"><use href="#house" x="0" y="0" width="140" height="140"/></svg><span class="tag">Modul</span><p>Werkstatt mit Tür</p></div>
-<div class="tile"><svg viewBox="0 0 140 140" aria-hidden="true"><use href="#sack" x="0" y="0" width="140" height="140"/></svg><span class="tag">Cache</span><p>der Sack für Fertiges</p></div>
+<div class="tile"><svg viewBox="0 0 140 140" aria-hidden="true"><rect x="16" y="20" width="108" height="108" rx="10" fill="none" stroke="#f3c45a" stroke-width="4" stroke-dasharray="8 8"/><use href="#elf" x="40" y="30" width="60" height="96"/></svg><span class="tag">Scope</span><p>der Raum eines Wichtels</p><pre class="tc"><span class="k">function</span> f() {
+  <span class="k">var</span> x = <span class="s">1</span>;
+}
+x; <span class="c">// ReferenceError</span></pre><p class="te">Wo eine Variable sichtbar ist</p></div>
+<div class="tile"><svg viewBox="0 0 140 140" aria-hidden="true"><use href="#bench" x="0" y="50" width="140" height="80"/><use href="#gift" x="40" y="22" width="56" height="56"/></svg><span class="tag">global</span><p>die Werkbank im Flur</p><pre class="tc"><span class="c">// a.js</span>
+<span class="k">var</span> x = <span class="s">1</span>;
+<span class="c">// b.js</span>
+x = <span class="s">2</span>; <span class="c">// überschreibt!</span></pre><p class="te">Für jede Datei sichtbar und änderbar</p></div>
+<div class="tile"><svg viewBox="0 0 140 140" aria-hidden="true"><use href="#house" x="0" y="0" width="140" height="140"/></svg><span class="tag">Modul</span><p>Werkstatt mit Tür</p><pre class="tc"><span class="c">// a.js</span>
+<span class="k">var</span> x = <span class="s">1</span>; <span class="c">// privat</span>
+module.exports = {
+  getX: <span class="k">function</span> () {
+    <span class="k">return</span> x; } };</pre><p class="te">Eine Datei mit eigenem Scope</p></div>
+<div class="tile"><svg viewBox="0 0 140 140" aria-hidden="true"><use href="#sack" x="0" y="0" width="140" height="140"/></svg><span class="tag">Cache</span><p>der Sack für Fertiges</p><pre class="tc">require(<span class="s">'./a'</span>)
+  === require(<span class="s">'./a'</span>)
+<span class="c">// true – nur einmal</span>
+<span class="c">// ausgeführt</span></pre><p class="te">Einmal geladen, danach wiederverwendet</p></div>
 </div>
 <div class="row"><span class="lvb alle">Für alle</span><span class="lvb mittel">Mit Vorwissen</span><span class="lvb profi">Deep Dive</span></div>
 </div>
