@@ -125,24 +125,26 @@ pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:1
 </section>
 
 <style>
-.stage{position:relative;width:100%;aspect-ratio:1000/310;max-height:380px}
+.stage{position:relative;width:100%;aspect-ratio:1000/340;max-height:400px}
 .walker{position:absolute;bottom:2%;width:11%;left:0;transition:left .9s ease-in-out;display:flex;flex-direction:column;align-items:center;gap:2px}
 .walker svg{width:100%;height:auto;display:block}
 .walker .nm{font:600 clamp(12px,1.5vw,18px) 'Fredoka',sans-serif}
 .walker.walk svg{animation:hop .3s ease-in-out infinite alternate}
 @keyframes hop{to{transform:translateY(-8%) rotate(3deg)}}
-.wb{position:absolute;right:1%;bottom:2%;width:46%}
+.wb{position:absolute;right:1%;bottom:2%;width:50%}
 .wb>svg{width:100%;height:auto;display:block}
 .piles{position:absolute;left:5%;right:5%;bottom:66%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%}
-.pile{position:relative;height:clamp(60px,9vw,110px)}
+.pile{position:relative;height:clamp(80px,10vw,130px)}
 .pile .lb{position:absolute;left:0;right:0;bottom:-26px;text-align:center;font:700 clamp(10px,1.1vw,14px) 'JetBrains Mono',monospace;color:var(--gold)}
-.card2{position:absolute;left:8%;right:8%;bottom:0;background:#fbf7ec;color:#1d2a24;border-radius:10px;padding:6px 8px;text-align:center;font:700 clamp(11px,1.3vw,16px) 'JetBrains Mono',monospace;box-shadow:0 6px 14px rgba(0,0,0,.35);transition:transform .4s,opacity .4s}
+.card2{position:absolute;left:4%;right:4%;bottom:0;display:flex;flex-direction:column;align-items:center;transition:transform .4s,opacity .4s}
+.card2 svg{width:56%;height:auto;display:block;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.card2 .tg{margin-top:-6px;background:#fbf7ec;color:#1d2a24;border-radius:8px;padding:3px 8px;text-align:center;font:700 clamp(11px,1.3vw,16px) 'JetBrains Mono',monospace;box-shadow:0 4px 10px rgba(0,0,0,.3);white-space:nowrap}
 .card2 small{display:block;font:600 clamp(9px,.9vw,12px) 'Nunito',sans-serif;color:#5b6b63}
 .card2.under{opacity:.55;filter:grayscale(.4)}
-.card2.under::after{content:'';position:absolute;left:10%;right:10%;top:50%;height:3px;background:#e0364f;transform:rotate(-6deg)}
+.card2.under .tg{text-decoration:line-through;text-decoration-color:#e0364f;text-decoration-thickness:3px}
 @keyframes drop{from{transform:translateY(-60px) rotate(var(--r));opacity:0}}
 .card2.in{animation:drop .45s ease-out both}
-.glob{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-190%);font:700 clamp(12px,1.4vw,17px) 'JetBrains Mono',monospace;color:var(--gold);border:2px solid var(--gold);border-radius:999px;padding:3px 14px;background:#0a1f18;white-space:nowrap}
+.glob{position:absolute;left:50%;top:62%;transform:translate(-50%,0);font:700 clamp(12px,1.4vw,17px) 'JetBrains Mono',monospace;color:var(--gold);border:2px solid var(--gold);border-radius:999px;padding:3px 14px;background:#0a1f18;white-space:nowrap}
 .prog2{background:var(--code);border:2px solid var(--line);border-radius:16px;padding:10px 16px;font:15px/1.5 'JetBrains Mono',monospace}
 .prog2 .r{display:flex;flex-wrap:wrap;gap:4px 14px;padding:4px 8px;border-radius:8px;transition:background .3s}
 .prog2 .r.run{background:#1c4a3a}
@@ -178,7 +180,7 @@ pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:1
 <p class="kick">Kapitel 1 · Ist-Stand</p>
 <h2>Was heute weh tut</h2>
 <div class="adv ist">
-<div class="tile"><span class="bang" aria-hidden="true">!</span><svg viewBox="0 0 220 120" aria-hidden="true"><use href="#bench" width="220" height="120"/><use href="#gift" x="60" y="0" width="60" height="60"/><use href="#gift2" x="100" y="6" width="54" height="54"/></svg><h3>Stilles Überschreiben</h3><p>Gleiche Namen ersetzen sich ohne Fehlermeldung</p></div>
+<div class="tile"><span class="bang" aria-hidden="true">!</span><svg viewBox="0 -34 220 174" aria-hidden="true"><use href="#bench" y="20" width="220" height="120"/><use href="#gift" x="40" y="-28" width="84" height="84"/><use href="#gift2" x="104" y="-18" width="74" height="74"/></svg><h3>Stilles Überschreiben</h3><p>Gleiche Namen ersetzen sich ohne Fehlermeldung</p></div>
 <div class="tile"><span class="bang" aria-hidden="true">!</span><svg viewBox="0 0 110 140" aria-hidden="true"><use href="#list" width="110" height="140"/><circle cx="82" cy="110" r="17" fill="#e0364f"/><text x="82" y="119" text-anchor="middle" style="font:700 26px 'Fredoka',sans-serif;fill:#fff">?</text></svg><h3>Versteckte Abhängigkeiten</h3><p>Wer was braucht, steht nirgends</p></div>
 <div class="tile"><span class="bang" aria-hidden="true">!</span><svg viewBox="0 0 240 120" aria-hidden="true"><use href="#sleigh" x="70" y="10" width="160" height="107"/><use href="#deer" x="0" y="24" width="88" height="88"/></svg><h3>Reihenfolge entscheidet</h3><p>Falsch geladen – und etwas ist <code>undefined</code></p></div>
 <div class="tile"><span class="bang" aria-hidden="true">!</span><svg viewBox="0 0 140 140" aria-hidden="true"><use href="#house" width="140" height="140"/><rect x="58" y="92" width="26" height="40" fill="#f3c45a"/></svg><h3>Alles öffentlich</h3><p>Jede Hilfsfunktion ist für alle sichtbar und änderbar</p></div>
@@ -727,7 +729,7 @@ document.getElementById('play').onclick=async()=>{
   for(const [k,v] of e.puts){const pl=document.getElementById('pl-'+k),n=pl.querySelectorAll('.card2').length;
    pl.querySelectorAll('.card2').forEach(c=>c.classList.add('under'));
    const r=(n%2?4:-3)+'deg',c=document.createElement('div');c.className='card2 in';c.style.setProperty('--r',r);
-   c.style.transform=`translate(${n*12}px,${-n*30}px) rotate(${r})`;c.innerHTML=`${esc(v)}<small>von ${esc(e.n)}</small>`;
+   c.style.transform=`translate(${n*16}px,${-n*36}px) rotate(${r})`;c.innerHTML=`<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#${e.n==='Anna'?'gift':'gift2'}" width="120" height="120"/></svg><span class="tg">${esc(v)}<small>von ${esc(e.n)}</small></span>`;
    pl.appendChild(c);if(g[k])lost.push(`${k} von ${by[k]}`);g[k]=v;by[k]=e.n;await sleep(250)}
   if(lost.length){const cm=row.querySelector('.cm');cm.className='cm bad';cm.textContent='// überdeckt '+lost.join(' + ')+' – ohne Fehlermeldung!'}
   await sleep(600);await walkTo(e,SPOT[p]);row.classList.remove('run')}
