@@ -89,6 +89,9 @@ pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:1
 .cover{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
 .cover h1{font-size:clamp(40px,5.2vw,80px);font-weight:700}
 .cover h1 span{color:var(--red)}
+.byline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:20px;color:var(--soft)}
+.byline b{color:var(--ink);font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px}
+.byline span{color:var(--gold)}
 .tree{width:100%;max-width:460px;justify-self:center}
 .tree text{font:700 13px 'JetBrains Mono',monospace;fill:#1d2a24}
 @keyframes twinkle{50%{opacity:.35}}
@@ -101,6 +104,7 @@ pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:1
 <p class="kick">Tech-Talk zum Advent</p>
 <h1>CommonJS unterm <span>Weihnachtsbaum</span></h1>
 <p class="lead">Von 70 globalen Skripten zu ordentlich verpackten Modulen.</p>
+<p class="byline"><b>Marc Lammers</b><span>·</span>11. Dezember 2026</p>
 <div class="row"><button class="pri" data-go="1">Los geht’s →</button><span style="color:var(--soft);font-size:15px">Pfeiltasten blättern · N zeigt Notizen</span></div>
 </div>
 <svg class="tree" viewBox="0 0 400 470" role="img" aria-label="Tannenbaum mit Kugeln, die Modulnamen tragen">
