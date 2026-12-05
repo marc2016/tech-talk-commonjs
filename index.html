@@ -191,8 +191,10 @@ pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:1
 </section>
 
 <style>
+.tlbox{display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:4px;padding-top:12px;border-top:2px dashed var(--line)}
+.tlh{font:600 17px 'Fredoka',sans-serif;color:var(--soft)}
 .tl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
-.tl span{font:700 15px 'JetBrains Mono',monospace;background:#0a1f18;border:2px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink)}
+.tl span{font:600 15px 'Nunito',sans-serif;background:#0a1f18;border:2px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink)}
 .tl span b{color:var(--gold);margin-right:6px}
 .tl i{color:var(--gold);font-style:normal;font-weight:700}
 .def{font-size:clamp(20px,2.4vw,28px);color:var(--ink);max-width:40ch}
@@ -203,7 +205,7 @@ pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:1
 <p class="kick">Kapitel 1 · Die Lösung</p>
 <h2>Was ist CommonJS?</h2>
 <p class="def">Ein Standard, der aus jeder JavaScript-Datei ein <b>Modul</b> macht: eigener Scope, raus geht nur <code>module.exports</code>, rein kommt alles per <code>require</code>.</p>
-<svg class="ill" viewBox="0 0 1000 300" role="img" aria-label="Drei Werkstätten als Module; Geschenke wandern per require von einer zur anderen, keine gemeinsame Werkbank">
+<svg class="ill" viewBox="0 50 1000 252" style="max-height:300px" role="img" aria-label="Drei Werkstätten als Module; Geschenke wandern per require von einer zur anderen, keine gemeinsame Werkbank">
 <use href="#house" x="40" y="70" width="200" height="200"/>
 <text x="140" y="292" text-anchor="middle" class="mono" style="font-size:19px;fill:#f3c45a">datum.js</text>
 <use href="#house" x="400" y="70" width="200" height="200"/>
@@ -219,7 +221,7 @@ pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:1
 <text x="320" y="210" text-anchor="middle" class="mono" style="font-size:17px;fill:#9fe0ad">require('./datum')</text>
 <text x="680" y="210" text-anchor="middle" class="mono" style="font-size:17px;fill:#9fe0ad">require('./pruef')</text>
 </svg>
-<div class="tl"><span><b>2009</b>ServerJS</span><i>→</i><span>CommonJS</span><i>→</i><span>Node.js</span><i>→</i><span>Rhino 1.7R3+</span><i>→</i><span style="border-color:var(--gold)">unser System</span></div>
+<div class="tlbox"><span class="tlh">Woher kommt CommonJS?</span><div class="tl"><span><b>2009</b>gestartet als „ServerJS“</span><i>→</i><span>umbenannt in CommonJS</span><i>→</i><span>bekannt durch Node.js</span><i>→</i><span style="border-color:var(--gold)">in Rhino ab 1.7R3 – also bei uns</span></div></div>
 </div>
 </section>
 
