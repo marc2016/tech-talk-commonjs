@@ -164,6 +164,30 @@ pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:1
 </div>
 </section>
 
+<style>
+.adv.ist{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.adv.ist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ist .tile{position:relative;border-color:#6b3a44;background:#2a2a24}
+.ist .tile>svg{height:84px}
+.ist .bang{position:absolute;top:10px;right:12px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:700 18px 'Fredoka',sans-serif;display:grid;place-items:center}
+.ist h3{font-size:19px}
+.ist .tile p{font-size:15px}
+</style>
+<section class="slide" data-lvl="alle" data-notes="Ist-Stand zusammengefasst – nach der Werkbank-Demo. Das stille Überschreiben haben wir gerade gesehen, aber es ist nicht das einzige Problem. Wer welche Funktion braucht, steht nirgends – das weiß nur, wer die Datei geschrieben hat. Die Ladereihenfolge der 70 Dateien muss stimmen, sonst ist etwas undefined. Jede Hilfsfunktion ist für alle sichtbar, also kann sich jeder darauf verlassen – Umbauen wird riskant. Ein Test braucht im Zweifel alle 70 Dateien. Und neue Kollegen müssen sich das alles erst mühsam erschließen. Genau diese sechs Punkte löst CommonJS – das sehen wir am Ende nochmal auf der Abschlussfolie.">
+<div class="in">
+<p class="kick">Kapitel 1 · Ist-Stand</p>
+<h2>Was heute weh tut</h2>
+<div class="adv ist">
+<div class="tile"><span class="bang" aria-hidden="true">!</span><svg viewBox="0 0 220 120" aria-hidden="true"><use href="#bench" width="220" height="120"/><use href="#gift" x="60" y="0" width="60" height="60"/><use href="#gift2" x="100" y="6" width="54" height="54"/></svg><h3>Stilles Überschreiben</h3><p>Gleiche Namen ersetzen sich ohne Fehlermeldung</p></div>
+<div class="tile"><span class="bang" aria-hidden="true">!</span><svg viewBox="0 0 110 140" aria-hidden="true"><use href="#list" width="110" height="140"/><circle cx="82" cy="110" r="17" fill="#e0364f"/><text x="82" y="119" text-anchor="middle" style="font:700 26px 'Fredoka',sans-serif;fill:#fff">?</text></svg><h3>Versteckte Abhängigkeiten</h3><p>Wer was braucht, steht nirgends</p></div>
+<div class="tile"><span class="bang" aria-hidden="true">!</span><svg viewBox="0 0 240 120" aria-hidden="true"><use href="#sleigh" x="70" y="10" width="160" height="107"/><use href="#deer" x="0" y="24" width="88" height="88"/></svg><h3>Reihenfolge entscheidet</h3><p>Falsch geladen – und etwas ist <code>undefined</code></p></div>
+<div class="tile"><span class="bang" aria-hidden="true">!</span><svg viewBox="0 0 140 140" aria-hidden="true"><use href="#house" width="140" height="140"/><rect x="58" y="92" width="26" height="40" fill="#f3c45a"/></svg><h3>Alles öffentlich</h3><p>Jede Hilfsfunktion ist für alle sichtbar und änderbar</p></div>
+<div class="tile"><span class="bang" aria-hidden="true">!</span><svg viewBox="0 0 100 150" aria-hidden="true"><use href="#elf" width="100" height="150"/></svg><h3>Schwer testbar</h3><p>Ein Test braucht im Zweifel alle 70 Dateien</p></div>
+<div class="tile"><span class="bang" aria-hidden="true">!</span><svg viewBox="0 0 140 140" aria-hidden="true"><use href="#sack" width="140" height="140"/><text x="70" y="100" text-anchor="middle" style="font:700 30px 'JetBrains Mono',monospace;fill:#f3c45a">70</text></svg><h3>Riskante Änderungen</h3><p>Umbenennen kann irgendwo anders etwas brechen</p></div>
+</div>
+</div>
+</section>
+
 <section class="slide" data-lvl="alle" data-notes="Damit alle mitkommen: vier Begriffe, jeweils als Werkstatt-Bild und als echter Code. Scope: der Raum, in dem ein Wichtel arbeitet. Global: die Werkbank im Flur, an der jeder alles anfassen kann. Modul: eine eigene Werkstatt mit Tür – raus geht nur, was verpackt wird. Cache: der Sack, in dem fertige Geschenke aufbewahrt werden. Die farbigen Marken oben zeigen, wie tief es technisch geht.">
 <div class="in">
 <p class="kick">Kapitel 1 · Kurz erklärt</p>
