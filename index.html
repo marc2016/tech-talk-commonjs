@@ -273,45 +273,6 @@ g.zaehler;
 </section>
 
 <style>
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.fl{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
-.fl svg{width:84px;height:84px}
-.fl .n{font-family:'Fredoka',sans-serif;font-weight:700;color:var(--gold);font-size:20px}
-.fl p{font-size:15px;color:var(--soft)}
-@media(max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section class="slide" data-lvl="profi" data-notes="Ein require in 12 Zeilen – so funktioniert require im Kern. Echte Implementierungen wie Node oder Rhino machen mehr (Pfade auflösen, Dateien lesen, Fehler behandeln), aber das Prinzip ist genau dieses.
-
-① Im Sack nachsehen: require(id) bekommt eine Modul-ID, z. B. ./rentier. Liegt das Modul schon im Cache, kommt sofort dessen exports zurück. Der Modulcode läuft kein zweites Mal – deshalb teilen sich alle dieselbe Instanz.
-
-② Leeres Paket anlegen: Noch nicht im Sack? Dann ein module-Objekt mit leerem exports {} bauen und es SOFORT in den Cache legen – noch bevor der Modulcode läuft. Darum enden Zyklen nicht in einer Endlosschleife: Wer während des Baus nachfragt, bekommt dieses halb gefüllte Paket (siehe Zyklen-Folie).
-
-③ Eigener Raum: Der Quelltext wird in eine Funktion mit den Parametern exports, require und module verpackt und aufgerufen. Diese drei Namen sind im Modul also keine globalen Variablen, sondern Parameter. Alles, was das Modul mit var anlegt, bleibt lokal – das ist die Werkstatt mit Tür. Rhino nutzt dafür technisch einen eigenen Scope statt einer Funktion, die Wirkung ist dieselbe.
-
-④ Geschenk raus: Zurückgegeben wird module.exports – nicht die Variable exports. Deshalb funktioniert exports.x = 1 (ändert dasselbe Objekt), aber exports = {…} nicht: Das biegt nur den lokalen Parameter um, module.exports bleibt das leere Original. → Überleitung zur exports-Falle.
-
-Für alle in einem Satz: Einmal bauen, im Sack aufheben, allen dasselbe Paket geben. Genau dieser Code läuft auf der nächsten Folie live.">
-<div class="in">
-<p class="kick">Kapitel 2 · Unter dem Geschenkpapier</p>
-<h2>Ein require in 12 Zeilen</h2>
-<div class="flow">
-<div class="fl"><svg viewBox="0 0 140 140" aria-hidden="true"><use href="#sack" width="140" height="140"/></svg><span class="n">① im Sack?</span><p>dann sofort zurück</p></div>
-<div class="fl"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="46" width="92" height="66" rx="8" fill="none" stroke="#f3c45a" stroke-width="5" stroke-dasharray="10 8"/></svg><span class="n">② leeres Paket</span><p>sofort in den Sack</p></div>
-<div class="fl"><svg viewBox="0 0 140 140" aria-hidden="true"><use href="#house" width="140" height="140"/></svg><span class="n">③ eigener Raum</span><p>Code ausführen</p></div>
-<div class="fl"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#gift" width="120" height="120"/></svg><span class="n">④ Geschenk raus</span><p>module.exports</p></div>
-</div>
-<pre><span class="k">function</span> require(id) {
-  <span class="k">if</span> (cache[id]) <span class="k">return</span> cache[id].exports;            <span class="c">// ①</span>
-  <span class="k">var</span> module = { id: id, exports: {} };
-  cache[id] = module;                                  <span class="c">// ②</span>
-  <span class="k">var</span> fn = <span class="k">new</span> Function(<span class="s">'exports'</span>, <span class="s">'require'</span>, <span class="s">'module'</span>, ladeDatei(id));
-  fn(module.exports, require, module);                 <span class="c">// ③</span>
-  <span class="k">return</span> module.exports;                               <span class="c">// ④</span>
-}</pre>
-</div>
-</section>
-
-<style>
 .lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:start}
 .callers{display:flex;flex-direction:column;gap:10px}
 .caller{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px}
@@ -431,7 +392,7 @@ module.exports = <span class="k">function</span> () {
 .fb{min-height:52px;font-size:19px;text-align:center}
 @media(max-width:760px){.opts{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="slide" data-lvl="mittel" data-notes="Publikum abstimmen lassen, dann klicken. Variante B ist die Falle: exports ist nur eine lokale Variable, die auf module.exports zeigt. Wer exports neu zuweist, kappt die Verbindung – zurückgegeben wird weiterhin das leere Original, siehe Schritt ④ von vorhin. Faustregel: Ein Objekt komplett ersetzen immer über module.exports.">
+<section class="slide" data-lvl="mittel" data-notes="Publikum abstimmen lassen, dann klicken. Variante B ist die Falle: exports ist nur eine lokale Variable, die auf module.exports zeigt. Wer exports neu zuweist, kappt die Verbindung – require gibt immer module.exports zurück – also weiterhin das leere Original. Faustregel: Ein Objekt komplett ersetzen immer über module.exports.">
 <div class="in">
 <p class="kick">Kapitel 2 · Die exports-Falle</p>
 <h2>Welches Geschenk kommt leer an?</h2>
@@ -444,7 +405,7 @@ module.exports = <span class="k">function</span> () {
 </div>
 </section>
 
-<section class="slide" data-lvl="profi" data-notes="Zyklen: rentier braucht schlitten, schlitten braucht rentier. CommonJS bricht die Schleife, weil das Paket schon vor dem Ausführen im Sack liegt – Schritt ②. Das zweite Modul bekommt aber ein halb gepacktes Geschenk. Wer Werte schon beim Laden ausliest, bekommt undefined. Bei der Migration der 70 Dateien werden wir solche versteckten Abhängigkeiten finden. Abhilfe: Gemeinsames in ein drittes Modul ziehen.">
+<section class="slide" data-lvl="profi" data-notes="Zyklen: rentier braucht schlitten, schlitten braucht rentier. CommonJS bricht die Schleife, weil ein Modul schon in den Sack gelegt wird, bevor sein Code läuft. Das zweite Modul bekommt aber ein halb gepacktes Geschenk. Wer Werte schon beim Laden ausliest, bekommt undefined. Bei der Migration der 70 Dateien werden wir solche versteckten Abhängigkeiten finden. Abhilfe: Gemeinsames in ein drittes Modul ziehen.">
 <div class="in">
 <p class="kick">Kapitel 2 · Rentier braucht Schlitten braucht Rentier</p>
 <h2>Zyklen liefern halbe Geschenke</h2>

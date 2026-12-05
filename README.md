@@ -19,7 +19,7 @@ Eine einzige Datei, keine Abhängigkeiten: `index.html` im Browser öffnen
 
 - Werkbank-Chaos: Demo zu Namenskollisionen bei globalen Skripten
 - Begriffe für alle, Folien markiert mit „Für alle“, „Mit Vorwissen“, „Deep Dive“
-- `require` in 12 Zeilen, Live-Demo mit Cache, Modulauflösung, `exports`-Falle, Zyklen
+- Live-Demo mit Cache (wer fordert was an), Modulauflösung, `exports`-Falle, Zyklen
 - CommonJS vs. ES Modules
 - Inventur, Migrationsplan (vier Adventskerzen), Brücken-Muster
 - Bonus-Quiz gegen Feiertags-Langeweile
