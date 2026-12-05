@@ -190,6 +190,39 @@ pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:1
 </div>
 </section>
 
+<style>
+.tl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.tl span{font:700 15px 'JetBrains Mono',monospace;background:#0a1f18;border:2px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink)}
+.tl span b{color:var(--gold);margin-right:6px}
+.tl i{color:var(--gold);font-style:normal;font-weight:700}
+.def{font-size:clamp(20px,2.4vw,28px);color:var(--ink);max-width:40ch}
+.def code{color:var(--gold)}
+</style>
+<section class="slide" data-lvl="alle" data-notes="Was ist CommonJS? Ein Standard dafür, wie JavaScript-Dateien zu Modulen werden – entstanden 2009 als ServerJS, damit JavaScript auch außerhalb des Browsers ein Modulsystem hat. Node.js hat es berühmt gemacht, und Rhino bringt es seit 1.7R3 mit, also auch unser System. Die Idee in einem Bild: Jede Datei ist eine eigene Werkstatt mit Tür. Was rausgehen soll, wird per module.exports verpackt. Wer etwas braucht, holt es sich per require. Dazwischen gibt es keine gemeinsame Werkbank mehr – genau das löst die Probleme von gerade eben.">
+<div class="in">
+<p class="kick">Kapitel 1 · Die Lösung</p>
+<h2>Was ist CommonJS?</h2>
+<p class="def">Ein Standard, der aus jeder JavaScript-Datei ein <b>Modul</b> macht: eigener Scope, raus geht nur <code>module.exports</code>, rein kommt alles per <code>require</code>.</p>
+<svg class="ill" viewBox="0 0 1000 300" role="img" aria-label="Drei Werkstätten als Module; Geschenke wandern per require von einer zur anderen, keine gemeinsame Werkbank">
+<use href="#house" x="40" y="70" width="200" height="200"/>
+<text x="140" y="292" text-anchor="middle" class="mono" style="font-size:19px;fill:#f3c45a">datum.js</text>
+<use href="#house" x="400" y="70" width="200" height="200"/>
+<text x="500" y="292" text-anchor="middle" class="mono" style="font-size:19px;fill:#f3c45a">pruef.js</text>
+<use href="#house" x="760" y="70" width="200" height="200"/>
+<text x="860" y="292" text-anchor="middle" class="mono" style="font-size:19px;fill:#f3c45a">antrag.js</text>
+<path d="M245 170 Q320 100 395 170" stroke="#9fe0ad" stroke-width="6" fill="none" stroke-linecap="round"/>
+<polygon points="384,178 402,168 384,158" fill="#9fe0ad" transform="rotate(30 393 168)"/>
+<use href="#gift" x="290" y="60" width="64" height="64" class="bob"/>
+<path d="M605 170 Q680 100 755 170" stroke="#9fe0ad" stroke-width="6" fill="none" stroke-linecap="round"/>
+<polygon points="744,178 762,168 744,158" fill="#9fe0ad" transform="rotate(30 753 168)"/>
+<use href="#gift2" x="650" y="60" width="64" height="64" class="bob"/>
+<text x="320" y="210" text-anchor="middle" class="mono" style="font-size:17px;fill:#9fe0ad">require('./datum')</text>
+<text x="680" y="210" text-anchor="middle" class="mono" style="font-size:17px;fill:#9fe0ad">require('./pruef')</text>
+</svg>
+<div class="tl"><span><b>2009</b>ServerJS</span><i>→</i><span>CommonJS</span><i>→</i><span>Node.js</span><i>→</i><span>Rhino 1.7R3+</span><i>→</i><span style="border-color:var(--gold)">unser System</span></div>
+</div>
+</section>
+
 <section class="slide" data-lvl="alle" data-notes="Damit alle mitkommen: vier Begriffe, jeweils als Werkstatt-Bild und als echter Code. Scope: der Raum, in dem ein Wichtel arbeitet. Global: die Werkbank im Flur, an der jeder alles anfassen kann. Modul: eine eigene Werkstatt mit Tür – raus geht nur, was verpackt wird. Cache: der Sack, in dem fertige Geschenke aufbewahrt werden. Die farbigen Marken oben zeigen, wie tief es technisch geht.">
 <div class="in">
 <p class="kick">Kapitel 1 · Kurz erklärt</p>
@@ -219,7 +252,7 @@ module.exports = {
 
 <section class="slide" data-lvl="alle" data-notes="CommonJS gibt es seit 2009, gestartet als ServerJS, bekannt geworden durch Node.js – und in Rhino eingebaut. Drei Zutaten: require ist der Wunschzettel, module.exports das Geschenk, exports eine Abkürzung dorthin – mit einer Falle, die gleich kommt.">
 <div class="in">
-<p class="kick">Kapitel 2 · Was ist CommonJS?</p>
+<p class="kick">Kapitel 2 · Die Zutaten</p>
 <h2>Drei Zutaten, mehr nicht</h2>
 <div class="grid3">
 <div class="tile"><svg viewBox="0 0 110 140" aria-hidden="true"><use href="#list" width="110" height="140"/></svg><span class="tag">require()</span><p>der Wunschzettel</p><pre class="tc"><span class="k">var</span> rentier =
