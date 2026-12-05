@@ -733,7 +733,8 @@ document.getElementById('play').onclick=async()=>{
   await sleep(600);await walkTo(e,SPOT[p]);row.classList.remove('run')}
  const out=g.verpacken==='Annas Version'?'Anna verpackt '+g.geschenk.replace(/'/g,''):'Cara wickelt alles in Rot';
  const ok=out==='Anna verpackt Teddy',cc=document.getElementById('callcm');
- cc.className='cm '+(ok?'ok':'bad');cc.textContent=`// → '${out}'`+(ok?' – Glück gehabt, nur wegen der Reihenfolge':' – erwartet war Teddy von Anna');
+ const why=[];if(g.verpacken!=='Annas Version')why.push('verpacken() ist jetzt Caras Version');if(g.geschenk!=="'Teddy'")why.push('geschenk ist jetzt Bens Fahrrad');
+ cc.className='cm '+(ok?'ok':'bad');cc.textContent=`// → '${out}'`+(ok?' – Glück gehabt: Anna wurde zuletzt geladen und hat alles wieder überschrieben':` – erwartet: 'Anna verpackt Teddy'. Grund: ${why.join(' und ')}`);
  busy=false};
 place();
 
