@@ -360,11 +360,16 @@ g.zaehler;
 
 <style>
 .lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:start}
-.callers{display:flex;flex-direction:column;gap:10px}
-.caller{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px}
-.caller .who{display:flex;align-items:center;gap:8px;font:700 15px 'JetBrains Mono',monospace;color:var(--ink);min-width:150px}
+.callers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.caller{display:flex;flex-direction:column;align-items:stretch;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px 12px;counter-reset:ln}
+.caller .who{display:flex;align-items:center;gap:8px;font:700 15px 'JetBrains Mono',monospace;color:var(--ink)}
 .caller .who svg{width:28px;height:42px}
-.caller button{font:600 14px 'JetBrains Mono',monospace;min-height:38px;padding:0 12px}
+.caller button{font:600 14px 'JetBrains Mono',monospace;min-height:38px;padding:0 12px;text-align:left;border-radius:10px;background:var(--code);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.caller button::before{counter-increment:ln;content:counter(ln);color:#83a597;margin-right:12px}
+.caller button.nxt{border-color:var(--gold);box-shadow:0 0 0 3px rgba(243,196,90,.25)}
+.caller button:disabled{cursor:default;opacity:.4}
+.caller button.done:disabled{opacity:.8;color:#9fe0ad}
+.caller button.done::after{content:' ✓'}
 .log{background:var(--code);border:2px solid var(--line);border-radius:16px;padding:12px 14px;font:14px/1.65 'JetBrains Mono',monospace;height:250px;overflow-y:auto}
 .log div{white-space:pre-wrap}
 .log .q{color:#e8eee6}.log .q b{color:var(--gold)}
@@ -382,12 +387,13 @@ g.zaehler;
 @keyframes flash{50%{background:#fff3c4}}
 .mod.hitm{animation:flash .6s}
 .empty{color:var(--soft);font-size:15px}
-@media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr)}.caller .who{min-width:0}}
+@media(max-width:760px){.lab,.callers{grid-template-columns:minmax(0,1fr)}.caller button{font-size:13px}}
 </style>
-<section class="slide" data-lvl="alle" data-notes="Live-Demo, zwei Dateien fordern Module an: bescherung.js und werkstatt.js. 1) bescherung fordert rentier an – rentier wird gebaut, landet im Sack. 2) werkstatt fordert rentier an – kommt aus dem Sack, nicht neu gebaut. Auf der Karte im Sack sieht man, wer es schon geholt hat. 3) bescherung fordert schlitten an – schlitten wird gebaut und holt sich dabei selbst das rentier, wieder aus dem Sack. 4) losfahren und ziehen: der Kilometerzähler läuft gemeinsam weiter, weil alle dieselbe Rentier-Instanz haben. Merke: ein Modul wird einmal gebaut, alle teilen es.">
+<section class="slide" data-lvl="alle" data-notes="Live-Demo, zwei Dateien fordern Module an: bescherung.js und werkstatt.js. Die Buttons sind die Zeilen der Dateien und lassen sich pro Datei nur in dieser Reihenfolge klicken (gold umrandet = nächste Zeile); die letzte Zeile, der Aufruf, kann man mehrmals klicken. 1) bescherung fordert rentier an – rentier wird gebaut, landet im Sack. 2) werkstatt fordert rentier an – kommt aus dem Sack, nicht neu gebaut. Auf der Karte im Sack sieht man, wer es schon geholt hat. 3) bescherung fordert schlitten an – schlitten wird gebaut und holt sich dabei selbst das rentier, wieder aus dem Sack. 4) losfahren und ziehen: der Kilometerzähler läuft gemeinsam weiter, weil alle dieselbe Rentier-Instanz haben. Merke: ein Modul wird einmal gebaut, alle teilen es.">
 <div class="in">
 <p class="kick">Kapitel 2 · Live in der Werkstatt</p>
 <h2>Jedes Modul nur einmal gebaut</h2>
+<p class="lead">Zwei Dateien laden per <code>require</code> dieselben Module – gebaut wird nur beim ersten Mal.</p>
 <div class="lab">
 <div style="display:flex;flex-direction:column;gap:12px">
 <div class="callers">
@@ -395,7 +401,7 @@ g.zaehler;
 <div class="caller"><span class="who"><svg viewBox="0 0 100 150" aria-hidden="true"><use href="#elf" width="100" height="150"/></svg>werkstatt.js</span><button data-from="werkstatt.js" data-req="./rentier">require('./rentier')</button><button data-from="werkstatt.js" data-req="./wunschzettel">require('./wunschzettel')</button><button data-from="werkstatt.js" data-call="zieh">rentier.ziehen()</button></div>
 </div>
 <div class="log" id="log" aria-live="polite"><div class="out">// Wer fordert was an? Klick auf einen require …</div></div>
-<div class="row"><button id="clr">Sack leeren</button></div>
+<div class="row"><button id="clr">↺ Von vorn (Sack leeren)</button></div>
 </div>
 <div class="sackcol">
 <svg viewBox="0 0 140 140" role="img" aria-label="Sack des Weihnachtsmanns als Cache"><use href="#sack" width="140" height="140"/></svg>
@@ -833,7 +839,10 @@ document.querySelectorAll('[data-call]').forEach(b=>b.onclick=()=>{
  if(!cache[id]){line(`${esc(from)}: ${fname(id)} wurde noch nicht angefordert`,'out');return}
  line(`<b>${esc(from)}</b> → ${isF?'schlitten.losfahren()':'rentier.ziehen()'}`,'q');
  line('← '+esc(isF?cache[id].exports.losfahren():cache[id].exports.ziehen()),'out',1)});
-document.getElementById('clr').onclick=()=>{cache={};meta={};logEl.innerHTML='';line('// Sack geleert – beim nächsten require wird neu gebaut','out');drawMods()};
+const callerSteps=[...document.querySelectorAll('.caller')].map(c=>{const st={bs:[...c.querySelectorAll('button')],pos:0};
+ st.draw=()=>st.bs.forEach((b,i)=>{const last=i===st.bs.length-1,reached=i<=st.pos;b.disabled=!(i===st.pos||(last&&reached));b.classList.toggle('done',i<st.pos);b.classList.toggle('nxt',i===st.pos)});
+ st.bs.forEach((b,i)=>b.addEventListener('click',()=>{if(i===st.pos&&i<st.bs.length-1)st.pos++;st.draw()}));st.draw();return st});
+document.getElementById('clr').onclick=()=>{cache={};meta={};hits=[];logEl.innerHTML='';line('// Sack geleert – beide Dateien starten von vorn','out');callerSteps.forEach(st=>{st.pos=0;st.draw()});drawMods()};
 drawMods();
 
 /* exports-Falle */

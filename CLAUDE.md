@@ -42,7 +42,7 @@ Marke = Schwierigkeitsplakette oben auf der Folie (`data-lvl`): **alle** = „F�
 | 6 | alle | Vier Begriffe: Werkstatt trifft Code | Scope, global, Modul, Cache – je Bild, Vergleich, Code, Bedeutung |
 | 7 | alle | Drei Zutaten, mehr nicht | `require()`, `module.exports`, `exports` – je Bild, Code, Bedeutung |
 | 8 | alle | Innen privat, außen verpackt | Modul vs. Aufrufer im Code, privater Zähler |
-| 9 | alle | Jedes Modul nur einmal gebaut | **Live-Demo:** `bescherung.js` und `werkstatt.js` fordern Module an; Log zeigt eingerückt, wer was anfordert und ob gebaut oder aus dem Sack (Cache) geholt wird; Karten im Sack zeigen „1× gebaut“ und „geholt von …“; gemeinsamer Kilometerzähler = dieselbe Instanz |
+| 9 | alle | Jedes Modul nur einmal gebaut | **Live-Demo:** `bescherung.js` und `werkstatt.js` fordern Module an. Buttons = Zeilen der Datei, untereinander mit Zeilennummer, pro Datei nur in Reihenfolge klickbar (nächste Zeile gold, erledigte grün ✓, der Aufruf in Zeile 3 beliebig oft); „Von vorn (Sack leeren)“ setzt alles zurück; Log zeigt eingerückt, wer was anfordert und ob gebaut oder aus dem Sack (Cache) geholt wird; Karten im Sack zeigen „1× gebaut“ und „geholt von …“; gemeinsamer Kilometerzähler = dieselbe Instanz |
 | 10 | mittel | Module ohne Zustand – nur Funktionen exportieren | Gut (zustandslose Funktion) / Vorsicht (`var km` auf Modulebene) / Fabrik bei Bedarf |
 | 11 | mittel | Wo sucht require? | Relativ (`./rentier` → neben der Datei) vs. top-level (`werkzeug/kleber` → ab Modulordner); in Rhino keine `node_modules`-Suche |
 | 12 | mittel | Welches Geschenk kommt leer an? | **Interaktiv:** Publikum tippt, welche Variante nichts exportiert (`exports = {…}`) |
