@@ -129,6 +129,34 @@ pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:1
 </section>
 
 <style>
+.crew .tile>svg{height:120px}
+.crew h3{font-size:24px}
+.crew .tc{font-size:14px}
+</style>
+<section class="slide" data-lvl="alle" data-notes="Bevor es an die Werkbank geht: unsere drei Wichtel, jeder mit seinem eigenen Skript – genau wie unsere 70 Dateien. Anna legt einen Teddy unter dem Namen geschenk bereit und bringt eine Funktion verpacken() mit, die genau dieses Geschenk verpackt. Ben legt ein Fahrrad bereit – und nennt es zufällig auch geschenk. Cara hat ihre eigene Art zu verpacken und nennt die Funktion ebenfalls verpacken(). Jedes Skript für sich ist völlig in Ordnung und würde allein funktionieren. Keiner weiß vom anderen. Frage ans Publikum: Was passiert, wenn alle drei geladen werden? – Auflösung auf der nächsten Folie.">
+<div class="in">
+<p class="kick">Kapitel 1 · Die Werkstatt heute</p>
+<h2>Drei Wichtel, drei Skripte</h2>
+<p class="lead">Jedes Skript für sich ist harmlos.</p>
+<div class="grid3 crew">
+<div class="tile"><svg viewBox="0 0 180 150" aria-hidden="true"><use href="#elf" width="100" height="150"/><use href="#gift" x="96" y="72" width="78" height="78"/></svg><h3>Anna</h3><span class="tag">anna.js</span>
+<pre class="tc"><span class="k">var</span> geschenk = <span class="s">'Teddy'</span>;
+<span class="k">function</span> verpacken() {
+  <span class="k">return</span> <span class="s">'Anna verpackt '</span>
+    + geschenk;
+}</pre><p class="te">Legt einen Teddy bereit und bringt <code>verpacken()</code> dafür mit.</p></div>
+<div class="tile"><svg viewBox="0 0 180 150" aria-hidden="true"><use href="#elf" width="100" height="150"/><use href="#gift2" x="96" y="72" width="78" height="78"/></svg><h3>Ben</h3><span class="tag">ben.js</span>
+<pre class="tc"><span class="k">var</span> geschenk = <span class="s">'Fahrrad'</span>;</pre><p class="te">Legt ein Fahrrad bereit – unter dem Namen <code>geschenk</code>.</p></div>
+<div class="tile"><svg viewBox="0 0 180 150" aria-hidden="true"><use href="#elf" width="100" height="150"/><use href="#gift2" x="96" y="72" width="78" height="78"/></svg><h3>Cara</h3><span class="tag">cara.js</span>
+<pre class="tc"><span class="k">function</span> verpacken() {
+  <span class="k">return</span> <span class="s">'Cara wickelt '</span>
+    + <span class="s">'alles in Rot'</span>;
+}</pre><p class="te">Bringt ihre eigene Art zu verpacken mit: <code>verpacken()</code>.</p></div>
+</div>
+</div>
+</section>
+
+<style>
 .stage{position:relative;width:100%;aspect-ratio:1000/340;max-height:400px}
 .walker{position:absolute;bottom:2%;width:11%;left:0;transition:left .9s ease-in-out;display:flex;flex-direction:column;align-items:center;gap:2px}
 .walker svg{width:100%;height:auto;display:block}

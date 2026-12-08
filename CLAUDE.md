@@ -28,31 +28,32 @@ Veröffentlicht ist die App außerdem als Claude-Artifact „CommonJS unterm Wei
 - **N** oder Button „Notizen“: Sprechernotizen ein-/ausblenden (Text steht in `data-notes` der jeweiligen `<section>`)
 - Folien sind eine horizontale Scroll-Snap-Strecke; Punkte unten springen direkt zu einer Folie.
 
-## Folienübersicht (Stand: 5. Dezember 2026)
+## Folienübersicht (Stand: 8. Dezember 2026)
 
 Marke = Schwierigkeitsplakette oben auf der Folie (`data-lvl`): **alle** = „Für alle“, **mittel** = „Mit Vorwissen“, **profi** = „Deep Dive“.
 
 | # | Marke | Titel | Inhalt / Interaktion |
 |---|---|---|---|
 | 1 | – | CommonJS unterm Weihnachtsbaum | Titel, Tannenbaum mit Modul-Kugeln, Name + Datum |
-| 2 | alle | Alle Wichtel, eine Werkbank | **Interaktiv:** Anna, Ben, Cara laufen in Ladereihenfolge zur Werkbank und stapeln Geschenke (`geschenk`, `verpacken()`); darunter `start.js` Zeile für Zeile mit Kommentar, was überdeckt wird, und Annas Ergebnis samt Grund. „Wichtel umsortieren“ mischt die Reihenfolge. |
-| 3 | alle | Was heute weh tut | Ist-Stand: 6 Probleme der globalen Skripte (Überschreiben, versteckte Abhängigkeiten, Reihenfolge, alles öffentlich, schwer testbar, riskante Änderungen) |
-| 4 | alle | Was ist CommonJS? | Definition in einem Satz, drei Werkstätten mit `require`-Pfeilen, kurzer Herkunfts-Zeitstrahl |
-| 5 | alle | Vier Begriffe: Werkstatt trifft Code | Scope, global, Modul, Cache – je Bild, Vergleich, Code, Bedeutung |
-| 6 | alle | Drei Zutaten, mehr nicht | `require()`, `module.exports`, `exports` – je Bild, Code, Bedeutung |
-| 7 | alle | Innen privat, außen verpackt | Modul vs. Aufrufer im Code, privater Zähler |
-| 8 | alle | Jedes Modul nur einmal gebaut | **Live-Demo:** `bescherung.js` und `werkstatt.js` fordern Module an; Log zeigt eingerückt, wer was anfordert und ob gebaut oder aus dem Sack (Cache) geholt wird; Karten im Sack zeigen „1× gebaut“ und „geholt von …“; gemeinsamer Kilometerzähler = dieselbe Instanz |
-| 9 | mittel | Module ohne Zustand – nur Funktionen exportieren | Gut (zustandslose Funktion) / Vorsicht (`var km` auf Modulebene) / Fabrik bei Bedarf |
-| 10 | mittel | Wo sucht require? | Relativ (`./rentier` → neben der Datei) vs. top-level (`werkzeug/kleber` → ab Modulordner); in Rhino keine `node_modules`-Suche |
-| 11 | mittel | Welches Geschenk kommt leer an? | **Interaktiv:** Publikum tippt, welche Variante nichts exportiert (`exports = {…}`) |
-| 12 | profi | Zyklen liefern halbe Geschenke | Rentier ↔ Schlitten, halb gefülltes `exports`, Abhilfe drittes Modul |
-| 13 | mittel | CommonJS oder ES Modules? | Gegenüberstellung; ESM in Rhino 1.7 nicht verfügbar |
-| 14 | mittel | Von unten nach oben schmücken | **Interaktiv:** Abhängigkeitsbaum selbst schmücken. Kugel = Datei; Klick macht sie zum Modul, aber nur wenn alle Abhängigkeiten schon Module sind (sonst wackeln + rote Linien). Dateien: `antrag` → `valid`, `mail`; `valid` → `datum`, `log`; `mail` → `text`, `zahl` (Beispielnamen) |
-| 15 | alle | Vier Kerzen bis zur Bescherung | **Interaktiv:** Migrationsplan, pro Klick eine Kerze mit Erklärung: Modulordner klären → Neues nur als Modul → alte Dateien überbrücken → Aufrufer umstellen |
-| 16 | mittel | Alt und neu, nebeneinander | Brücken-Muster: `module.exports` + übergangsweise globaler Name |
-| 17 | alle | Was uns CommonJS bringt | Abschluss: 8 Vorteile als Bildkacheln (Gegenstück zu Folie 3) |
-| 18 | – | Frohe Weihnachten – und Fragen? | Nur Bild, Titel, Buttons (bewusst keine Zusammenfassung) |
-| 19 | – | Wichtel-Prüfung zwischen den Jahren | **Optionales** Bonus-Quiz (5 Fragen) „gegen Feiertags-Langeweile“, nicht Teil der 30 Minuten |
+| 2 | alle | Drei Wichtel, drei Skripte | Vorstellung vor der Werkbank: Anna (`anna.js`: `geschenk = 'Teddy'`, `verpacken()`), Ben (`ben.js`: `geschenk = 'Fahrrad'`), Cara (`cara.js`: eigenes `verpacken()`) – je Figur, Code, ein Satz; jedes Skript für sich harmlos, Auflösung auf der nächsten Folie |
+| 3 | alle | Alle Wichtel, eine Werkbank | **Interaktiv:** Anna, Ben, Cara laufen in Ladereihenfolge zur Werkbank und stapeln Geschenke (`geschenk`, `verpacken()`); darunter `start.js` Zeile für Zeile mit Kommentar, was überdeckt wird, und Annas Ergebnis samt Grund. „Wichtel umsortieren“ mischt die Reihenfolge. |
+| 4 | alle | Was heute weh tut | Ist-Stand: 6 Probleme der globalen Skripte (Überschreiben, versteckte Abhängigkeiten, Reihenfolge, alles öffentlich, schwer testbar, riskante Änderungen) |
+| 5 | alle | Was ist CommonJS? | Definition in einem Satz, drei Werkstätten mit `require`-Pfeilen, kurzer Herkunfts-Zeitstrahl |
+| 6 | alle | Vier Begriffe: Werkstatt trifft Code | Scope, global, Modul, Cache – je Bild, Vergleich, Code, Bedeutung |
+| 7 | alle | Drei Zutaten, mehr nicht | `require()`, `module.exports`, `exports` – je Bild, Code, Bedeutung |
+| 8 | alle | Innen privat, außen verpackt | Modul vs. Aufrufer im Code, privater Zähler |
+| 9 | alle | Jedes Modul nur einmal gebaut | **Live-Demo:** `bescherung.js` und `werkstatt.js` fordern Module an; Log zeigt eingerückt, wer was anfordert und ob gebaut oder aus dem Sack (Cache) geholt wird; Karten im Sack zeigen „1× gebaut“ und „geholt von …“; gemeinsamer Kilometerzähler = dieselbe Instanz |
+| 10 | mittel | Module ohne Zustand – nur Funktionen exportieren | Gut (zustandslose Funktion) / Vorsicht (`var km` auf Modulebene) / Fabrik bei Bedarf |
+| 11 | mittel | Wo sucht require? | Relativ (`./rentier` → neben der Datei) vs. top-level (`werkzeug/kleber` → ab Modulordner); in Rhino keine `node_modules`-Suche |
+| 12 | mittel | Welches Geschenk kommt leer an? | **Interaktiv:** Publikum tippt, welche Variante nichts exportiert (`exports = {…}`) |
+| 13 | profi | Zyklen liefern halbe Geschenke | Rentier ↔ Schlitten, halb gefülltes `exports`, Abhilfe drittes Modul |
+| 14 | mittel | CommonJS oder ES Modules? | Gegenüberstellung; ESM in Rhino 1.7 nicht verfügbar |
+| 15 | mittel | Von unten nach oben schmücken | **Interaktiv:** Abhängigkeitsbaum selbst schmücken. Kugel = Datei; Klick macht sie zum Modul, aber nur wenn alle Abhängigkeiten schon Module sind (sonst wackeln + rote Linien). Dateien: `antrag` → `valid`, `mail`; `valid` → `datum`, `log`; `mail` → `text`, `zahl` (Beispielnamen) |
+| 16 | alle | Vier Kerzen bis zur Bescherung | **Interaktiv:** Migrationsplan, pro Klick eine Kerze mit Erklärung: Modulordner klären → Neues nur als Modul → alte Dateien überbrücken → Aufrufer umstellen |
+| 17 | mittel | Alt und neu, nebeneinander | Brücken-Muster: `module.exports` + übergangsweise globaler Name |
+| 18 | alle | Was uns CommonJS bringt | Abschluss: 8 Vorteile als Bildkacheln (Gegenstück zu Folie 4) |
+| 19 | – | Frohe Weihnachten – und Fragen? | Nur Bild, Titel, Buttons (bewusst keine Zusammenfassung) |
+| 20 | – | Wichtel-Prüfung zwischen den Jahren | **Optionales** Bonus-Quiz (5 Fragen) „gegen Feiertags-Langeweile“, nicht Teil der 30 Minuten |
 
 ## Inhaltliche Leitlinien
 
@@ -95,5 +96,5 @@ Marke = Schwierigkeitsplakette oben auf der Folie (`data-lvl`): **alle** = „F�
 ## Offene Punkte
 
 - Bonus-Quiz ausbauen (Idee: mehr Fragen, Erklärung nach jeder Antwort, Code-Rätsel, Schwierigkeitsstufen) – noch nicht entschieden.
-- Folie 4 nutzt noch `pruef.js` / `require('./pruef')`, am Baum heißt die Datei `valid` – ggf. vereinheitlichen.
+- Folie 5 nutzt noch `pruef.js` / `require('./pruef')`, am Baum heißt die Datei `valid` – ggf. vereinheitlichen.
 - Teaser-Grafik ohne Name und Datum – bei Bedarf in `assets/teaser.html` ergänzen und neu rendern.
