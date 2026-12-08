@@ -766,9 +766,9 @@ crewShow(false);
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const elves=[
- {n:'Anna',f:'anna',hint:"geschenk = 'Teddy', verpacken() von Anna",puts:[['geschenk',"'Teddy'"],['verpacken','Annas Version']]},
+ {n:'Anna',f:'anna',hint:"geschenk = 'Teddy', verpacken() von Anna",puts:[['geschenk',"'Teddy'"],['verpacken','verpacken()']]},
  {n:'Ben',f:'ben',hint:"geschenk = 'Fahrrad'",puts:[['geschenk',"'Fahrrad'"]]},
- {n:'Cara',f:'cara',hint:"verpacken() von Cara",puts:[['verpacken','Caras Version']]}];
+ {n:'Cara',f:'cara',hint:"verpacken() von Cara",puts:[['verpacken','verpacken()']]}];
 const SPOT=[1,13,25],BENCH=52;
 const stage=document.getElementById('stage'),prog=document.getElementById('prog');
 elves.forEach((e,i)=>{const d=document.createElement('div');d.className='walker';d.style.left=SPOT[i]+'%';
@@ -793,12 +793,12 @@ document.getElementById('play').onclick=async()=>{
    pl.querySelectorAll('.card2').forEach(c=>c.classList.add('under'));
    const r=(n%2?4:-3)+'deg',c=document.createElement('div');c.className='card2 in';c.style.setProperty('--r',r);
    c.style.transform=`translate(${n*16}px,${-n*36}px) rotate(${r})`;c.innerHTML=`<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#${e.n==='Anna'?'gift':'gift2'}" width="120" height="120"/></svg><span class="tg">${esc(v)}<small>von ${esc(e.n)}</small></span>`;
-   pl.appendChild(c);if(g[k])lost.push(`${k} von ${by[k]}`);g[k]=v;by[k]=e.n;await sleep(250)}
+   pl.appendChild(c);if(g[k])lost.push(`${k==='verpacken'?'verpacken()':k} von ${by[k]}`);g[k]=v;by[k]=e.n;await sleep(250)}
   if(lost.length){const cm=row.querySelector('.cm');cm.className='cm bad';cm.textContent='// überdeckt '+lost.join(' + ')+' – ohne Fehlermeldung!'}
   await sleep(600);await walkTo(e,SPOT[p]);row.classList.remove('run')}
- const out=g.verpacken==='Annas Version'?'Anna verpackt '+g.geschenk.replace(/'/g,''):'Cara wickelt alles in Rot';
+ const out=by.verpacken==='Anna'?'Anna verpackt '+g.geschenk.replace(/'/g,''):'Cara wickelt alles in Rot';
  const ok=out==='Anna verpackt Teddy',cc=document.getElementById('callcm');
- const why=[];if(g.verpacken!=='Annas Version')why.push('verpacken() ist jetzt Caras Version');if(g.geschenk!=="'Teddy'")why.push('geschenk ist jetzt Bens Fahrrad');
+ const why=[];if(by.verpacken!=='Anna')why.push('verpacken() ist jetzt die von Cara');if(g.geschenk!=="'Teddy'")why.push('geschenk ist jetzt Bens Fahrrad');
  cc.className='cm '+(ok?'ok':'bad');cc.textContent=`// → '${out}'`+(ok?' – Glück gehabt: Anna wurde zuletzt geladen und hat alles wieder überschrieben':` – erwartet: 'Anna verpackt Teddy'. Grund: ${why.join(' und ')}`);
  busy=false};
 place();
