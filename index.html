@@ -299,7 +299,7 @@ module.exports = {
 </div>
 </section>
 
-<section class="slide" data-lvl="alle" data-notes="CommonJS gibt es seit 2009, gestartet als ServerJS, bekannt geworden durch Node.js – und in Rhino eingebaut. Drei Zutaten: require ist der Wunschzettel, module.exports das Geschenk, exports eine Abkürzung dorthin – mit einer Falle, die gleich kommt.">
+<section class="slide" data-lvl="alle" data-notes="CommonJS gibt es seit 2009, gestartet als ServerJS, bekannt geworden durch Node.js – und in Rhino eingebaut. Drei Zutaten: require ist der Wunschzettel, module.exports das Geschenk. exports ist nur ein zweiter Name für dasselbe Geschenk – vor dem Modulcode gilt var exports = module.exports. Wer mit exports.ziehen = … etwas hineinlegt, landet im Geschenk. Wer aber exports = { … } schreibt, klebt den Namen nur auf ein neues Paket; require liefert weiterhin module.exports aus, also das alte, leere Geschenk. Darum: hineinlegen ja, austauschen nein – ein ganzes Objekt immer über module.exports = { … }. Diese Falle raten wir gleich auf der Folie „Welches Geschenk kommt leer an?“.">
 <div class="in">
 <p class="kick">Kapitel 2 · Die Zutaten</p>
 <h2>Drei Zutaten, mehr nicht</h2>
@@ -311,10 +311,11 @@ rentier.ziehen();</pre><p class="te">Lädt ein Modul und gibt dessen Exporte zur
 module.exports = {
   ziehen: <span class="k">function</span> () { … }
 };</pre><p class="te">Genau dieses Objekt bekommt der Aufrufer</p></div>
-<div class="tile"><svg viewBox="0 0 160 120" aria-hidden="true"><path d="M12 64 H112" stroke="#f3c45a" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 16"/><path d="M100 46 L124 64 L100 82" stroke="#f3c45a" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><use href="#gift" x="112" y="34" width="48" height="48"/></svg><span class="tag">exports</span><p>die Abkürzung dorthin</p><pre class="tc"><span class="c">// am Anfang gilt:</span>
-exports === module.exports
+<div class="tile"><svg viewBox="0 0 160 120" aria-hidden="true"><path d="M12 64 H112" stroke="#f3c45a" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 16"/><path d="M100 46 L124 64 L100 82" stroke="#f3c45a" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><use href="#gift" x="112" y="34" width="48" height="48"/></svg><span class="tag">exports</span><p>ein zweiter Name für dasselbe Geschenk</p><pre class="tc">exports.ziehen = …;
+<span style="color:#9fe0ad">// ✔ landet im Geschenk</span>
 
-exports.ziehen = …; <span class="c">// ok</span></pre><p class="te">Ein Verweis auf module.exports – nur ergänzen, nie neu zuweisen</p></div>
+exports = { … };
+<span style="color:#ff8a9a">// ✘ neues Paket, kommt nie an</span></pre><p class="te">Hineinlegen ja, austauschen nein</p></div>
 </div>
 </div>
 </section>
