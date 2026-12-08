@@ -70,7 +70,8 @@ Marke = Schwierigkeitsplakette oben auf der Folie (`data-lvl`): **alle** = „F�
 - **Motiv:** Wichtel-Werkstatt am Nordpol. global = Werkbank für alle, Modul = Werkstatt mit Tür, Export = Geschenk, `require` = Wunschzettel, Cache = Sack des Weihnachtsmanns.
 - **Farben** (CSS-Variablen in `:root`): Tannengrün-Nacht `--bg #0f2e24`, Karten `--card #1c4a3a`, Linien `--line #2c6350`, Schnee `--ink #f4f6f0`, gedämpft `--soft #c3d6cb`, Beerenrot `--red #e0364f`, Kerzengold `--gold #f3c45a`, Code `--code #0a1f18`. Einheitlich dunkles Theme.
 - **Schriften** (Google Fonts): Fredoka (Überschriften), Nunito (Text), JetBrains Mono (Code).
-- **Wiederverwendbare SVG-Figuren** als `<symbol>` am Anfang von `<body>`: `gift` (rot), `gift2` (blau), `elf`, `sack`, `list` (Wunschzettel), `house` (Werkstatt), `bench` (Werkbank), `deer` (Rentier), `sleigh` (Schlitten). Einbinden mit `<use href="#gift" …>`.
+- **Wiederverwendbare SVG-Figuren** als `<symbol>` am Anfang von `<body>`: `gift` (rot), `gift2` (blau), `gift3` (gold), `elf`, `sack`, `list` (Wunschzettel), `house` (Werkstatt), `bench` (Werkbank), `deer` (Rentier), `sleigh` (Schlitten). Einbinden mit `<use href="#gift" …>`.
+- **Geschenkfarben der Wichtel** (Folie 2 und Werkbank): Anna = `gift` (rot), Ben = `gift2` (blau), Cara = `gift3` (gold).
 - **Achtung IDs:** keine HTML-Elemente mit denselben IDs wie die Symbole anlegen (z. B. kein `id="sack"` oder `id="bench"`), sonst greift `<use>` auf das falsche Element.
 - Snowfall-Canvas im Hintergrund; `prefers-reduced-motion` schaltet Animationen ab.
 - Deutsche Typografie: „…“ und ’ in Texten; im Code gerade Anführungszeichen.
