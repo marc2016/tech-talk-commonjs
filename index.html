@@ -497,7 +497,7 @@ module.exports = <span class="k">function</span> () {
 </div>
 </section>
 
-<section class="slide" data-lvl="profi" data-notes="Zyklen: rentier braucht schlitten, schlitten braucht rentier. CommonJS bricht die Schleife, weil ein Modul schon in den Sack gelegt wird, bevor sein Code läuft. Das zweite Modul bekommt aber ein halb gepacktes Geschenk. Wer Werte schon beim Laden ausliest, bekommt undefined. Bei der Migration der 70 Dateien werden wir solche versteckten Abhängigkeiten finden. Abhilfe: Gemeinsames in ein drittes Modul ziehen.">
+<section class="slide" data-lvl="profi" data-notes="Zyklen: rentier braucht schlitten, schlitten braucht rentier. CommonJS bricht die Schleife, weil ein Modul schon in den Sack gelegt wird, bevor sein Code läuft. Das zweite Modul bekommt aber ein halb gepacktes Geschenk. Wer Werte schon beim Laden ausliest, bekommt undefined. Bei der Migration der 70 Dateien werden wir solche versteckten Abhängigkeiten finden. Die Lösung zeigt die nächste Folie.">
 <div class="in">
 <p class="kick">Kapitel 2 · Rentier braucht Schlitten braucht Rentier</p>
 <h2>Zyklen liefern halbe Geschenke</h2>
@@ -511,7 +511,51 @@ module.exports = <span class="k">function</span> () {
 <g transform="translate(450 150)"><rect x="0" y="40" width="100" height="70" rx="8" fill="none" stroke="#f3c45a" stroke-width="5" stroke-dasharray="10 8"/><rect x="0" y="75" width="100" height="35" rx="6" fill="#e0364f"/><rect x="44" y="75" width="12" height="35" fill="#f3c45a"/></g>
 <defs><marker id="ah3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#f3c45a"/></marker><marker id="ah4" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#e0364f"/></marker></defs>
 </svg>
-<p class="lead" style="text-align:center;margin:0 auto">rentier.js ist noch mitten im Bau, deshalb bekommt schlitten.js nur dessen halb gefülltes <code>exports</code> – was erst danach gesetzt wird, fehlt noch.<br>Abhilfe: Gemeinsames in ein drittes Modul ziehen.</p>
+<p class="lead" style="text-align:center;margin:0 auto">rentier.js ist noch mitten im Bau, deshalb bekommt schlitten.js nur dessen halb gefülltes <code>exports</code> – was erst danach gesetzt wird, fehlt noch.</p>
+</div>
+</section>
+
+<style>
+.fix .ill{max-height:280px}
+.fix .grid3 pre{font-size:13px;padding:12px 14px}
+.fix .fn{font:700 14px 'JetBrains Mono',monospace;color:var(--gold);margin-bottom:6px}
+</style>
+<section class="slide fix" data-lvl="profi" data-notes="Die Lösung für Zyklen: Wir schauen, was Rentier und Schlitten eigentlich voneinander brauchen – und ziehen genau das in ein drittes Modul, hier geschirr.js. Rentier und Schlitten holen es sich beide per require, aber keiner braucht mehr den anderen. Damit gibt es keinen Kreis mehr, jedes Modul ist fertig gebaut, wenn es ausgeliefert wird, und nichts ist halb gepackt. Bei der Migration heißt das: Taucht ein Zyklus auf, ist das fast immer ein Zeichen, dass zwei Dateien sich etwas teilen, das eine eigene Datei verdient. Notlösung, wenn es schnell gehen muss: require erst innerhalb der Funktion aufrufen statt oben in der Datei – dann ist das andere Modul beim Aufruf längst fertig. Das ist aber schwerer zu lesen und versteckt die Abhängigkeit wieder.">
+<div class="in">
+<p class="kick">Kapitel 2 · Die Lösung für Zyklen</p>
+<h2>Gemeinsames in ein drittes Modul</h2>
+<p class="lead">Beide holen sich, was sie teilen – keiner braucht mehr den anderen.</p>
+<svg class="ill" viewBox="0 0 1000 300" role="img" aria-label="Rentier und Schlitten holen sich beide per require das Modul geschirr.js; der frühere Kreis zwischen ihnen ist durchgestrichen">
+<path d="M270 60 Q500 -20 730 60" stroke="#83a597" stroke-width="5" fill="none" stroke-dasharray="10 10" opacity=".6"/>
+<g transform="translate(500 30)" stroke="#e0364f" stroke-width="7" stroke-linecap="round"><path d="M-14 -14 L14 14 M14 -14 L-14 14"/></g>
+<use href="#deer" x="70" y="40" width="210" height="210"/>
+<use href="#sleigh" x="700" y="80" width="250" height="170"/>
+<use href="#house" x="430" y="110" width="140" height="140"/>
+<text x="500" y="285" text-anchor="middle" class="mono" style="font-size:20px;fill:#f3c45a">geschirr.js</text>
+<path d="M280 190 Q360 250 425 215" stroke="#9fe0ad" stroke-width="6" fill="none" marker-end="url(#ah5)"/>
+<path d="M720 190 Q640 250 575 215" stroke="#9fe0ad" stroke-width="6" fill="none" marker-end="url(#ah5)"/>
+<text x="300" y="285" text-anchor="middle" class="mono" style="font-size:16px;fill:#9fe0ad">require('./geschirr')</text>
+<text x="700" y="285" text-anchor="middle" class="mono" style="font-size:16px;fill:#9fe0ad">require('./geschirr')</text>
+<defs><marker id="ah5" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#9fe0ad"/></marker></defs>
+</svg>
+<div class="grid3">
+<div><p class="fn">geschirr.js – neu</p><pre><span class="c">// was beide brauchen</span>
+module.exports = {
+  tempo: <span class="k">function</span> (last) {
+    <span class="k">return</span> 100 - last;
+  }
+};</pre></div>
+<div><p class="fn">rentier.js</p><pre><span class="k">var</span> geschirr =
+  require(<span class="s">'./geschirr'</span>);
+exports.ziehen = <span class="k">function</span> () {
+  <span class="k">return</span> geschirr.tempo(10);
+};</pre></div>
+<div><p class="fn">schlitten.js</p><pre><span class="k">var</span> geschirr =
+  require(<span class="s">'./geschirr'</span>);
+exports.fahren = <span class="k">function</span> (last) {
+  <span class="k">return</span> geschirr.tempo(last);
+};</pre></div>
+</div>
 </div>
 </section>
 

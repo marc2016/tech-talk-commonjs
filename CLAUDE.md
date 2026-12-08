@@ -46,14 +46,15 @@ Marke = Schwierigkeitsplakette oben auf der Folie (`data-lvl`): **alle** = „F�
 | 10 | mittel | Module ohne Zustand – nur Funktionen exportieren | Gut (zustandslose Funktion) / Vorsicht (`var km` auf Modulebene) / Fabrik bei Bedarf |
 | 11 | mittel | Wo sucht require? | Relativ (`./rentier` → neben der Datei) vs. top-level (`werkzeug/kleber` → ab Modulordner); in Rhino keine `node_modules`-Suche |
 | 12 | mittel | Welches Geschenk kommt leer an? | **Interaktiv:** Publikum tippt, welche Variante nichts exportiert (`exports = {…}`) |
-| 13 | profi | Zyklen liefern halbe Geschenke | Rentier ↔ Schlitten, halb gefülltes `exports`, Abhilfe drittes Modul |
-| 14 | mittel | CommonJS oder ES Modules? | Gegenüberstellung; ESM in Rhino 1.7 nicht verfügbar |
-| 15 | mittel | Von unten nach oben schmücken | **Interaktiv:** Abhängigkeitsbaum selbst schmücken. Kugel = Datei; Klick macht sie zum Modul, aber nur wenn alle Abhängigkeiten schon Module sind (sonst wackeln + rote Linien). Dateien: `antrag` → `valid`, `mail`; `valid` → `datum`, `log`; `mail` → `text`, `zahl` (Beispielnamen) |
-| 16 | alle | Vier Kerzen bis zur Bescherung | **Interaktiv:** Migrationsplan, pro Klick eine Kerze mit Erklärung: Modulordner klären → Neues nur als Modul → alte Dateien überbrücken → Aufrufer umstellen |
-| 17 | mittel | Alt und neu, nebeneinander | Brücken-Muster: `module.exports` + übergangsweise globaler Name |
-| 18 | alle | Was uns CommonJS bringt | Abschluss: 8 Vorteile als Bildkacheln (Gegenstück zu Folie 4) |
-| 19 | – | Frohe Weihnachten – und Fragen? | Nur Bild, Titel, Buttons (bewusst keine Zusammenfassung) |
-| 20 | – | Wichtel-Prüfung zwischen den Jahren | **Optionales** Bonus-Quiz (5 Fragen) „gegen Feiertags-Langeweile“, nicht Teil der 30 Minuten |
+| 13 | profi | Zyklen liefern halbe Geschenke | Rentier ↔ Schlitten, halb gefülltes `exports`; Lösung auf der nächsten Folie |
+| 14 | profi | Gemeinsames in ein drittes Modul | Lösung zu Folie 13: Rentier und Schlitten holen beide per `require` das neue `geschirr.js`, der frühere Kreis ist durchgestrichen; darunter Code der drei Dateien. Notlösung (`require` erst in der Funktion) nur in den Notizen |
+| 15 | mittel | CommonJS oder ES Modules? | Gegenüberstellung; ESM in Rhino 1.7 nicht verfügbar |
+| 16 | mittel | Von unten nach oben schmücken | **Interaktiv:** Abhängigkeitsbaum selbst schmücken. Kugel = Datei; Klick macht sie zum Modul, aber nur wenn alle Abhängigkeiten schon Module sind (sonst wackeln + rote Linien). Dateien: `antrag` → `valid`, `mail`; `valid` → `datum`, `log`; `mail` → `text`, `zahl` (Beispielnamen) |
+| 17 | alle | Vier Kerzen bis zur Bescherung | **Interaktiv:** Migrationsplan, pro Klick eine Kerze mit Erklärung: Modulordner klären → Neues nur als Modul → alte Dateien überbrücken → Aufrufer umstellen |
+| 18 | mittel | Alt und neu, nebeneinander | Brücken-Muster: `module.exports` + übergangsweise globaler Name |
+| 19 | alle | Was uns CommonJS bringt | Abschluss: 8 Vorteile als Bildkacheln (Gegenstück zu Folie 4) |
+| 20 | – | Frohe Weihnachten – und Fragen? | Nur Bild, Titel, Buttons (bewusst keine Zusammenfassung) |
+| 21 | – | Wichtel-Prüfung zwischen den Jahren | **Optionales** Bonus-Quiz (5 Fragen) „gegen Feiertags-Langeweile“, nicht Teil der 30 Minuten |
 
 ## Inhaltliche Leitlinien
 
