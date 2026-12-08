@@ -138,8 +138,15 @@ pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:1
 .crew .tile>svg{height:120px}
 .crew h3{font-size:24px}
 .crew .tc{font-size:14px}
+.crew .tile{transition:background-color .5s,border-color .5s;scroll-margin-bottom:110px}
+.crew .tile>svg{transition:transform 1.3s cubic-bezier(.3,.7,.4,1)}
+.crew .tile>:not(svg){transition:opacity .5s}
+.crew .tile:not(.on)>svg{transform:translateX(-110vw)}
+.crew .tile:not(.arr){background-color:transparent;border-color:transparent}
+.crew .tile:not(.arr)>:not(svg){opacity:0}
+.crew .tile.walk>svg use:first-child{animation:hop .3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}
 </style>
-<section class="slide" data-lvl="alle" data-notes="Bevor es an die Werkbank geht: unsere drei Wichtel, jeder mit seinem eigenen Skript – genau wie unsere 70 Dateien. Anna legt einen Teddy unter dem Namen geschenk bereit und bringt eine Funktion verpacken() mit, die genau dieses Geschenk verpackt. Ben legt ein Fahrrad bereit – und nennt es zufällig auch geschenk. Cara hat ihre eigene Art zu verpacken und nennt die Funktion ebenfalls verpacken(). Jedes Skript für sich ist völlig in Ordnung und würde allein funktionieren. Keiner weiß vom anderen. Frage ans Publikum: Was passiert, wenn alle drei geladen werden? – Auflösung auf der nächsten Folie.">
+<section class="slide" id="crew-slide" data-lvl="alle" data-notes="Die Wichtel kommen einzeln: mit → (oder dem Button) läuft der nächste herein, erst nach dem dritten geht → zur nächsten Folie. Bevor es an die Werkbank geht: unsere drei Wichtel, jeder mit seinem eigenen Skript – genau wie unsere 70 Dateien. Anna legt einen Teddy unter dem Namen geschenk bereit und bringt eine Funktion verpacken() mit, die genau dieses Geschenk verpackt. Ben legt ein Fahrrad bereit – und nennt es zufällig auch geschenk. Cara hat ihre eigene Art zu verpacken und nennt die Funktion ebenfalls verpacken(). Jedes Skript für sich ist völlig in Ordnung und würde allein funktionieren. Keiner weiß vom anderen. Frage ans Publikum: Was passiert, wenn alle drei geladen werden? – Auflösung auf der nächsten Folie.">
 <div class="in">
 <p class="kick">Kapitel 1 · Die Werkstatt heute</p>
 <h2>Drei Wichtel, drei Skripte</h2>
@@ -159,6 +166,7 @@ pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:1
     + <span class="s">'alles in Rot'</span>;
 }</pre><p class="te">Bringt ihre eigene Art zu verpacken mit: <code>verpacken()</code>.</p></div>
 </div>
+<div class="row"><button class="pri" id="crew-next">Nächster Wichtel →</button></div>
 </div>
 </section>
 
@@ -703,16 +711,18 @@ const deck=document.getElementById('deck');
 const slides=[...deck.querySelectorAll('.slide')];
 const dots=document.getElementById('dots');
 const notes=document.getElementById('notes'),ntext=document.getElementById('ntext');
-let cur=0;
+let cur=0,prevCur=0;
+const nextHooks=new Map(),enterHooks=new Map();
+const step=()=>{const h=nextHooks.get(slides[cur]);if(h&&h())return;go(cur+1)};
 dots.innerHTML=slides.map((_,i)=>`<button aria-label="Folie ${i+1}"></button>`).join('');
 const dotBtns=[...dots.children];
 const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',inline:'start',block:'nearest'})};
-const mark=i=>{cur=i;dotBtns.forEach((b,j)=>b.setAttribute('aria-current',j===i));ntext.textContent=slides[i].dataset.notes||''};
+const mark=i=>{prevCur=cur;cur=i;const eh=enterHooks.get(slides[i]);if(eh&&prevCur!==i)eh(prevCur,i);dotBtns.forEach((b,j)=>b.setAttribute('aria-current',j===i));ntext.textContent=slides[i].dataset.notes||''};
 dotBtns.forEach((b,i)=>b.onclick=()=>go(i));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
 document.getElementById('bonus').onclick=()=>go(slides.length-1);
 document.getElementById('prev').onclick=()=>go(cur-1);
-document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('next').onclick=step;
 const noteBtn=document.getElementById('note');
 const toggleNotes=()=>{const on=notes.classList.toggle('on');noteBtn.setAttribute('aria-pressed',on)};
 noteBtn.onclick=toggleNotes;
@@ -720,7 +730,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.inte
 slides.forEach(s=>io.observe(s));
 mark(0);
 addEventListener('keydown',e=>{
- if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();step()}
  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
  else if(e.key==='n'||e.key==='N')toggleNotes();
  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1)});
@@ -737,6 +747,20 @@ const snow=()=>{cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,
  for(const f of flakes){if(!still){f.y+=f.v*devicePixelRatio;f.w+=.01;f.x+=Math.sin(f.w)*.4;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}}cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.28);cx.fill()}
  if(!still)requestAnimationFrame(snow)};
 snow();
+
+/* Drei Wichtel: einzeln hereinlaufen */
+const crewSl=document.getElementById('crew-slide'),crewT=[...crewSl.querySelectorAll('.crew .tile')],crewBtn=document.getElementById('crew-next');
+let crewN=0;const crewTimers=[];
+const crewShow=all=>{crewTimers.splice(0).forEach(clearTimeout);crewT.forEach((t,i)=>{const on=all||i<crewN;t.classList.toggle('on',on);t.classList.toggle('arr',on);t.classList.remove('walk')});crewLabel()};
+const crewLabel=()=>{crewBtn.textContent=crewN<crewT.length?(crewN?'Nächster Wichtel →':'Erster Wichtel →'):'↺ Nochmal reinlaufen'};
+const crewStep=()=>{if(crewN>=crewT.length)return false;
+ const t=crewT[crewN++];t.classList.add('on','walk');crewLabel();
+ t.scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'});
+ crewTimers.push(setTimeout(()=>{t.classList.remove('walk');t.classList.add('arr')},1250));return true};
+crewBtn.onclick=()=>{if(crewN>=crewT.length){crewN=0;crewShow(false);setTimeout(crewStep,200)}else crewStep()};
+nextHooks.set(crewSl,crewStep);
+enterHooks.set(crewSl,(from,to)=>{if(from<to){crewN=0;crewShow(false)}else{crewN=crewT.length;crewShow(true)}});
+crewShow(false);
 
 /* Werkbank: Wichtel laufen, Stapel auf dem Tisch */
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

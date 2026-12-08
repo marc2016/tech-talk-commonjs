@@ -35,7 +35,7 @@ Marke = Schwierigkeitsplakette oben auf der Folie (`data-lvl`): **alle** = „F�
 | # | Marke | Titel | Inhalt / Interaktion |
 |---|---|---|---|
 | 1 | – | CommonJS unterm Weihnachtsbaum | Titel, Tannenbaum mit Modul-Kugeln, Name + Datum |
-| 2 | alle | Drei Wichtel, drei Skripte | Vorstellung vor der Werkbank: Anna (`anna.js`: `geschenk = 'Teddy'`, `verpacken()`), Ben (`ben.js`: `geschenk = 'Fahrrad'`), Cara (`cara.js`: eigenes `verpacken()`) – je Figur, Code, ein Satz; jedes Skript für sich harmlos, Auflösung auf der nächsten Folie |
+| 2 | alle | Drei Wichtel, drei Skripte | **Schrittweise:** Wichtel laufen einzeln herein (→ / Leertaste / Button), erst nach dem dritten blättert → weiter; beim Zurückblättern sind alle sichtbar. Vorstellung vor der Werkbank: Anna (`anna.js`: `geschenk = 'Teddy'`, `verpacken()`), Ben (`ben.js`: `geschenk = 'Fahrrad'`), Cara (`cara.js`: eigenes `verpacken()`) – je Figur, Code, ein Satz; jedes Skript für sich harmlos, Auflösung auf der nächsten Folie |
 | 3 | alle | Alle Wichtel, eine Werkbank | **Interaktiv:** Anna, Ben, Cara laufen in Ladereihenfolge zur Werkbank und stapeln Geschenke (`geschenk`, `verpacken()`); darunter `start.js` Zeile für Zeile mit Kommentar, was überdeckt wird, und Annas Ergebnis samt Grund. „Wichtel umsortieren“ mischt die Reihenfolge. |
 | 4 | alle | Was heute weh tut | Ist-Stand: 6 Probleme der globalen Skripte (Überschreiben, versteckte Abhängigkeiten, Reihenfolge, alles öffentlich, schwer testbar, riskante Änderungen) |
 | 5 | alle | Was ist CommonJS? | Definition in einem Satz, drei Werkstätten mit `require`-Pfeilen, kurzer Herkunfts-Zeitstrahl |
@@ -78,7 +78,8 @@ Marke = Schwierigkeitsplakette oben auf der Folie (`data-lvl`): **alle** = „F�
 ## Technik
 
 - Eine Datei, kein Build. Jede Folie: `<section class="slide" data-lvl="…" data-notes="…">` mit `<div class="in">`, davor optional ein eigener `<style>`-Block.
-- Ein einziges `<script>` am Ende: Navigation, Notizen, Plaketten, Schnee, dann je ein Block pro interaktiver Folie (Werkbank, Mini-CommonJS, exports-Falle, Baum, Kerzen, Quiz).
+- Ein einziges `<script>` am Ende: Navigation, Notizen, Plaketten, Schnee, dann je ein Block pro interaktiver Folie (Drei Wichtel, Werkbank, Mini-CommonJS, exports-Falle, Baum, Kerzen, Quiz).
+- Schritte innerhalb einer Folie: `nextHooks.set(folie, fn)` – `fn` gibt `true` zurück, solange sie → selbst verbraucht; `enterHooks.set(folie, fn(von, nach))` setzt den Zustand beim Betreten.
 - Externe Werte immer über `textContent` bzw. die Funktion `esc()` ausgeben.
 
 ## Prüfen vor dem Commit
