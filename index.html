@@ -198,7 +198,7 @@ pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:1
 .prog2 .call{border-top:2px dashed var(--line);margin-top:4px;padding-top:6px}
 @media(max-width:760px){.prog2{font-size:12.5px;padding:8px 10px}.pile .lb{bottom:-20px}}
 </style>
-<section class="slide" data-lvl="alle" data-notes="Unser Status quo: Die Skripte werden nacheinander geladen, wie bei uns die 70 Dateien. Jeder Wichtel geht zur selben Werkbank – dem globalen Scope – und legt seine Sachen auf denselben Stapel. Anna: Teddy und ihre verpacken-Funktion. Ben: Fahrrad auf den Geschenk-Stapel. Cara: ihre eigene verpacken-Funktion. Was oben liegt, gilt – darunter ist es still überschrieben, ohne Fehlermeldung. Am Ende ruft Anna verpacken() auf. Dann umsortieren und nochmal: gleicher Code, anderes Ergebnis.">
+<section class="slide" data-lvl="alle" data-notes="Unser Status quo: Die Skripte werden nacheinander geladen, wie bei uns die 70 Dateien. Jeder Wichtel geht zur selben Werkbank – dem globalen Scope – und legt seine Sachen auf denselben Stapel. Anna: Teddy und ihre verpacken-Funktion. Ben: Fahrrad auf den Geschenk-Stapel. Cara: ihre eigene verpacken-Funktion. Was oben liegt, gilt – darunter ist es still überschrieben, ohne Fehlermeldung. Beim ersten Abspielen ist die Reihenfolge Ben, Cara, Anna: Anna lädt zuletzt, legt ihre Sachen obendrauf – Annas verpacken() liefert ‚Anna verpackt Teddy‘. Alles scheint gut, aber nur aus Glück. Dann ‚Wichtel umsortieren‘ (liefert garantiert eine Reihenfolge, in der Anna nicht zuletzt kommt) und nochmal abspielen: gleicher Code, anderes Ergebnis – Annas Teddy oder ihre Funktion ist still überschrieben. Beim erneuten Betreten der Folie von vorne steht wieder die Start-Reihenfolge.">
 <div class="in">
 <p class="kick">Kapitel 1 · Die Werkstatt heute</p>
 <h2>Alle Wichtel, eine Werkbank</h2>
@@ -773,12 +773,15 @@ const SPOT=[1,13,25],BENCH=52;
 const stage=document.getElementById('stage'),prog=document.getElementById('prog');
 elves.forEach((e,i)=>{const d=document.createElement('div');d.className='walker';d.style.left=SPOT[i]+'%';
  d.innerHTML=`<svg viewBox="0 0 100 150" aria-hidden="true"><use href="#elf" width="100" height="150"/></svg><span class="nm">${esc(e.n)}</span>`;stage.appendChild(d);e.el=d});
-let order=[0,1,2],busy=false;
+const START=[1,2,0];/* Ben, Cara, Anna: beim ersten Mal klappt es, weil Anna zuletzt lädt */
+const works=o=>o[o.length-1]===0;
+let order=START.slice(),busy=false;
 const drawProg=()=>{prog.innerHTML='<div class="cm">// start.js – lädt die Skripte nacheinander</div>'+order.map(i=>`<div class="r" id="r-${elves[i].f}"><span><span class="k">load</span>(<span class="s">'${elves[i].f}.js'</span>);</span><span class="cm">// ${esc(elves[i].hint)}</span></div>`).join('')+`<div class="r call"><span>verpacken();</span><span class="cm" id="callcm">// Anna erwartet: 'Anna verpackt Teddy'</span></div>`};
 const place=()=>{order.forEach((i,p)=>elves[i].el.style.left=SPOT[p]+'%');drawProg()};
 const walkTo=async(e,x)=>{e.el.classList.add('walk');e.el.style.left=x+'%';await sleep(950);e.el.classList.remove('walk')};
 const clearPiles=()=>document.querySelectorAll('.pile .card2').forEach(c=>c.remove());
-document.getElementById('mix').onclick=()=>{if(busy)return;const prev=order.join();do{order.sort(()=>Math.random()-.5)}while(order.join()===prev);clearPiles();place()};
+document.getElementById('mix').onclick=()=>{if(busy)return;const prev=order.slice();do{order.sort(()=>Math.random()-.5)}while(order.join()===prev.join()||(works(prev)&&works(order)));clearPiles();place()};
+enterHooks.set(stage.closest('.slide'),(from,to)=>{if(from<to&&!busy){order=START.slice();clearPiles();place()}});
 document.getElementById('play').onclick=async()=>{
  if(busy)return;busy=true;clearPiles();drawProg();
  const g={},by={};
