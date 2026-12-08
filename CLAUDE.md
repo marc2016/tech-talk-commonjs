@@ -98,5 +98,4 @@ Marke = Schwierigkeitsplakette oben auf der Folie (`data-lvl`): **alle** = „F�
 ## Offene Punkte
 
 - Bonus-Quiz ausbauen (Idee: mehr Fragen, Erklärung nach jeder Antwort, Code-Rätsel, Schwierigkeitsstufen) – noch nicht entschieden.
-- Folie 5 nutzt noch `pruef.js` / `require('./pruef')`, am Baum heißt die Datei `valid` – ggf. vereinheitlichen.
 - Teaser-Grafik ohne Name und Datum – bei Bedarf in `assets/teaser.html` ergänzen und neu rendern.
