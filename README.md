@@ -9,6 +9,8 @@ Interaktiver, weihnachtlicher Tech-Talk über CommonJS – von rund 70 globalen 
 Eine einzige Datei, keine Abhängigkeiten: `index.html` im Browser öffnen
 (oder z. B. `npx serve .` bzw. `python3 -m http.server`).
 
+Online: **https://marc2016.github.io/tech-talk-commonjs/** – wird bei jedem Push auf `main` per GitHub Actions neu veröffentlicht (`.github/workflows/pages.yml`).
+
 ## Bedienung
 
 - **← / →**, Leertaste, Bild auf/ab: blättern

@@ -19,8 +19,9 @@ Kontext für alle, die an diesem Repo weiterarbeiten (Menschen und Claude).
 | `README.md` | Kurzbeschreibung, Start, Bedienung |
 | `assets/CommonJS-Teaser.png` | Teaser-Grafik 2400 × 1260 (z. B. für Einladung/Teams) |
 | `assets/teaser.html` | Vorlage, aus der der Teaser per Headless-Chrome gerendert wird |
+| `.github/workflows/pages.yml` | Veröffentlicht `index.html` + `assets/` bei jedem Push auf `main` auf GitHub Pages (vorher JS-Syntaxprüfung) |
 
-Veröffentlicht ist die App außerdem als Claude-Artifact „CommonJS unterm Weihnachtsbaum“. Änderungen immer an **beiden** Stellen nachziehen (Repo pushen und Artifact neu veröffentlichen).
+Veröffentlicht ist die App außerdem als Claude-Artifact „CommonJS unterm Weihnachtsbaum“. Außerdem läuft sie auf GitHub Pages unter https://marc2016.github.io/tech-talk-commonjs/ (automatisch per Actions bei jedem Push auf `main`). Änderungen deshalb immer auf `main` bringen **und** das Artifact neu veröffentlichen.
 
 ## Bedienung
 
