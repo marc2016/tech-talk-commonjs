@@ -27,6 +27,7 @@ Veröffentlicht ist die App außerdem als Claude-Artifact „CommonJS unterm Wei
 
 - **← / →**, Leertaste, Bild auf/ab: blättern · **Pos1 / Ende**: erste/letzte Folie
 - **N** oder Button „Notizen“: Sprechernotizen ein-/ausblenden (Text steht in `data-notes` der jeweiligen `<section>`)
+- **P** oder Button „❚❚ Animationen“: Hintergrund-Animationen (Schnee, Schweben, Stern, Kerzenflackern) pausieren/fortsetzen; Zustand wird im Browser gemerkt (`localStorage`), Demo-Animationen laufen weiter. Bei `prefers-reduced-motion` ausgeblendet
 - **F** oder Button „Vollbild“: Vollbild ein/aus (Button nur ab 600 px Breite und nur, wenn der Browser Vollbild erlaubt)
 - Folien sind eine horizontale Scroll-Snap-Strecke; Punkte unten springen direkt zu einer Folie.
 
@@ -76,7 +77,8 @@ Marke = Schwierigkeitsplakette oben auf der Folie (`data-lvl`): **alle** = „F�
 - **Wiederverwendbare SVG-Figuren** als `<symbol>` am Anfang von `<body>`: `gift` (rot), `gift2` (blau), `gift3` (gold), `elf`, `sack`, `list` (Wunschzettel), `house` (Werkstatt), `bench` (Werkbank), `deer` (Rentier), `sleigh` (Schlitten). Einbinden mit `<use href="#gift" …>`.
 - **Geschenkfarben der Wichtel** (Folie 2 und Werkbank): Anna = `gift` (rot), Ben = `gift2` (blau), Cara = `gift3` (gold).
 - **Achtung IDs:** keine HTML-Elemente mit denselben IDs wie die Symbole anlegen (z. B. kein `id="sack"` oder `id="bench"`), sonst greift `<use>` auf das falsche Element.
-- Snowfall-Canvas im Hintergrund; `prefers-reduced-motion` schaltet Animationen ab.
+- Snowfall-Canvas im Hintergrund; `prefers-reduced-motion` schaltet Animationen ab. Neue Dauer-Animationen in die Pausen-Regel `html.still …{animation-play-state:paused}` aufnehmen.
+- Handy (≤ 600 px): Folienpunkte in eigener Zeile über den Buttons, Vollbild-Button ausgeblendet.
 - Deutsche Typografie: „…“ und ’ in Texten; im Code gerade Anführungszeichen.
 
 ## Technik

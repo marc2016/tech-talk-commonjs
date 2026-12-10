@@ -60,7 +60,8 @@ pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:1
 .dots button[aria-current=true]{background:var(--gold);transform:scale(1.35)}
 .notes{position:fixed;z-index:4;max-height:65vh;overflow-y:auto;right:max(4vw,14px);bottom:76px;width:min(440px,92vw);background:#fbf7ec;color:#1d2a24;border-radius:16px;padding:18px 20px;box-shadow:0 18px 40px rgba(0,0,0,.45);font-size:16px;display:none}
 .notes.on{display:block}
-@media(max-width:600px){#fs{display:none}}
+html.still .bob,html.still .star,html.still .flame{animation-play-state:paused!important}
+@media(max-width:600px){#fs{display:none}.bar{flex-wrap:wrap;justify-content:space-between;row-gap:10px;padding-top:28px}.dots{order:-1;flex:0 0 100%}.notes{bottom:132px}.slide{padding-bottom:150px}}
 .notes b{display:block;font-family:'Fredoka',sans-serif;margin-bottom:6px;color:#9d1d30}
 .lvb{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;background:#0a1f18;color:var(--ink);border:2px solid var(--line);margin-right:10px}
 .lvb::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--c)}
@@ -756,6 +757,7 @@ exports.fahren = <span class="k">function</span> (last) {
 <nav class="bar" aria-label="Folien">
 <button id="prev" aria-label="Vorherige Folie">←</button>
 <div class="dots" id="dots"></div>
+<button id="anim" aria-pressed="false" title="Animationen pausieren (P)">❚❚ <span class="lbl">Animationen</span></button>
 <button id="fs" aria-pressed="false" title="Vollbild (F)">⛶ <span class="lbl">Vollbild</span></button>
 <button id="note" aria-pressed="false">✎ <span class="lbl">Notizen</span></button>
 <button id="next" aria-label="Nächste Folie">→</button>
@@ -796,6 +798,7 @@ addEventListener('keydown',e=>{
  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
  else if(e.key==='n'||e.key==='N')toggleNotes();
  else if((e.key==='f'||e.key==='F')&&!fsBtn.hidden)toggleFs();
+ else if((e.key==='p'||e.key==='P')&&typeof toggleAnim==='function'&&!still)toggleAnim();
  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1)});
 const LV={alle:'Für alle',mittel:'Mit Vorwissen',profi:'Deep Dive'};
 slides.forEach(sl=>{const l=sl.dataset.lvl,k=sl.querySelector('.kick');if(l&&k){const b=document.createElement('span');b.className='lvb '+l;b.textContent=LV[l];k.prepend(b)}});
@@ -806,9 +809,18 @@ let flakes=[];
 const size=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;flakes=Array.from({length:Math.min(140,Math.round(innerWidth/9))},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:(Math.random()*2+.8)*devicePixelRatio,v:Math.random()*.6+.3,w:Math.random()*6.28}))};
 size();addEventListener('resize',size);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const snow=()=>{cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,255,.75)';
- for(const f of flakes){if(!still){f.y+=f.v*devicePixelRatio;f.w+=.01;f.x+=Math.sin(f.w)*.4;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}}cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.28);cx.fill()}
- if(!still)requestAnimationFrame(snow)};
+let paused=false,raf=0;
+const snow=()=>{cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,255,.75)';const mv=!still&&!paused;
+ for(const f of flakes){if(mv){f.y+=f.v*devicePixelRatio;f.w+=.01;f.x+=Math.sin(f.w)*.4;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}}cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.28);cx.fill()}
+ raf=mv?requestAnimationFrame(snow):0};
+addEventListener('resize',()=>{if(!raf)snow()});
+const animBtn=document.getElementById('anim');
+const setPaused=on=>{paused=on;document.documentElement.classList.toggle('still',on);animBtn.setAttribute('aria-pressed',on);
+ animBtn.firstChild.textContent=on?'▶ ':'❚❚ ';animBtn.title=on?'Animationen fortsetzen (P)':'Animationen pausieren (P)';
+ try{localStorage.setItem('cjs-anim-paused',on?'1':'0')}catch(err){}
+ if(!on&&!raf)snow()};
+const toggleAnim=()=>setPaused(!paused);
+if(still)animBtn.hidden=true;else{animBtn.onclick=toggleAnim;let saved=null;try{saved=localStorage.getItem('cjs-anim-paused')}catch(err){}if(saved==='1')setPaused(true)}
 snow();
 
 /* Drei Wichtel: einzeln hereinlaufen */
