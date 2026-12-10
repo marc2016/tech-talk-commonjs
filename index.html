@@ -60,6 +60,7 @@ pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:1
 .dots button[aria-current=true]{background:var(--gold);transform:scale(1.35)}
 .notes{position:fixed;z-index:4;max-height:65vh;overflow-y:auto;right:max(4vw,14px);bottom:76px;width:min(440px,92vw);background:#fbf7ec;color:#1d2a24;border-radius:16px;padding:18px 20px;box-shadow:0 18px 40px rgba(0,0,0,.45);font-size:16px;display:none}
 .notes.on{display:block}
+@media(max-width:600px){#fs{display:none}}
 .notes b{display:block;font-family:'Fredoka',sans-serif;margin-bottom:6px;color:#9d1d30}
 .lvb{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;background:#0a1f18;color:var(--ink);border:2px solid var(--line);margin-right:10px}
 .lvb::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--c)}
@@ -755,6 +756,7 @@ exports.fahren = <span class="k">function</span> (last) {
 <nav class="bar" aria-label="Folien">
 <button id="prev" aria-label="Vorherige Folie">←</button>
 <div class="dots" id="dots"></div>
+<button id="fs" aria-pressed="false" title="Vollbild (F)">⛶ <span class="lbl">Vollbild</span></button>
 <button id="note" aria-pressed="false">✎ <span class="lbl">Notizen</span></button>
 <button id="next" aria-label="Nächste Folie">→</button>
 </nav>
@@ -781,6 +783,11 @@ document.getElementById('next').onclick=step;
 const noteBtn=document.getElementById('note');
 const toggleNotes=()=>{const on=notes.classList.toggle('on');noteBtn.setAttribute('aria-pressed',on)};
 noteBtn.onclick=toggleNotes;
+const fsBtn=document.getElementById('fs'),fsEl=document.documentElement;
+const fsOn=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const toggleFs=()=>{try{const r=fsOn()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):(fsEl.requestFullscreen||fsEl.webkitRequestFullscreen).call(fsEl);if(r&&r.catch)r.catch(()=>{})}catch(err){}};
+const fsSync=()=>{const on=!!fsOn();fsBtn.setAttribute('aria-pressed',on);fsBtn.querySelector('.lbl').textContent=on?'Vollbild aus':'Vollbild';setTimeout(()=>slides[cur].scrollIntoView({inline:'start',block:'nearest'}),120)};
+if(document.fullscreenEnabled||document.webkitFullscreenEnabled){fsBtn.onclick=toggleFs;addEventListener('fullscreenchange',fsSync);addEventListener('webkitfullscreenchange',fsSync)}else fsBtn.hidden=true;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)mark(slides.indexOf(e.target))}),{root:deck,threshold:[.6]});
 slides.forEach(s=>io.observe(s));
 mark(0);
@@ -788,6 +795,7 @@ addEventListener('keydown',e=>{
  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();step()}
  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
  else if(e.key==='n'||e.key==='N')toggleNotes();
+ else if((e.key==='f'||e.key==='F')&&!fsBtn.hidden)toggleFs();
  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1)});
 const LV={alle:'Für alle',mittel:'Mit Vorwissen',profi:'Deep Dive'};
 slides.forEach(sl=>{const l=sl.dataset.lvl,k=sl.querySelector('.kick');if(l&&k){const b=document.createElement('span');b.className='lvb '+l;b.textContent=LV[l];k.prepend(b)}});

@@ -15,6 +15,7 @@ Online: **https://marc2016.github.io/tech-talk-commonjs/** – wird bei jedem Pu
 
 - **← / →**, Leertaste, Bild auf/ab: blättern
 - **N**: Sprechernotizen ein-/ausblenden
+- **F**: Vollbild ein/aus (auch per Button unten)
 - **Pos1 / Ende**: erste / letzte Folie
 
 ## Inhalt

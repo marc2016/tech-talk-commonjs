@@ -27,6 +27,7 @@ Veröffentlicht ist die App außerdem als Claude-Artifact „CommonJS unterm Wei
 
 - **← / →**, Leertaste, Bild auf/ab: blättern · **Pos1 / Ende**: erste/letzte Folie
 - **N** oder Button „Notizen“: Sprechernotizen ein-/ausblenden (Text steht in `data-notes` der jeweiligen `<section>`)
+- **F** oder Button „Vollbild“: Vollbild ein/aus (Button nur ab 600 px Breite und nur, wenn der Browser Vollbild erlaubt)
 - Folien sind eine horizontale Scroll-Snap-Strecke; Punkte unten springen direkt zu einer Folie.
 
 ## Folienübersicht (Stand: 8. Dezember 2026)
