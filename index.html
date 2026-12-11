@@ -511,11 +511,11 @@ module.exports = <span class="k">function</span> () {
 <use href="#sleigh" x="700" y="80" width="250" height="170"/>
 <use href="#house" x="430" y="110" width="140" height="140"/>
 <text x="500" y="285" text-anchor="middle" class="mono" style="font-size:20px;fill:#f3c45a">geschirr.js</text>
-<path d="M280 190 Q360 250 425 215" stroke="#9fe0ad" stroke-width="6" fill="none" marker-end="url(#ah5)"/>
-<path d="M720 190 Q640 250 575 215" stroke="#9fe0ad" stroke-width="6" fill="none" marker-end="url(#ah5)"/>
+<path d="M280 190 Q360 250 425 215" stroke="#9fe0ad" stroke-width="6" fill="none" marker-end="url(#ah6)"/>
+<path d="M720 190 Q640 250 575 215" stroke="#9fe0ad" stroke-width="6" fill="none" marker-end="url(#ah6)"/>
 <text x="300" y="285" text-anchor="middle" class="mono" style="font-size:16px;fill:#9fe0ad">require('./geschirr')</text>
 <text x="700" y="285" text-anchor="middle" class="mono" style="font-size:16px;fill:#9fe0ad">require('./geschirr')</text>
-<defs><marker id="ah5" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#9fe0ad"/></marker></defs>
+<defs><marker id="ah6" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#9fe0ad"/></marker></defs>
 </svg>
 <div class="grid3">
 <div><p class="fn">geschirr.js – neu</p><pre><span class="c">// was beide brauchen</span>
@@ -624,7 +624,14 @@ exports.fahren = <span class="k">function</span> (last) {
 </div>
 </section>
 
-<section class="slide" data-lvl="mittel" data-notes="So sieht die Brücke aus, also Kerze 3. Die Datei exportiert als Modul und hängt sich in der Übergangszeit zusätzlich global an. Alte Aufrufer merken nichts, neue nutzen require. Sobald niemand mehr den globalen Namen benutzt, fliegt die Brücken-Zeile raus. Das globale Objekt an unser System anpassen.">
+<style>
+.bridge .ill{max-height:270px}
+.bridge .grid3{align-items:start}
+.bridge .grid3 pre{font-size:13px;padding:12px 14px}
+.bridge .fn{font:700 14px 'JetBrains Mono',monospace;color:var(--gold);margin-bottom:6px}
+.bridge .fn.old{color:#c3d6cb}.bridge .fn.new{color:#9fe0ad}
+</style>
+<section class="slide bridge" data-lvl="mittel" data-notes="So sieht die Brücke aus, also Kerze 3. Die Datei exportiert als Modul und hängt sich in der Übergangszeit zusätzlich global an. Alte Aufrufer merken nichts, neue nutzen require. Links antrag.js, noch nicht umgestellt: ruft wie immer formatDatum() global auf und merkt nichts. Rechts mail.js, schon umgestellt: holt sich datum per require. Beide benutzen dieselbe Funktion. Warum die Brücke nötig ist: Im Modul ist function formatDatum privat – ohne die Brücken-Zeile würden alle alten Aufrufer auf einen Schlag brechen. Wichtig: Die Brücke entsteht erst, wenn das Modul geladen wird. Dort, wo datum.js heute per load in der Startreihenfolge steht, wird es künftig einmal per require('./datum') geladen. Sobald eine Suche nach formatDatum( ohne datum. davor nichts mehr findet, fliegt die Brücken-Zeile raus. [globalesObjekt] an unser System anpassen.">
 <div class="in">
 <p class="kick">Kapitel 3 · Die Brücke</p>
 <h2>Alt und neu, nebeneinander</h2>
@@ -647,10 +654,22 @@ exports.fahren = <span class="k">function</span> (last) {
 <use href="#elf" x="840" y="110" width="110" height="170"/>
 <defs><marker id="ah5" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#9fe0ad"/></marker></defs>
 </svg>
-<pre style="max-width:680px;margin:0 auto;width:100%">module.exports = { formatDatum: formatDatum };
+<div class="grid3">
+<div><p class="fn old">alt · antrag.js</p><pre><span class="c">// noch nicht umgestellt</span>
+formatDatum(heute);
+<span style="color:#9fe0ad">// ✔ geht über die Brücke</span></pre></div>
+<div><p class="fn">datum.js – jetzt Modul</p><pre>module.exports = {
+  formatDatum: formatDatum
+};
 
-<span class="c">// Brücke – fliegt raus, wenn keiner sie mehr nutzt</span>
-[globalesObjekt].formatDatum = formatDatum;</pre>
+<span class="c">// Brücke – fliegt raus, wenn</span>
+<span class="c">// keiner sie mehr nutzt</span>
+[globalesObjekt].formatDatum =
+  formatDatum;</pre></div>
+<div><p class="fn new">neu · mail.js</p><pre><span class="k">var</span> datum =
+  require(<span class="s">'./datum'</span>);
+datum.formatDatum(heute);</pre></div>
+</div>
 </div>
 </section>
 

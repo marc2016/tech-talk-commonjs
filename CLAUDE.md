@@ -52,7 +52,7 @@ Marke = Schwierigkeitsplakette oben auf der Folie (`data-lvl`): **alle** = „F�
 | 13 | profi | Gemeinsames in ein drittes Modul | Lösung zu Folie 12: Rentier und Schlitten holen beide per `require` das neue `geschirr.js`, der frühere Kreis ist durchgestrichen; darunter Code der drei Dateien. Notlösung (`require` erst in der Funktion) nur in den Notizen |
 | 14 | mittel | Von unten nach oben schmücken | **Interaktiv:** Abhängigkeitsbaum selbst schmücken. Kugel = Datei; Klick macht sie zum Modul, aber nur wenn alle Abhängigkeiten schon Module sind (sonst wackeln + rote Linien). Dateien: `antrag` → `valid`, `mail`; `valid` → `datum`, `log`; `mail` → `text`, `zahl` (Beispielnamen) |
 | 15 | alle | Vier Kerzen bis zur Bescherung | **Interaktiv:** Migrationsplan, pro Klick eine Kerze mit Erklärung: Modulordner klären → Neues nur als Modul → alte Dateien überbrücken → Aufrufer umstellen |
-| 16 | mittel | Alt und neu, nebeneinander | Brücken-Muster: `module.exports` + übergangsweise globaler Name |
+| 16 | mittel | Alt und neu, nebeneinander | Brücken-Muster: `module.exports` + übergangsweise globaler Name. Darunter drei Code-Spalten passend zum Bild: alt `antrag.js` (ruft global auf), `datum.js` (Modul + Brücke), neu `mail.js` (per `require`). Notiz: Brücke entsteht erst beim Laden – `load` in der Startreihenfolge durch `require` ersetzen |
 | 17 | alle | Was uns CommonJS bringt | Abschluss: 8 Vorteile als Bildkacheln (Gegenstück zu Folie 4) |
 | 18 | – | Frohe Weihnachten – und Fragen? | Nur Bild, Titel, Buttons (bewusst keine Zusammenfassung) |
 | 19 | – | Wichtel-Prüfung zwischen den Jahren | **Optionales** Bonus-Quiz (5 Fragen) „gegen Feiertags-Langeweile“, nicht Teil der 30 Minuten |
@@ -74,6 +74,7 @@ Marke = Schwierigkeitsplakette oben auf der Folie (`data-lvl`): **alle** = „F�
 - **Schriften** (Google Fonts): Fredoka (Überschriften), Nunito (Text), JetBrains Mono (Code).
 - **Wiederverwendbare SVG-Figuren** als `<symbol>` am Anfang von `<body>`: `gift` (rot), `gift2` (blau), `gift3` (gold), `elf`, `sack`, `list` (Wunschzettel), `house` (Werkstatt), `bench` (Werkbank), `deer` (Rentier), `sleigh` (Schlitten). Einbinden mit `<use href="#gift" …>`.
 - **Geschenkfarben der Wichtel** (Folie 2 und Werkbank): Anna = `gift` (rot), Ben = `gift2` (blau), Cara = `gift3` (gold).
+- **SVG-IDs eindeutig halten** (z. B. Pfeilspitzen-Marker `ah3`…`ah6`): doppelte IDs greifen sonst auf den falschen Marker.
 - **Achtung IDs:** keine HTML-Elemente mit denselben IDs wie die Symbole anlegen (z. B. kein `id="sack"` oder `id="bench"`), sonst greift `<use>` auf das falsche Element.
 - Snowfall-Canvas im Hintergrund; `prefers-reduced-motion` schaltet Animationen ab. Neue Dauer-Animationen in die Pausen-Regel `html.still …{animation-play-state:paused}` aufnehmen.
 - Handy (≤ 600 px): Folienpunkte in eigener Zeile über den Buttons, Vollbild-Button ausgeblendet.
