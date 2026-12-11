@@ -301,7 +301,7 @@ module.exports = {
 </div>
 </section>
 
-<section class="slide" data-lvl="alle" data-notes="CommonJS gibt es seit 2009, gestartet als ServerJS, bekannt geworden durch Node.js – und in Rhino eingebaut. Drei Zutaten: require ist der Wunschzettel, module.exports das Geschenk. exports ist nur ein zweiter Name für dasselbe Geschenk – vor dem Modulcode gilt var exports = module.exports. Wer mit exports.ziehen = … etwas hineinlegt, landet im Geschenk. Wer aber exports = { … } schreibt, klebt den Namen nur auf ein neues Paket; require liefert weiterhin module.exports aus, also das alte, leere Geschenk. Darum: hineinlegen ja, austauschen nein – ein ganzes Objekt immer über module.exports = { … }. Diese Falle raten wir gleich auf der Folie „Welches Geschenk kommt leer an?“.">
+<section class="slide" data-lvl="alle" data-notes="CommonJS gibt es seit 2009, gestartet als ServerJS, bekannt geworden durch Node.js – und in Rhino eingebaut. Drei Zutaten: require ist der Wunschzettel, module.exports das Geschenk. exports ist nur ein zweiter Name für dasselbe Geschenk – vor dem Modulcode gilt var exports = module.exports. Wer mit exports.ziehen = … etwas hineinlegt, landet im Geschenk. Wer aber exports = { … } schreibt, klebt den Namen nur auf ein neues Paket; require liefert weiterhin module.exports aus, also das alte, leere Geschenk. Darum: hineinlegen ja, austauschen nein – ein ganzes Objekt immer über module.exports = { … }.">
 <div class="in">
 <p class="kick">Kapitel 2 · Die Zutaten</p>
 <h2>Drei Zutaten, mehr nicht</h2>
@@ -476,29 +476,6 @@ module.exports = <span class="k">function</span> () {
 </div>
 </section>
 
-<style>
-.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.opt{text-align:left;border-radius:16px;padding:14px;height:auto;display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--card)}
-.opt svg{width:90px;height:90px;transition:opacity .3s}
-.opt pre{font-size:13px;padding:10px 12px;width:100%}
-.opt.right{border-color:#5cc68a;background:#173f2b}.opt.wrong{border-color:var(--red);background:#3b1820}
-.opt.right .full,.opt:not(.right) .empty{display:none}
-.fb{min-height:52px;font-size:19px;text-align:center}
-@media(max-width:760px){.opts{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="slide" data-lvl="mittel" data-notes="Publikum abstimmen lassen, dann klicken. Variante B ist die Falle: exports ist nur eine lokale Variable, die auf module.exports zeigt. Wer exports neu zuweist, kappt die Verbindung – require gibt immer module.exports zurück – also weiterhin das leere Original. Faustregel: Ein Objekt komplett ersetzen immer über module.exports.">
-<div class="in">
-<p class="kick">Kapitel 2 · Die exports-Falle</p>
-<h2>Welches Geschenk kommt leer an?</h2>
-<div class="opts" id="opts">
-<button class="opt" data-ok="0"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#gift" width="120" height="120"/></svg><pre>exports.gruss = gruss;</pre></button>
-<button class="opt" data-ok="1"><svg class="full" viewBox="0 0 120 120" aria-hidden="true"><use href="#gift" width="120" height="120"/></svg><svg class="empty" viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="46" width="92" height="66" rx="8" fill="none" stroke="#e0364f" stroke-width="5" stroke-dasharray="10 8"/><text x="60" y="92" text-anchor="middle" style="font:700 26px 'JetBrains Mono';fill:#e0364f">{}</text></svg><pre>exports = { gruss: gruss };</pre></button>
-<button class="opt" data-ok="0"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#gift" width="120" height="120"/></svg><pre>module.exports = { gruss: gruss };</pre></button>
-</div>
-<p class="fb" id="fb" aria-live="polite"></p>
-</div>
-</section>
-
 <section class="slide" data-lvl="profi" data-notes="Zyklen: rentier braucht schlitten, schlitten braucht rentier. CommonJS bricht die Schleife, weil ein Modul schon in den Sack gelegt wird, bevor sein Code läuft. Das zweite Modul bekommt aber ein halb gepacktes Geschenk. Wer Werte schon beim Laden ausliest, bekommt undefined. Bei der Migration der 70 Dateien werden wir solche versteckten Abhängigkeiten finden. Die Lösung zeigt die nächste Folie.">
 <div class="in">
 <p class="kick">Kapitel 2 · Rentier braucht Schlitten braucht Rentier</p>
@@ -557,27 +534,6 @@ exports.ziehen = <span class="k">function</span> () {
 exports.fahren = <span class="k">function</span> (last) {
   <span class="k">return</span> geschirr.tempo(last);
 };</pre></div>
-</div>
-</div>
-</section>
-
-<style>
-.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:center}
-.vs .tile svg{max-width:130px}
-.vs ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:17px}
-.vs li{color:var(--soft)}
-.vs .big{font-family:'Fredoka',sans-serif;font-size:40px;color:var(--gold)}
-.vs .yes{color:#9fe0ad;font-weight:700}.vs .no{color:#ff8a9a;font-weight:700}
-@media(max-width:760px){.vs{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="slide" data-lvl="mittel" data-notes="Die Frage kommt immer: Warum nicht gleich ES Modules? Rhino 1.7 kann import und export nicht, CommonJS ist dagegen eingebaut. Die Denkweise ist dieselbe – wer jetzt in Modulen denkt, steigt später leichter um.">
-<div class="in">
-<p class="kick">Kapitel 2 · Zwei Geschenkpapiere</p>
-<h2>CommonJS oder ES Modules?</h2>
-<div class="vs">
-<div class="tile"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#gift" width="120" height="120"/></svg><h3>CommonJS</h3><ul><li><code>require</code> / <code>module.exports</code></li><li>lädt zur Laufzeit</li><li class="yes">läuft in Rhino 1.7</li></ul></div>
-<span class="big">vs.</span>
-<div class="tile"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#gift2" width="120" height="120"/></svg><h3>ES Modules</h3><ul><li><code>import</code> / <code>export</code></li><li>statisch analysierbar</li><li class="no">nicht in Rhino 1.7</li></ul></div>
 </div>
 </div>
 </section>
@@ -908,13 +864,6 @@ const callerSteps=[...document.querySelectorAll('.caller')].map(c=>{const st={bs
  st.bs.forEach((b,i)=>b.addEventListener('click',()=>{if(i===st.pos&&i<st.bs.length-1)st.pos++;st.draw()}));st.draw();return st});
 document.getElementById('clr').onclick=()=>{cache={};meta={};hits=[];logEl.innerHTML='';line('// Sack geleert – beide Dateien starten von vorn','out');callerSteps.forEach(st=>{st.pos=0;st.draw()});drawMods()};
 drawMods();
-
-/* exports-Falle */
-const fb=document.getElementById('fb');
-document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('#opts .opt').forEach(o=>o.classList.remove('right','wrong'));
- const ok=b.dataset.ok==='1';b.classList.add(ok?'right':'wrong');
- fb.textContent=ok?'Richtig! exports neu zugewiesen = Verbindung gekappt. Zurück kommt das leere {}.':'Nicht ganz – dieses Paket kommt voll an.'});
 
 /* Inventur: Baum schmücken */
 const O={

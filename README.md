@@ -23,8 +23,7 @@ Online: **https://marc2016.github.io/tech-talk-commonjs/** – wird bei jedem Pu
 
 - Werkbank-Chaos: Demo zu Namenskollisionen bei globalen Skripten
 - Begriffe für alle, Folien markiert mit „Für alle“, „Mit Vorwissen“, „Deep Dive“
-- Live-Demo mit Cache (wer fordert was an), Modulauflösung, `exports`-Falle, Zyklen
-- CommonJS vs. ES Modules
+- Live-Demo mit Cache (wer fordert was an), Modulauflösung, Zyklen und ihre Lösung
 - Inventur, Migrationsplan (vier Adventskerzen), Brücken-Muster
 - Bonus-Quiz gegen Feiertags-Langeweile
 

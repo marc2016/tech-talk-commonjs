@@ -31,7 +31,7 @@ Veröffentlicht ist die App außerdem als Claude-Artifact „CommonJS unterm Wei
 - **F** oder Button „Vollbild“: Vollbild ein/aus (Button nur ab 600 px Breite und nur, wenn der Browser Vollbild erlaubt)
 - Folien sind eine horizontale Scroll-Snap-Strecke; Punkte unten springen direkt zu einer Folie.
 
-## Folienübersicht (Stand: 8. Dezember 2026)
+## Folienübersicht (Stand: 11. Dezember 2026)
 
 Marke = Schwierigkeitsplakette oben auf der Folie (`data-lvl`): **alle** = „Für alle“, **mittel** = „Mit Vorwissen“, **profi** = „Deep Dive“.
 
@@ -48,23 +48,21 @@ Marke = Schwierigkeitsplakette oben auf der Folie (`data-lvl`): **alle** = „F�
 | 9 | alle | Jedes Modul nur einmal gebaut | **Live-Demo:** `bescherung.js` und `werkstatt.js` fordern Module an. Buttons = Zeilen der Datei, untereinander mit Zeilennummer, pro Datei nur in Reihenfolge klickbar (nächste Zeile gold, erledigte grün ✓, der Aufruf in Zeile 3 beliebig oft); „Von vorn (Sack leeren)“ setzt alles zurück; Log zeigt eingerückt, wer was anfordert und ob gebaut oder aus dem Sack (Cache) geholt wird; Karten im Sack zeigen „1× gebaut“ und „geholt von …“; gemeinsamer Kilometerzähler = dieselbe Instanz |
 | 10 | mittel | Module ohne Zustand – nur Funktionen exportieren | Gut (zustandslose Funktion) / Vorsicht (`var km` auf Modulebene) / Fabrik bei Bedarf |
 | 11 | mittel | Wo sucht require? | Relativ (`./rentier` → neben der Datei) vs. top-level (`werkzeug/kleber` → ab Modulordner); in Rhino keine `node_modules`-Suche |
-| 12 | mittel | Welches Geschenk kommt leer an? | **Interaktiv:** Publikum tippt, welche Variante nichts exportiert (`exports = {…}`) |
-| 13 | profi | Zyklen liefern halbe Geschenke | Rentier ↔ Schlitten, halb gefülltes `exports`; Lösung auf der nächsten Folie |
-| 14 | profi | Gemeinsames in ein drittes Modul | Lösung zu Folie 13: Rentier und Schlitten holen beide per `require` das neue `geschirr.js`, der frühere Kreis ist durchgestrichen; darunter Code der drei Dateien. Notlösung (`require` erst in der Funktion) nur in den Notizen |
-| 15 | mittel | CommonJS oder ES Modules? | Gegenüberstellung; ESM in Rhino 1.7 nicht verfügbar |
-| 16 | mittel | Von unten nach oben schmücken | **Interaktiv:** Abhängigkeitsbaum selbst schmücken. Kugel = Datei; Klick macht sie zum Modul, aber nur wenn alle Abhängigkeiten schon Module sind (sonst wackeln + rote Linien). Dateien: `antrag` → `valid`, `mail`; `valid` → `datum`, `log`; `mail` → `text`, `zahl` (Beispielnamen) |
-| 17 | alle | Vier Kerzen bis zur Bescherung | **Interaktiv:** Migrationsplan, pro Klick eine Kerze mit Erklärung: Modulordner klären → Neues nur als Modul → alte Dateien überbrücken → Aufrufer umstellen |
-| 18 | mittel | Alt und neu, nebeneinander | Brücken-Muster: `module.exports` + übergangsweise globaler Name |
-| 19 | alle | Was uns CommonJS bringt | Abschluss: 8 Vorteile als Bildkacheln (Gegenstück zu Folie 4) |
-| 20 | – | Frohe Weihnachten – und Fragen? | Nur Bild, Titel, Buttons (bewusst keine Zusammenfassung) |
-| 21 | – | Wichtel-Prüfung zwischen den Jahren | **Optionales** Bonus-Quiz (5 Fragen) „gegen Feiertags-Langeweile“, nicht Teil der 30 Minuten |
+| 12 | profi | Zyklen liefern halbe Geschenke | Rentier ↔ Schlitten, halb gefülltes `exports`; Lösung auf der nächsten Folie |
+| 13 | profi | Gemeinsames in ein drittes Modul | Lösung zu Folie 12: Rentier und Schlitten holen beide per `require` das neue `geschirr.js`, der frühere Kreis ist durchgestrichen; darunter Code der drei Dateien. Notlösung (`require` erst in der Funktion) nur in den Notizen |
+| 14 | mittel | Von unten nach oben schmücken | **Interaktiv:** Abhängigkeitsbaum selbst schmücken. Kugel = Datei; Klick macht sie zum Modul, aber nur wenn alle Abhängigkeiten schon Module sind (sonst wackeln + rote Linien). Dateien: `antrag` → `valid`, `mail`; `valid` → `datum`, `log`; `mail` → `text`, `zahl` (Beispielnamen) |
+| 15 | alle | Vier Kerzen bis zur Bescherung | **Interaktiv:** Migrationsplan, pro Klick eine Kerze mit Erklärung: Modulordner klären → Neues nur als Modul → alte Dateien überbrücken → Aufrufer umstellen |
+| 16 | mittel | Alt und neu, nebeneinander | Brücken-Muster: `module.exports` + übergangsweise globaler Name |
+| 17 | alle | Was uns CommonJS bringt | Abschluss: 8 Vorteile als Bildkacheln (Gegenstück zu Folie 4) |
+| 18 | – | Frohe Weihnachten – und Fragen? | Nur Bild, Titel, Buttons (bewusst keine Zusammenfassung) |
+| 19 | – | Wichtel-Prüfung zwischen den Jahren | **Optionales** Bonus-Quiz (5 Fragen) „gegen Feiertags-Langeweile“, nicht Teil der 30 Minuten |
 
 ## Inhaltliche Leitlinien
 
 - **Wenig Text, viele Bilder.** Pro Folie: Überschrift, höchstens ein kurzer Satz, ein großes Bild. Erklärungen gehören in die **Sprechernotizen**.
 - **Technik nicht zu kurz kommen lassen:** Werkstatt-Vergleich immer mit echtem Code-Bezug kombinieren (Bild → Vergleich → Code → Bedeutung).
 - **Gemischtes Publikum:** Schwierigkeitsplaketten nutzen; die Kernaussage steht immer in der großen Zeile.
-- **Bewusst entfernt** (nicht wieder einbauen, außer auf Wunsch): Folie „CommonJS in Rhino einschalten“ (Java-Setup), Folie „Ein require in 12 Zeilen“, Zusammenfassung auf der Schlussfolie.
+- **Bewusst entfernt** (nicht wieder einbauen, außer auf Wunsch): Folie „CommonJS in Rhino einschalten“ (Java-Setup), Folie „Ein require in 12 Zeilen“, Zusammenfassung auf der Schlussfolie, Ratefolie „Welches Geschenk kommt leer an?“ (die `exports`-Falle steht jetzt auf der Kachel in „Drei Zutaten“), Folie „CommonJS oder ES Modules?“.
 - **Kernbotschaften:** eigener Scope statt Werkbank; `require` liefert immer `module.exports`; ein Modul ist pro Cache ein Singleton → **Module ohne Zustand schreiben, nur Funktionen exportieren**; Migration Datei für Datei mit Brücke, von den Blättern zur Spitze.
 - **Code-Beispiele Rhino-1.7-tauglich halten:** `var` und `function`, **keine Pfeilfunktionen**, kein `let`/`const`, kein `import`.
 - **Platzhalter**, die an das echte System angepasst werden müssen: `[modulordner]`, `[globalesObjekt]`. Dateinamen wie `datum.js`, `antrag.js`, `valid.js` sind Beispiele.
@@ -84,7 +82,7 @@ Marke = Schwierigkeitsplakette oben auf der Folie (`data-lvl`): **alle** = „F�
 ## Technik
 
 - Eine Datei, kein Build. Jede Folie: `<section class="slide" data-lvl="…" data-notes="…">` mit `<div class="in">`, davor optional ein eigener `<style>`-Block.
-- Ein einziges `<script>` am Ende: Navigation, Notizen, Plaketten, Schnee, dann je ein Block pro interaktiver Folie (Drei Wichtel, Werkbank, Mini-CommonJS, exports-Falle, Baum, Kerzen, Quiz).
+- Ein einziges `<script>` am Ende: Navigation, Notizen, Plaketten, Schnee, dann je ein Block pro interaktiver Folie (Drei Wichtel, Werkbank, Mini-CommonJS, Baum, Kerzen, Quiz).
 - Schritte innerhalb einer Folie: `nextHooks.set(folie, fn)` – `fn` gibt `true` zurück, solange sie → selbst verbraucht; `enterHooks.set(folie, fn(von, nach))` setzt den Zustand beim Betreten.
 - Externe Werte immer über `textContent` bzw. die Funktion `esc()` ausgeben.
 
